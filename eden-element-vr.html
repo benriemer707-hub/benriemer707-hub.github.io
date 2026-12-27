@@ -66,6 +66,7 @@
     <button id="enterVr" type="button">Enter VR</button>
     <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
     <button id="musicBtn" type="button" aria-pressed="true">Music on</button>
+    <button id="gardenBtn" type="button" aria-pressed="true">Garden on</button>
     <button id="undoBtn" type="button">Undo combine</button>
     <button id="resetBtn" type="button">Reset bench</button>
     <button id="helpBtn" type="button">How to play</button>
@@ -89,14 +90,14 @@
   <button class="close" id="helpClose" type="button" aria-label="Close help">×</button>
   <h2>Playing in the greenhouse</h2>
   <p><strong>On Meta Quest:</strong> open this page in the Meta Quest Browser, then tap <strong>Enter VR</strong>.</p>
-  <p><strong>Move around:</strong> push the <strong>left thumbstick</strong> to walk forward, back, or sideways in the direction you're facing. Flick the <strong>right thumbstick</strong> left or right to snap-turn 30°. You can wander the whole greenhouse — the bench and columns stay where they are. Your hands are shown at the controllers, fingers curling as you squeeze.</p>
-  <p><strong>Menu:</strong> press <strong>A</strong> (right) or <strong>X</strong> (left) for the floating menu — Exit VR, reset or clear the bench, undo the last combination, sound and music (with volume), My Elements sorting, your discovered recipes, and the controls. Point and tap the trigger to choose.</p>
-  <p><strong>Pull out a copy:</strong> squeeze the <strong>grip</strong> button on an element in the left starter column — or in <strong>My Elements</strong> on the right — and pull it onto the potting bench. The original stays in the column, just like the phone.</p>
-  <p><strong>My Elements:</strong> your discoveries sit in a grid of small orbs on the right — point at one and it grows with its name. Scroll with the <strong>right thumbstick</strong> up/down or grip-drag, sort A–Z or by family from the menu, and point at the header chevron + trigger to collapse it to a slim bar (same again to reopen).</p>
+  <p><strong>Move around:</strong> push the <strong>left thumbstick</strong> to walk forward, back, or sideways in the direction you're facing (a very soft vignette fades in while you walk). Flick the <strong>right thumbstick</strong> left or right to snap-turn 30°. You can wander the whole greenhouse. Your hands are shown at the controllers in a natural grip, fingers curling as you squeeze. Sitting down? The menu's <strong>Height + / −</strong> raises your viewpoint so it feels like standing, and it is remembered.</p>
+  <p><strong>Menu:</strong> press the left controller's <strong>menu (☰) button</strong> if Quest passes it through, or <strong>A</strong> (right) / <strong>X</strong> (left) — those always work. The solid floating menu has Exit VR, reset or clear, undo, sound, music and garden sounds, height, My Elements sorting, your discovered recipes, and the controls. Point and tap the trigger to choose.</p>
+  <p><strong>Pull out a copy:</strong> squeeze the <strong>grip</strong> button on an element in the left starter column — or in <strong>My Elements</strong> — and pull it out. The original stays in the column, just like the phone. <strong>Elements stay wherever you place them</strong>, anywhere in the room — on the bench, on a shelf, floating by the window.</p>
+  <p><strong>My Elements:</strong> your discoveries sit in a wall of orbs grouped by family — point at one and it grows with its name. Scroll with the <strong>right thumbstick</strong> up/down or grip-drag the body, sort by family or A–Z from the menu, and point at the header chevron + trigger to collapse it to a slim bar (same again to reopen). <strong>Grip the header and drag</strong> to move the whole wall anywhere; it stays there and is remembered. The small <strong>recipe guide</strong> panel works the same way: it shows “Next: make …” with the ingredients, tap its header with the trigger to expand your chain, grip-drag its header to move it.</p>
   <p><strong>Combine:</strong> grip an element on the bench, bring it onto another, and let go. While holding an element, that hand's <strong>thumbstick up/down</strong> pushes it farther away or pulls it closer. Made a mistake? <strong>Undo</strong> in the menu brings the last pair back.</p>
   <p><strong>Bigger / smaller:</strong> while holding an element with one grip, hold the <strong>other grip</strong> too and pull your hands apart or push them together, like pinch zoom.</p>
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
-  <p><strong>All 144 elements</strong> from Eden Element are here, with all 147 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up. <strong>Discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music plays in the greenhouse — toggle and volume are in the menu.</p>
+  <p><strong>All 144 elements</strong> from Eden Element are here, with all 147 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up. <strong>Discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
   <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it. Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
 
@@ -448,7 +449,12 @@ var selected=null;      // play orb selected on phone/desktop
 var soundOn=true;
 var musicOn=true;
 var musicVolume=0.5;    // 0..1
-var sortMode='az';      // My Elements order: 'az' or 'family'
+var sortMode='family';  // My Elements order: 'family' (sectioned) or 'az'
+var heightOffset=0;     // metres added to eye height (sitting feels standing)
+var baseEyeY=0;         // dolly y from the reference space (0 floor / 1.55 local)
+var gardenOn=true;      // birds / water / breeze ambience
+var savedListPos=null;  // remembered My Elements wall position
+var savedGuidePos=null; // remembered recipe-guide position
 var audioCtx=null;
 
 /* Discoveries + settings persist in localStorage. This page runs on a
@@ -478,6 +484,14 @@ function loadSave(){
   if(typeof save.musicOn==='boolean')musicOn=save.musicOn;
   if(typeof save.musicVolume==='number')musicVolume=Math.min(1,Math.max(0,save.musicVolume));
   if(save.sortMode==='family'||save.sortMode==='az')sortMode=save.sortMode;
+  // one-time move to the sectioned family layout; after that the
+  // remembered sort choice above is honoured as-is
+  if(!save.familySectionsV2)sortMode='family';
+  if(typeof save.heightOffset==='number')
+    heightOffset=Math.min(0.8,Math.max(-0.3,save.heightOffset));
+  if(typeof save.gardenOn==='boolean')gardenOn=save.gardenOn;
+  if(save.listPos&&typeof save.listPos.x==='number')savedListPos=save.listPos;
+  if(save.guidePos&&typeof save.guidePos.x==='number')savedGuidePos=save.guidePos;
 }
 function saveGame(){
   try{
@@ -491,9 +505,17 @@ function saveGame(){
     if(typeof listOrbs!=='undefined'&&listOrbs){
       merged.forEach(function(name){if(!listOrbs[name])addToList(name);});
     }
+    var listPos=(typeof listPanel!=='undefined'&&listPanel)
+      ?{x:listPanel.position.x,y:listPanel.position.y,z:listPanel.position.z,ry:listPanel.rotation.y}
+      :(prev.listPos||null);
+    var guidePos=(typeof guidePanel!=='undefined'&&guidePanel)
+      ?{x:guidePanel.position.x,y:guidePanel.position.y,z:guidePanel.position.z,ry:guidePanel.rotation.y}
+      :(prev.guidePos||null);
     window.localStorage.setItem(SAVE_KEY,JSON.stringify({
       discovered:merged,soundOn:soundOn,musicOn:musicOn,
-      musicVolume:musicVolume,sortMode:sortMode
+      musicVolume:musicVolume,sortMode:sortMode,familySectionsV2:true,
+      heightOffset:heightOffset,gardenOn:gardenOn,
+      listPos:listPos,guidePos:guidePos
     }));
   }catch(e){/* storage unavailable (private mode etc.): play on without saving */}
 }
@@ -550,6 +572,23 @@ scene.background=new THREE.Color(0x9fd3e8);
 scene.fog=new THREE.Fog(0xd6ecc9,14,42);
 var camera=new THREE.PerspectiveCamera(58,1,0.05,60);
 var dolly=new THREE.Group();scene.add(dolly);dolly.add(camera);
+/* Very soft comfort vignette: only fades in while thumbstick-walking. */
+var vignetteLevel=0,walkingNow=false;
+var vignette=(function(){
+  var c=document.createElement('canvas');c.width=512;c.height=512;
+  var g=c.getContext('2d');
+  var gr=g.createRadialGradient(256,256,110,256,256,365);
+  gr.addColorStop(0,'rgba(10,24,14,0)');
+  gr.addColorStop(0.55,'rgba(10,24,14,0)');
+  gr.addColorStop(0.82,'rgba(10,24,14,0.26)');
+  gr.addColorStop(1,'rgba(10,24,14,0.48)');
+  g.fillStyle=gr;g.fillRect(0,0,512,512);
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.25),
+    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,
+      opacity:0,depthTest:false,depthWrite:false}));
+  m.position.z=-0.32;m.renderOrder=999;m.frustumCulled=false;m.visible=false;
+  camera.add(m);return m;
+})();
 
 var matCache={},geoCache={};
 function mat(color,rough){
@@ -990,9 +1029,9 @@ var butterflies=[];
   ch.strokeStyle='rgba(255,255,255,0.5)';ch.lineWidth=3;ch.strokeRect(18,18,604,764);
   ch.fillStyle='#ffe9a8';ch.textAlign='center';ch.font='600 52px Georgia, serif';
   ch.fillText('In the greenhouse',320,92);
-  ch.fillStyle='#ffffff';ch.textAlign='left';ch.font='31px Georgia, serif';
-  var lines=['Left stick: walk around.','Right stick: turn / scroll.','A / X: menu — exit, reset,','   recipes, sound, music.','','Grip a column element,','pull out a copy.','Holding: stick up/down','pushes / pulls the element.','','Grip + bring two','together = combine.','Both grips, pull apart','= bigger / smaller.','','Grip + trigger = copy.','Grip + B / Y = erase.','Discoveries are saved','on this headset.'];
-  lines.forEach(function(l,i){ch.fillText(l,52,150+i*34);});
+  ch.fillStyle='#ffffff';ch.textAlign='left';ch.font='26px Georgia, serif';
+  var lines=['Left stick: walk around.','Right stick: turn / scroll.','Menu: left ☰ button,','   or A / X (always works).','   Height +/-, garden sounds','   are in the menu.','','Grip a column element,','pull out a copy. Elements','stay wherever you place','them, anywhere in the room.','Holding: stick up/down','pushes / pulls the element.','','Grip + bring two together','= combine. Both grips,','pull apart = bigger.','','Grip + trigger = copy.','Grip + B / Y = erase.','Grip a panel header to','move My Elements / guide.','Discoveries are saved','on this headset.'];
+  lines.forEach(function(l,i){ch.fillText(l,52,140+i*27);});
   var chTex=new THREE.CanvasTexture(chC);chTex.colorSpace=THREE.SRGBColorSpace;
   var board=new THREE.Mesh(new THREE.BoxGeometry(0.82,1.03,0.05),
     [mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),
@@ -1763,16 +1802,21 @@ function removeOrb(orb){
   i=playOrbs.indexOf(orb);if(i>=0)playOrbs.splice(i,1);
   if(selected===orb)setSelected(null);
 }
-function clampToBench(p){
-  p.x=THREE.MathUtils.clamp(p.x,BENCH.minX,BENCH.maxX);
-  p.y=THREE.MathUtils.clamp(p.y,BENCH.minY,BENCH.maxY);
-  p.z=THREE.MathUtils.clamp(p.z,BENCH.minZ,BENCH.maxZ);
+/* Elements stay wherever they are placed, anywhere in the greenhouse.
+   This only keeps them inside the glass and off the floor / ceiling —
+   there is no snapping back to the bench. */
+var ROOM={minX:-3.25,maxX:3.25,minY:0.28,maxY:2.65,minZ:-3.05,maxZ:3.05};
+function clampToRoom(p){
+  p.x=THREE.MathUtils.clamp(p.x,ROOM.minX,ROOM.maxX);
+  p.y=THREE.MathUtils.clamp(p.y,ROOM.minY,ROOM.maxY);
+  p.z=THREE.MathUtils.clamp(p.z,ROOM.minZ,ROOM.maxZ);
   return p;
 }
+function clampToBench(p){return clampToRoom(p);}
 function spawnPlayOrb(name,pos,size){
   var orb=makeOrb(name,'play');
   orb.size=size||1;
-  orb.basePos.copy(pos.clone());   // may start at a column; clamped to the bench on drop
+  orb.basePos.copy(pos.clone());   // may start at a column; stays wherever dropped
   orb.group.position.copy(orb.basePos);
   orb.group.scale.setScalar(0.01);orb.grow=1;
   scene.add(orb.group);playOrbs.push(orb);return orb;
@@ -1828,8 +1872,9 @@ var panelMeshes=[];
   var sm=new THREE.Mesh(new THREE.PlaneGeometry(0.5,1.34),
     new THREE.MeshStandardMaterial({map:sp.tex,transparent:true,roughness:0.85}));
   sm.userData.panel='starters';starterPanel.add(sm);panelMeshes.push(sm);
-  // wooden stand legs for both panels
-  [[starterPanel,0.18],[listPanel,0.4]].forEach(function(pair){
+  // wooden stand legs for the starter panel (My Elements is a movable
+  // wall panel with a solid backing instead — grip its header to move it)
+  [[starterPanel,0.18]].forEach(function(pair){
     [-pair[1],pair[1]].forEach(function(x){
       var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.028,1.05,8),mat(0x6e4a26,0.9));
       leg.position.set(x,-1.16,-0.03);leg.castShadow=true;pair[0].add(leg);
@@ -1859,16 +1904,52 @@ var barMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.164),
   new THREE.MeshStandardMaterial({map:barTex,transparent:true,roughness:0.85}));
 barMesh.position.y=0.588;barMesh.userData.panel='listbar';barMesh.visible=false;
 listPanel.add(barMesh);panelMeshes.push(barMesh);
+var panelBackMat=new THREE.MeshStandardMaterial({color:0x46603f,roughness:0.85});
+var listBack=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.39,0.035),panelBackMat);
+listBack.position.z=-0.026;listBack.castShadow=true;listPanel.add(listBack);
+var barBack=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.215,0.035),panelBackMat);
+barBack.position.set(0,0.588,-0.026);barBack.visible=false;listPanel.add(barBack);
 
 var listOrbs={};        // name -> source orb in My Elements
-var scrollOffset=0;     // in grid rows
+var scrollOffset=0;     // in grid rows (section headers count as rows)
 var listExpanded=true;
 var hoverOrb=null;
-var GRID_COLS=11,CELL=0.082,GRID_X0=-0.41,GRID_Y0=0.42,VISIBLE_ROWS=13,GRID_ORB_SCALE=0.24;
-function gridRows(){return Math.ceil(discovered.length/GRID_COLS);}
+/* Bigger orbs than the old dense grid, grouped under clear family
+   section headers (or a flat A-Z grid when that sort is chosen).
+   Point at one and it grows with its name; grip pulls out a copy;
+   grip the header to move the whole wall around the room. */
+var GRID_COLS=7,CELL=0.128,GRID_X0=-0.384,GRID_Y0=0.40,VISIBLE_ROWS=7,GRID_ORB_SCALE=0.42;
+var FAMILY_COLORS={'Fire & Heat':'#e87a30','Water':'#2e9be6','Earth':'#7a9a3d',
+  'Air & Sky':'#7ab8d8','Light & Colour':'#e8a33d','Life':'#58b368','Craft & Tools':'#9a7ab8'};
+function listRows(){
+  var rows=[];
+  if(sortMode==='family'){
+    FAMILY_ORDER.forEach(function(fam){
+      var members=discovered.filter(function(n){return familyOf(n)===fam;})
+        .sort(function(a,b){return a.localeCompare(b);});
+      if(!members.length)return;
+      rows.push({header:fam,count:members.length});
+      for(var i=0;i<members.length;i+=GRID_COLS)
+        rows.push({names:members.slice(i,i+GRID_COLS)});
+    });
+  }else{
+    var order=displayOrder();
+    for(var j=0;j<order.length;j+=GRID_COLS)
+      rows.push({names:order.slice(j,j+GRID_COLS)});
+  }
+  return rows;
+}
+function gridRows(){return listRows().length;}
 function maxScroll(){return Math.max(0,gridRows()-VISIBLE_ROWS);}
+function rowOfElement(name){
+  var rows=listRows();
+  for(var i=0;i<rows.length;i++)
+    if(rows[i].names&&rows[i].names.indexOf(name)!==-1)return i;
+  return -1;
+}
 function drawPanelShell(g,w,h){
   g.clearRect(0,0,w,h);
+  g.fillStyle='#46603f';g.fillRect(0,0,w,h);   // fully opaque backing
   g.fillStyle='#5d7a52';g.beginPath();
   if(g.roundRect)g.roundRect(4,4,w-8,h-8,34);else g.rect(4,4,w-8,h-8);
   g.fill();
@@ -1876,11 +1957,21 @@ function drawPanelShell(g,w,h){
   if(g.roundRect)g.roundRect(20,20,w-40,h-40,24);else g.rect(20,20,w-40,h-40);
   g.fill();
 }
+function drawDragHandle(g,cx,cy){
+  g.save();
+  g.fillStyle='rgba(138,98,56,0.18)';g.beginPath();
+  if(g.roundRect)g.roundRect(cx-62,cy-17,124,34,17);else g.rect(cx-62,cy-17,124,34);
+  g.fill();
+  g.fillStyle='#8a6238';g.textAlign='center';g.font='600 23px Georgia, serif';
+  g.fillText('⠿ drag',cx,cy+8);
+  g.restore();
+}
 function drawListPanel(){
   var g=listCanvas.getContext('2d');
   drawPanelShell(g,720,965);
   g.fillStyle='#4a3018';g.textAlign='left';g.font='600 52px Georgia, serif';
   g.fillText('My Elements',44,84);
+  drawDragHandle(g,500,58);
   g.font='34px Georgia, serif';g.fillStyle='#7a5a34';
   g.fillText(discovered.length+' discovered · '+(sortMode==='family'?'by family':'A–Z'),46,132);
   // collapse chevron, top-right (point + trigger)
@@ -1894,18 +1985,34 @@ function drawListPanel(){
     g.fillText('Nothing yet —',360,440);
     g.fillText('try Fire + Fire',360,496);
   }
+  // family section headers, aligned with the orb rows they introduce
+  var rows=listRows();
+  rows.forEach(function(row,r){
+    if(!row.header)return;
+    var localY=GRID_Y0-(r-scrollOffset)*CELL;
+    if(localY>GRID_Y0+0.02||localY<GRID_Y0-(VISIBLE_ROWS-1)*CELL-0.02)return;
+    var cy=(0.67-localY)/1.34*965;
+    g.globalAlpha=0.30;g.fillStyle=FAMILY_COLORS[row.header]||'#8a6238';
+    g.beginPath();
+    if(g.roundRect)g.roundRect(36,cy-36,648,72,18);else g.rect(36,cy-36,648,72);
+    g.fill();g.globalAlpha=1;
+    g.fillStyle='#4a3018';g.textAlign='left';g.font='600 37px Georgia, serif';
+    g.fillText(row.header,58,cy+13);
+    g.textAlign='right';g.font='32px Georgia, serif';g.fillStyle='#7a5a34';
+    g.fillText(row.count+(row.count===1?' element':' elements'),662,cy+12);
+  });
   if(maxScroll()>0){
     g.fillStyle='rgba(122,90,52,0.3)';g.beginPath();
-    if(g.roundRect)g.roundRect(688,180,14,690,7);else g.rect(688,180,14,690);
+    if(g.roundRect)g.roundRect(688,190,14,610,7);else g.rect(688,190,14,610);
     g.fill();
-    var thumbH=690*Math.min(1,VISIBLE_ROWS/Math.max(gridRows(),1));
-    var thumbY=180+(690-thumbH)*(scrollOffset/maxScroll());
+    var thumbH=610*Math.min(1,VISIBLE_ROWS/Math.max(gridRows(),1));
+    var thumbY=190+(610-thumbH)*(scrollOffset/maxScroll());
     g.fillStyle='#8a6238';g.beginPath();
     if(g.roundRect)g.roundRect(688,thumbY,14,thumbH,7);else g.rect(688,thumbY,14,thumbH);
     g.fill();
   }
   g.fillStyle='#7a5a34';g.textAlign='center';g.font='italic 29px Georgia, serif';
-  g.fillText('Point to see a name · grip pulls a copy · right stick scrolls',360,928);
+  g.fillText('Point for a name · grip pulls a copy · stick scrolls',360,928);
   listTex.needsUpdate=true;
   // slim collapsed bar
   var b=barCanvas.getContext('2d');
@@ -1922,11 +2029,13 @@ function drawListPanel(){
 function setListExpanded(expanded){
   listExpanded=expanded;
   listMesh.visible=expanded;
+  listBack.visible=expanded;
   barMesh.visible=!expanded;
+  barBack.visible=!expanded;
   if(!expanded)setHoverOrb(null);
   layoutList();
-  setMessage(expanded?'My Elements open — point at one to see its name, grip to pull a copy.'
-                     :'My Elements tucked away. Point at the bar and tap the trigger to open it.');
+  setMessage(expanded?'My Elements open — point at one to see its name, grip to pull a copy, grip the header to move the wall.'
+                     :'My Elements tucked away. Point at the bar and tap the trigger to open it; grip it to move it.');
 }
 function setHoverOrb(orb){
   if(hoverOrb===orb)return;
@@ -1936,22 +2045,28 @@ function setHoverOrb(orb){
   }
   hoverOrb=orb||null;
   if(hoverOrb){
-    hoverOrb.group.scale.setScalar(0.62);
+    hoverOrb.group.scale.setScalar(0.88);
     hoverOrb.label.visible=true;
   }
 }
 function layoutList(){
   scrollOffset=THREE.MathUtils.clamp(scrollOffset,0,maxScroll());
-  var order=displayOrder();
-  order.forEach(function(name,i){
-    var orb=listOrbs[name];if(!orb)return;
-    var col=i%GRID_COLS,row=Math.floor(i/GRID_COLS);
-    var y=GRID_Y0-(row-scrollOffset)*CELL;
-    orb.group.position.set(GRID_X0+col*CELL,y,0.06);
-    orb.visible=listExpanded&&y<=GRID_Y0+0.02&&y>=GRID_Y0-(VISIBLE_ROWS-1)*CELL-0.02;
-    orb.group.visible=orb.visible;
-    if(orb!==hoverOrb)orb.group.scale.setScalar(orb.baseScale);
+  Object.keys(listOrbs).forEach(function(name){
+    listOrbs[name].visible=false;listOrbs[name].group.visible=false;
   });
+  listRows().forEach(function(row,r){
+    if(!row.names)return;
+    var y=GRID_Y0-(r-scrollOffset)*CELL;
+    if(y>GRID_Y0+0.02||y<GRID_Y0-(VISIBLE_ROWS-1)*CELL-0.02)return;
+    row.names.forEach(function(name,col){
+      var orb=listOrbs[name];if(!orb)return;
+      orb.group.position.set(GRID_X0+col*CELL,y,0.06);
+      orb.visible=listExpanded;
+      orb.group.visible=listExpanded;
+      if(orb!==hoverOrb)orb.group.scale.setScalar(orb.baseScale);
+    });
+  });
+  if(hoverOrb&&!hoverOrb.visible)setHoverOrb(null);
   drawListPanel();
 }
 function addToList(name){
@@ -1963,12 +2078,138 @@ function addToList(name){
   orb.label.visible=false;
   listPanel.add(orb.group);listOrbs[name]=orb;
   // scroll so the newest discovery's row is in view
-  var idx=displayOrder().indexOf(name);
-  if(idx>=0){
-    var row=Math.floor(idx/GRID_COLS);
-    scrollOffset=THREE.MathUtils.clamp(row-2,0,maxScroll());
-  }
+  var row=rowOfElement(name);
+  if(row>=0)scrollOffset=THREE.MathUtils.clamp(row-2,0,maxScroll());
   layoutList();
+}
+
+/* ---------- pinned recipe guide (like the phone) ----------
+   Minimized it shows "Next: make X" with the ingredient pictures;
+   trigger-tap its header to expand the unlocked-only chain.
+   Grip-drag its header to move it; position is remembered. */
+var guidePanel=new THREE.Group();
+guidePanel.position.set(-1.55,1.12,-0.62);guidePanel.rotation.y=0.55;scene.add(guidePanel);
+var guideExpanded=false;
+var guideCanvas=document.createElement('canvas');guideCanvas.width=640;guideCanvas.height=800;
+var guideTex=new THREE.CanvasTexture(guideCanvas);guideTex.colorSpace=THREE.SRGBColorSpace;
+var guideMesh=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.775),
+  new THREE.MeshStandardMaterial({map:guideTex,roughness:0.85}));
+guideMesh.userData.panel='guide';guideMesh.visible=false;
+guidePanel.add(guideMesh);panelMeshes.push(guideMesh);
+var guideBack=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.815,0.035),panelBackMat);
+guideBack.position.z=-0.026;guideBack.visible=false;guidePanel.add(guideBack);
+var guideBarCanvas=document.createElement('canvas');guideBarCanvas.width=640;guideBarCanvas.height=300;
+var guideBarTex=new THREE.CanvasTexture(guideBarCanvas);guideBarTex.colorSpace=THREE.SRGBColorSpace;
+var guideBarMesh=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.29),
+  new THREE.MeshStandardMaterial({map:guideBarTex,roughness:0.85}));
+guideBarMesh.userData.panel='guidebar';
+guidePanel.add(guideBarMesh);panelMeshes.push(guideBarMesh);
+var guideBarBack=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.33,0.035),panelBackMat);
+guideBarBack.position.z=-0.026;guidePanel.add(guideBarBack);
+function knownElement(n){return STARTERS.indexOf(n)!==-1||discovered.indexOf(n)!==-1;}
+function nextRecipe(){
+  var i,r;
+  for(i=0;i<RECIPE_LIST.length;i++){r=RECIPE_LIST[i];
+    if(!knownElement(r[2])&&knownElement(r[0])&&knownElement(r[1]))return r;}
+  for(i=0;i<RECIPE_LIST.length;i++){r=RECIPE_LIST[i];
+    if(!knownElement(r[2]))return r;}
+  return null;
+}
+function unlockedChain(){
+  return RECIPE_LIST.filter(function(r){
+    return knownElement(r[0])&&knownElement(r[1])&&knownElement(r[2]);
+  });
+}
+var guideIconImgs={};
+function guideIcon(name){
+  if(guideIconImgs[name])return guideIconImgs[name];
+  var img=new Image();
+  img.onload=function(){drawGuide();};
+  img.src=ICON_DATA[iconSlug(name)]||'';
+  guideIconImgs[name]=img;return img;
+}
+function drawGuideIcon(g,name,cx,cy,r){
+  g.fillStyle=ELEMENTS[name].css;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+  var img=guideIcon(name);
+  if(img.complete&&img.naturalWidth){
+    g.save();g.beginPath();g.arc(cx,cy,r-2,0,Math.PI*2);g.clip();
+    g.drawImage(img,cx-r,cy-r,r*2,r*2);g.restore();
+  }
+  g.strokeStyle='rgba(138,98,56,0.65)';g.lineWidth=3;
+  g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.stroke();
+  g.fillStyle='#4a3018';g.textAlign='center';
+  var size=27;g.font='600 '+size+'px Georgia, serif';
+  while(g.measureText(name).width>176&&size>16){size-=2;g.font='600 '+size+'px Georgia, serif';}
+  g.fillText(name,cx,cy+r+32);
+}
+function drawNextRecipe(g,next,titleY,iconY){
+  g.fillStyle='#4a3018';g.textAlign='center';
+  if(!next){
+    g.font='600 42px Georgia, serif';
+    g.fillText('Every element discovered!',320,titleY+30);
+    g.font='italic 32px Georgia, serif';g.fillStyle='#7a5a34';
+    g.fillText('The whole garden is yours.',320,titleY+86);
+    return;
+  }
+  var title='Next: make '+next[2],size=46;
+  g.font='600 '+size+'px Georgia, serif';
+  while(g.measureText(title).width>560&&size>26){size-=2;g.font='600 '+size+'px Georgia, serif';}
+  g.fillText(title,320,titleY);
+  drawGuideIcon(g,next[0],128,iconY,48);
+  drawGuideIcon(g,next[1],320,iconY,48);
+  drawGuideIcon(g,next[2],512,iconY,48);
+  g.fillStyle='#8a6238';g.font='600 44px Georgia, serif';g.textAlign='center';
+  g.fillText('+',224,iconY+15);g.fillText('=',416,iconY+15);
+}
+function drawGuide(){
+  var next=nextRecipe();
+  var b=guideBarCanvas.getContext('2d');
+  drawPanelShell(b,640,300);
+  b.fillStyle='#7a5a34';b.textAlign='left';b.font='600 29px Georgia, serif';
+  b.fillText('Recipe guide',38,46);
+  drawDragHandle(b,452,40);
+  b.strokeStyle='#8a6238';b.lineWidth=4;b.beginPath();b.arc(588,42,27,0,Math.PI*2);b.stroke();
+  b.fillStyle='#8a6238';b.textAlign='center';b.font='36px Georgia, serif';
+  b.fillText('▸',588,55);
+  drawNextRecipe(b,next,108,192);
+  guideBarTex.needsUpdate=true;
+  var g=guideCanvas.getContext('2d');
+  drawPanelShell(g,640,800);
+  g.fillStyle='#4a3018';g.textAlign='left';g.font='600 44px Georgia, serif';
+  g.fillText('Recipe guide',38,66);
+  drawDragHandle(g,452,52);
+  g.strokeStyle='#8a6238';g.lineWidth=4;g.beginPath();g.arc(588,54,27,0,Math.PI*2);g.stroke();
+  g.fillStyle='#8a6238';g.textAlign='center';g.font='36px Georgia, serif';
+  g.fillText('▾',588,67);
+  drawNextRecipe(g,next,142,228);
+  g.strokeStyle='#c8a86a';g.lineWidth=4;
+  g.beginPath();g.moveTo(44,332);g.lineTo(596,332);g.stroke();
+  var chain=unlockedChain();
+  g.fillStyle='#4a3018';g.textAlign='left';g.font='600 35px Georgia, serif';
+  g.fillText('Your chain so far ('+chain.length+')',44,384);
+  g.font='30px Georgia, serif';
+  if(!chain.length){
+    g.font='italic 31px Georgia, serif';g.fillStyle='#7a5a34';
+    g.fillText('Nothing yet — try Fire + Fire.',44,438);
+  }else{
+    chain.slice(-8).forEach(function(r,i){
+      var line=r[0]+' + '+r[1]+' = '+r[2],size=30;
+      g.font=size+'px Georgia, serif';
+      while(g.measureText(line).width>540&&size>19){size-=2;g.font=size+'px Georgia, serif';}
+      g.fillText(line,44,436+i*42);
+    });
+  }
+  g.fillStyle='#7a5a34';g.textAlign='center';g.font='italic 27px Georgia, serif';
+  g.fillText('Full list: menu → Recipes discovered',320,762);
+  guideTex.needsUpdate=true;
+}
+function setGuideExpanded(expanded){
+  guideExpanded=expanded;
+  guideMesh.visible=expanded;guideBack.visible=expanded;
+  guideBarMesh.visible=!expanded;guideBarBack.visible=!expanded;
+  drawGuide();
+  setMessage(expanded?'Recipe guide open — your chain so far, and what to make next.'
+                     :'Recipe guide pinned — it shows what to make next.');
 }
 
 /* ---------- sound (synthesized, gentle) + generative music ---------- */
@@ -1985,6 +2226,7 @@ function ensureAudio(){
   }
   if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
   if(audioCtx&&musicOn)startMusic();
+  if(audioCtx&&gardenOn)startGarden();
 }
 function tone(freq,dur,type,gain,when){
   if(!soundOn||!audioCtx)return;
@@ -2068,6 +2310,85 @@ function applyMusicSettings(){
   saveGame();
 }
 
+/* Garden ambience, all synthesized: soft breeze + stream water from
+   filtered noise, with occasional birdsong chirps. Toggle in the menu. */
+var gardenGain=null,gardenNodes=null,birdTimer=null;
+function startGarden(){
+  if(!audioCtx||gardenNodes||!gardenOn)return;
+  gardenGain=audioCtx.createGain();gardenGain.gain.value=0.9;
+  gardenGain.connect(audioCtx.destination);
+  var len=audioCtx.sampleRate*2;
+  var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  var d=buf.getChannelData(0),last=0;
+  for(var i=0;i<len;i++){
+    last=(last+0.02*(Math.random()*2-1))/1.02;   // brownish noise
+    d[i]=last*3.2;
+  }
+  function noiseSrc(rate){
+    var src=audioCtx.createBufferSource();
+    src.buffer=buf;src.loop=true;src.playbackRate.value=rate||1;return src;
+  }
+  function lfo(freq,depth,param){
+    var o=audioCtx.createOscillator();o.frequency.value=freq;
+    var g=audioCtx.createGain();g.gain.value=depth;
+    o.connect(g);g.connect(param);o.start();return o;
+  }
+  // breeze through the leaves
+  var breeze=noiseSrc(1);
+  var breezeFilter=audioCtx.createBiquadFilter();
+  breezeFilter.type='lowpass';breezeFilter.frequency.value=380;
+  var breezeGain=audioCtx.createGain();breezeGain.gain.value=0.05;
+  breeze.connect(breezeFilter);breezeFilter.connect(breezeGain);
+  breezeGain.connect(gardenGain);breeze.start();
+  var breezeLfo=lfo(0.07,0.024,breezeGain.gain);
+  // gentle stream water
+  var water=noiseSrc(1.7);
+  var waterFilter=audioCtx.createBiquadFilter();
+  waterFilter.type='bandpass';waterFilter.frequency.value=850;waterFilter.Q.value=0.6;
+  var waterGain=audioCtx.createGain();waterGain.gain.value=0.018;
+  water.connect(waterFilter);waterFilter.connect(waterGain);
+  waterGain.connect(gardenGain);water.start();
+  var waterLfo=lfo(0.13,0.008,waterGain.gain);
+  gardenNodes={srcs:[breeze,water,breezeLfo,waterLfo]};
+  birdTimer=setInterval(function(){if(Math.random()<0.62)birdChirp();},2600);
+}
+function birdChirp(){
+  if(!audioCtx||!gardenOn||!gardenGain)return;
+  var t0=audioCtx.currentTime+0.05;
+  var notes=2+Math.floor(Math.random()*3);
+  var base=2300+Math.random()*1100;
+  var out=gardenGain;
+  if(audioCtx.createStereoPanner){
+    var pan=audioCtx.createStereoPanner();
+    pan.pan.value=Math.random()*1.4-0.7;pan.connect(gardenGain);out=pan;
+  }
+  for(var i=0;i<notes;i++){
+    var t=t0+i*0.19,f=base*(0.95+Math.random()*0.25);
+    var o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(f,t);
+    o.frequency.exponentialRampToValueAtTime(f*1.35,t+0.07);
+    o.frequency.exponentialRampToValueAtTime(f*0.92,t+0.16);
+    gn.gain.setValueAtTime(0.0001,t);
+    gn.gain.exponentialRampToValueAtTime(0.028,t+0.03);
+    gn.gain.exponentialRampToValueAtTime(0.0001,t+0.17);
+    o.connect(gn);gn.connect(out);o.start(t);o.stop(t+0.22);
+  }
+}
+function stopGarden(){
+  if(birdTimer){clearInterval(birdTimer);birdTimer=null;}
+  if(gardenNodes){
+    gardenNodes.srcs.forEach(function(n){try{n.stop();}catch(e){}});
+    gardenNodes=null;
+  }
+  if(gardenGain){try{gardenGain.disconnect();}catch(e){}gardenGain=null;}
+}
+function applyGardenSettings(){
+  if(gardenOn){ensureAudio();startGarden();}
+  else stopGarden();
+  saveGame();
+}
+
 /* ---------- messages, counter, tray ---------- */
 var msgEl=document.getElementById('message');
 var counterEl=document.getElementById('counter');
@@ -2080,6 +2401,7 @@ function updateCounter(){
   currentCounter='Discovered '+known+' of '+TOTAL+' elements'+
     (known===TOTAL?' — every element found. Well done!':'');
   counterEl.textContent=currentCounter;drawPill();
+  if(typeof drawGuide==='function')drawGuide();
 }
 function renderTray(){
   trayEl.innerHTML='';
@@ -2163,7 +2485,7 @@ function undoCombine(){
     removeOrb(last.resultOrb);
   }
   var restored=last.ingredients.map(function(spec){
-    var orb=spawnPlayOrb(spec.name,clampToBench(spec.pos.clone()),spec.size);
+    var orb=spawnPlayOrb(spec.name,clampToRoom(spec.pos.clone()),spec.size);
     orb.grow=1;burst(orb.basePos.clone(),ELEMENTS[spec.name].color);
     return orb;
   });
@@ -2236,15 +2558,15 @@ function nearestPlayOrb(orb,maxDist){
   return best;
 }
 function dropOrb(orb){
-  clampToBench(orb.basePos);
+  clampToRoom(orb.basePos);
   var other=nearestPlayOrb(orb,0.62);
   if(other)return combineOrbs(orb,other);
   return null;
 }
 function copyOrb(orb){
   var pos=orb.basePos.clone();pos.x+=0.34*orb.size+0.08;
-  if(pos.x>BENCH.maxX)pos.x=orb.basePos.x-0.34*orb.size-0.08;
-  var copy=spawnPlayOrb(orb.name,clampToBench(pos),orb.size);
+  if(pos.x>ROOM.maxX)pos.x=orb.basePos.x-0.34*orb.size-0.08;
+  var copy=spawnPlayOrb(orb.name,clampToRoom(pos),orb.size);
   burst(copy.basePos.clone(),ELEMENTS[orb.name].color);
   sndCopy();setMessage('Copied '+orb.name+'.');
   return copy;
@@ -2255,7 +2577,7 @@ function eraseOrb(orb){
   if(orb.grabbedBy){orb.grabbedBy.userData.grabbed=null;orb.grabbedBy=null;}
   controllers.forEach(function(c){if(c.userData.resizing&&c.userData.resizing.orb===orb)c.userData.resizing=null;});
   removeOrb(orb);sndErase();
-  setMessage(name+' erased from the potting bench. It is still in your collection.');
+  setMessage(name+' erased. It is still in your collection.');
 }
 
 /* ---------- raycasting helpers ---------- */
@@ -2275,14 +2597,14 @@ function pickOrbFromRay(){
     o.group.getWorldPosition(tmp);
     var d=raycaster.ray.distanceToPoint(tmp);
     var along=tmp.clone().sub(raycaster.ray.origin).dot(raycaster.ray.direction);
-    var score=d/(o.inList?0.05:0.16);
+    var score=d/(o.inList?0.075:0.16);
     if(along>0.1&&along<3.6&&score<bestScore){bestScore=score;best=o;}
   });
   return best;
 }
 function pickPanelHitFromRay(){
   var hits=raycaster.intersectObjects(panelMeshes.filter(function(m){return m.visible;}),false);
-  return hits.length?{panel:hits[0].object.userData.panel,uv:hits[0].uv}:null;
+  return hits.length?{panel:hits[0].object.userData.panel,uv:hits[0].uv,point:hits[0].point}:null;
 }
 function pickPanelFromRay(){
   var hit=pickPanelHitFromRay();
@@ -2303,8 +2625,61 @@ var controllers=[];
 function otherController(ctrl){
   return controllers[0]===ctrl?controllers[1]:controllers[0];
 }
+/* Movable wall panels: grip the header (or the whole slim bar) of
+   My Elements / the recipe guide and drag it around the room. It
+   stays where released, turns to face you, and is remembered. */
+function panelGroupFor(panel){
+  if(panel==='list'||panel==='listbar')return listPanel;
+  if(panel==='guide'||panel==='guidebar')return guidePanel;
+  return null;
+}
+function isPanelHeader(hit){
+  if(!hit||!hit.uv)return false;
+  if(hit.panel==='list')return hit.uv.y>0.86;
+  if(hit.panel==='guide')return hit.uv.y>0.88;
+  return hit.panel==='listbar'||hit.panel==='guidebar';
+}
+function startPanelDrag(ctrl,hit){
+  var group=panelGroupFor(hit.panel);
+  if(!group)return false;
+  ctrl.userData.panelDrag={group:group,
+    offset:group.position.clone().sub(controllerPos(ctrl))};
+  setMessage(group===listPanel
+    ?'Moving My Elements — release the grip to leave it there.'
+    :'Moving the recipe guide — release the grip to leave it there.');
+  sndPick();return true;
+}
+function updatePanelDrag(ctrl){
+  var drag=ctrl.userData.panelDrag;
+  if(!drag||!ctrl.userData.gripHeld)return;
+  var target=controllerPos(ctrl).add(drag.offset);
+  target.x=THREE.MathUtils.clamp(target.x,-3.0,3.0);
+  target.y=THREE.MathUtils.clamp(target.y,0.55,2.35);
+  target.z=THREE.MathUtils.clamp(target.z,-2.95,2.95);
+  drag.group.position.lerp(target,0.5);
+}
+function endPanelDrag(ctrl){
+  var drag=ctrl.userData.panelDrag;
+  if(!drag)return;
+  ctrl.userData.panelDrag=null;
+  var target=controllerPos(ctrl).add(drag.offset);
+  target.x=THREE.MathUtils.clamp(target.x,-3.0,3.0);
+  target.y=THREE.MathUtils.clamp(target.y,0.55,2.35);
+  target.z=THREE.MathUtils.clamp(target.z,-2.95,2.95);
+  drag.group.position.copy(target);
+  var cam=new THREE.Vector3();camera.getWorldPosition(cam);
+  drag.group.rotation.set(0,
+    Math.atan2(cam.x-drag.group.position.x,cam.z-drag.group.position.z),0);
+  saveGame();
+}
 function grabWith(ctrl,mode){
   controllerRay(ctrl);
+  // grip on a panel header moves the panel — checked before orb
+  // picking so orbs near the frame never steal the grab
+  if(mode==='grip'){
+    var hit=pickPanelHitFromRay();
+    if(hit&&isPanelHeader(hit)&&startPanelDrag(ctrl,hit))return;
+  }
   var orb=pickOrbFromRay();
   if(!orb){
     if(pickPanelFromRay()==='list'){
@@ -2317,7 +2692,7 @@ function grabWith(ctrl,mode){
     // pull a copy out; the column/list entry stays put
     var wp=new THREE.Vector3();orb.group.getWorldPosition(wp);
     play=spawnPlayOrb(orb.name,wp,1);play.grow=1;
-    setMessage(orb.name+' pulled out — bring it to the potting bench. The original stays in the column.');
+    setMessage(orb.name+' pulled out — place it anywhere in the room. The original stays in the column.');
   }else{
     if(orb.grabbedBy&&orb.grabbedBy!==ctrl)return;
     play=orb;
@@ -2368,6 +2743,7 @@ function onGripDown(ctrl){
 function onGripUp(ctrl){
   if(!ctrl.userData.gripHeld)return;
   ctrl.userData.gripHeld=false;
+  endPanelDrag(ctrl);
   ctrl.userData.scrollDrag=null;
   if(ctrl.userData.resizing){ctrl.userData.resizing=null;return;}
   if(ctrl.userData.grabbed&&ctrl.userData.grabMode==='grip')releaseGrab(ctrl);
@@ -2421,11 +2797,16 @@ function buildHand(){
   return hand;
 }
 function setHandSide(hand,handedness){
-  // thumb on the medial side: left hand +x, right hand -x (palm down, fingers -z)
+  // thumb on the medial side: left hand +x, right hand -x
   var s=handedness==='left'?1:-1;
   hand.userData.fingers.forEach(function(f){f.pivot.position.x=s*f.baseX;});
   hand.userData.thumb.pivot.position.x=s*0.045;
   hand.userData.thumb.pivot.rotation.y=-s*0.52;
+  // Natural Quest grip: real hands sit VERTICAL around the controller
+  // handle, thumb up — roll the palm from flat/horizontal to vertical
+  // and settle it back over the grip, fingers angled slightly down.
+  hand.rotation.set(-0.28,0,s*1.22);
+  hand.position.set(-s*0.008,-0.035,0.045);
 }
 function updateHand(ctrl,dt){
   var hand=ctrl.userData.hand;
@@ -2459,7 +2840,7 @@ for(var ci=0;ci<2;ci++){
     var hand=buildHand();ctrl.add(hand);ctrl.userData.hand=hand;
     ctrl.userData.selectHeld=false;
     ctrl.userData.grabbed=null;ctrl.userData.grabMode=null;ctrl.userData.gripHeld=false;
-    ctrl.userData.resizing=null;ctrl.userData.scrollDrag=null;ctrl.userData.prevButtons=[];
+    ctrl.userData.resizing=null;ctrl.userData.scrollDrag=null;ctrl.userData.panelDrag=null;ctrl.userData.prevButtons=[];
     ctrl.userData.inputSource=null;ctrl.userData.handedness=null;
     ctrl.userData.index=ci;ctrl.userData.snapArmed=true;
     dolly.add(ctrl);controllers.push(ctrl);
@@ -2472,6 +2853,7 @@ for(var ci=0;ci<2;ci++){
     });
     ctrl.addEventListener('disconnected',function(){
       line.visible=false;hand.visible=false;ctrl.userData.inputSource=null;
+      endPanelDrag(ctrl);
       if(ctrl.userData.grabbed)releaseGrab(ctrl);
       ctrl.userData.gripHeld=false;ctrl.userData.resizing=null;ctrl.userData.snapArmed=true;
     });
@@ -2490,6 +2872,10 @@ for(var ci=0;ci<2;ci++){
       if(panelHit&&panelHit.panel==='listbar'){setListExpanded(true);return;}
       if(panelHit&&panelHit.panel==='list'&&panelHit.uv&&panelHit.uv.y>0.87){
         setListExpanded(false);return;
+      }
+      if(panelHit&&panelHit.panel==='guidebar'){setGuideExpanded(true);return;}
+      if(panelHit&&panelHit.panel==='guide'&&panelHit.uv&&panelHit.uv.y>0.88){
+        setGuideExpanded(false);return;
       }
       if(ctrl.userData.grabbed&&ctrl.userData.gripHeld){copyHeld(ctrl);return;}
       if(ctrl.userData.resizing)return;
@@ -2520,9 +2906,23 @@ function clampPlayer(){
 function resetPlayerXZ(){
   dolly.position.x=0;dolly.position.z=0;dolly.rotation.y=0;
 }
+/* Height adjustment: raises/lowers the whole rig so sitting feels
+   like standing. Remembered across visits. */
+function applyHeight(){
+  dolly.position.y=renderer.xr.isPresenting?baseEyeY+heightOffset:0;
+}
+function adjustHeight(delta){
+  heightOffset=THREE.MathUtils.clamp(
+    Math.round((heightOffset+delta)*100)/100,-0.3,0.8);
+  applyHeight();saveGame();
+  setMessage('Height '+(heightOffset>=0?'+':'')+Math.round(heightOffset*100)+' cm'+
+    (heightOffset>0.03?' — sitting should feel more like standing.'
+     :heightOffset<-0.03?' — a little lower.':' — natural height.'));
+}
 function walkWithStick(axisX,axisY,dt){
   var mag=Math.hypot(axisX,axisY);
   if(mag<=STICK_DEADZONE)return;
+  walkingNow=true;   // soft comfort vignette fades in (animate loop)
   // rescale past the deadzone so a gentle push walks slowly, full push = WALK_SPEED
   var scale=Math.min(1,(mag-STICK_DEADZONE)/(1-STICK_DEADZONE))/mag;
   var ix=axisX*scale,iy=axisY*scale;      // stick up is negative axisY = forward
@@ -2552,11 +2952,18 @@ function snapTurn(dir){                   // dir +1 = turn right, -1 = turn left
 /* ---------- in-VR menu (A / X toggles; point + trigger selects) ---------- */
 var currentSession=null;
 var menuOpen=false,menuView='main',menuHover=null,menuButtons=[],recipesPage=0;
-var menuCanvas=document.createElement('canvas');menuCanvas.width=640;menuCanvas.height=980;
+var menuCanvas=document.createElement('canvas');menuCanvas.width=640;menuCanvas.height=1120;
 var menuTex=new THREE.CanvasTexture(menuCanvas);menuTex.colorSpace=THREE.SRGBColorSpace;
-var menuMesh=new THREE.Mesh(new THREE.PlaneGeometry(0.66,1.01),
-  new THREE.MeshBasicMaterial({map:menuTex,transparent:true,side:THREE.DoubleSide}));
-var menuGroup=new THREE.Group();menuGroup.add(menuMesh);menuGroup.visible=false;
+var menuMesh=new THREE.Mesh(new THREE.PlaneGeometry(0.66,1.16),
+  new THREE.MeshBasicMaterial({map:menuTex,side:THREE.DoubleSide}));
+menuMesh.position.z=0.012;
+var menuGroup=new THREE.Group();
+/* Fully opaque/solid panel with a real backing board, so elements
+   behind the menu never show through. */
+var menuBack=new THREE.Mesh(new THREE.BoxGeometry(0.70,1.20,0.035),
+  new THREE.MeshStandardMaterial({color:0x2e4a32,roughness:0.85}));
+menuBack.position.z=-0.012;menuBack.castShadow=true;
+menuGroup.add(menuBack);menuGroup.add(menuMesh);menuGroup.visible=false;
 scene.add(menuGroup);
 function discoveredRecipes(){
   return RECIPE_LIST.filter(function(r){
@@ -2577,37 +2984,46 @@ function menuButtonDefs(){
     {id:'sound',label:'Sound: '+(soundOn?'On':'Off')},
     {id:'music',label:'Music: '+(musicOn?'On':'Off')},
     {id:'volume',label:'Music volume: '+Math.round(musicVolume*100)+'%'},
+    {id:'garden',label:'Garden sounds: '+(gardenOn?'On':'Off')},
+    {id:'heightUp',label:'Height +  (now '+(heightOffset>=0?'+':'')+Math.round(heightOffset*100)+' cm)'},
+    {id:'heightDown',label:'Height −'},
     {id:'sort',label:'My Elements sort: '+(sortMode==='family'?'By family':'A–Z')},
     {id:'recipes',label:'Recipes discovered ('+discoveredRecipes().length+')'},
     {id:'controls',label:'Controls'},
     {id:'close',label:'Close menu'}];
 }
 var MENU_CONTROLS=[
+  'Left ☰ menu button — this menu',
+  '   (if Quest reserves it, A / X',
+  '   always works instead)',
   'Left thumbstick — walk around',
   'Right thumbstick — snap-turn,',
   '   and scroll My Elements (up/down)',
-  'A / X — this menu',
-  'Grip a column element — pull a copy',
-  'Holding an element: thumbstick',
-  '   up/down pushes it away / pulls closer',
+  'Grip a column element — pull a copy;',
+  '   elements stay where you place',
+  '   them, anywhere in the room',
+  'Holding: thumbstick up/down',
+  '   pushes it away / pulls closer',
   'Grip + bring two together — combine',
   'Both grips, pull apart — bigger,',
   '   push together — smaller',
   'Grip + tap trigger — make a copy',
-  'Grip + B / Y — erase from bench',
-  'Point at My Elements header +',
-  '   trigger — expand / collapse it',
+  'Grip + B / Y — erase',
+  'Grip a panel header — move',
+  '   My Elements / recipe guide',
+  'Trigger on a panel header —',
+  '   expand / collapse it',
   'Discoveries save on this headset.'];
 function drawMenu(){
   var g=menuCanvas.getContext('2d');
-  drawPanelShell(g,640,980);
+  drawPanelShell(g,640,1120);
   g.fillStyle='#4a3018';g.textAlign='center';g.font='600 54px Georgia, serif';
   g.fillText(menuView==='recipes'?'Recipes':menuView==='controls'?'Controls':'Eden Element',320,88);
   g.strokeStyle='#c8a86a';g.lineWidth=4;
   g.beginPath();g.moveTo(70,112);g.lineTo(570,112);g.stroke();
   menuButtons=[];
   var defs=menuButtonDefs();
-  var startY=menuView==='main'?136:806;
+  var startY=menuView==='main'?132:918;
   if(menuView==='recipes'){
     var recipes=discoveredRecipes(),perPage=11;
     var pages=Math.max(1,Math.ceil(recipes.length/perPage));
@@ -2624,21 +3040,21 @@ function drawMenu(){
       g.fillText(line,72,178+i*54);
     });
     g.textAlign='center';g.font='28px Georgia, serif';g.fillStyle='#7a5a34';
-    g.fillText('Page '+(recipesPage+1)+' of '+pages,320,782);
+    g.fillText('Page '+(recipesPage+1)+' of '+pages,320,880);
   }else if(menuView==='controls'){
     g.fillStyle='#4a3018';g.textAlign='left';g.font='30px Georgia, serif';
-    MENU_CONTROLS.forEach(function(line,i){g.fillText(line,64,172+i*42);});
+    MENU_CONTROLS.forEach(function(line,i){g.fillText(line,64,168+i*36);});
   }
   defs.forEach(function(def,i){
-    var x=70,y=startY+i*72,w=500,h=60;
+    var x=70,y=startY+i*68,w=500,h=56;
     menuButtons.push({id:def.id,x:x,y:y,w:w,h:h});
     g.fillStyle=menuHover===def.id?'#e8a33d':'#5d7a52';
     g.beginPath();
     if(g.roundRect)g.roundRect(x,y,w,h,28);else g.rect(x,y,w,h);
     g.fill();
     g.fillStyle=menuHover===def.id?'#3a2405':'#ffffff';
-    g.textAlign='center';g.font='600 33px Georgia, serif';
-    g.fillText(def.label,320,y+42);
+    g.textAlign='center';g.font='600 32px Georgia, serif';
+    g.fillText(def.label,320,y+38);
   });
   menuTex.needsUpdate=true;
 }
@@ -2647,7 +3063,7 @@ function pickMenuButton(ctrl){
   controllerRay(ctrl);
   var hits=raycaster.intersectObject(menuMesh,false);
   if(!hits.length||!hits[0].uv)return null;
-  var cx=hits[0].uv.x*640,cy=(1-hits[0].uv.y)*980;
+  var cx=hits[0].uv.x*640,cy=(1-hits[0].uv.y)*1120;
   for(var i=0;i<menuButtons.length;i++){
     var b=menuButtons[i];
     if(cx>=b.x&&cx<=b.x+b.w&&cy>=b.y&&cy<=b.y+b.h)return b.id;
@@ -2662,7 +3078,7 @@ function toggleMenu(force){
     var dir=new THREE.Vector3();camera.getWorldDirection(dir);
     dir.y=0;if(dir.lengthSq()<0.001)dir.set(0,0,-1);dir.normalize();
     menuGroup.position.copy(pos).addScaledVector(dir,1.15);
-    menuGroup.position.y=THREE.MathUtils.clamp(pos.y-0.08,0.95,1.75);
+    menuGroup.position.y=THREE.MathUtils.clamp(pos.y-0.08,1.0,1.8);
     menuGroup.lookAt(pos.x,menuGroup.position.y,pos.z);
     drawMenu();
   }
@@ -2691,6 +3107,13 @@ function activateMenu(id){
     if(musicVolume>0)musicOn=true;
     applyMusicSettings();syncMusicButton();drawMenu();return;
   }
+  if(id==='garden'){
+    gardenOn=!gardenOn;applyGardenSettings();syncGardenButton();drawMenu();
+    setMessage('Garden sounds '+(gardenOn?'on — birds, water and breeze.':'off.'));
+    return;
+  }
+  if(id==='heightUp'){adjustHeight(0.08);drawMenu();return;}
+  if(id==='heightDown'){adjustHeight(-0.08);drawMenu();return;}
   if(id==='sort'){
     sortMode=sortMode==='az'?'family':'az';
     saveGame();layoutList();renderTray();drawMenu();
@@ -2708,6 +3131,7 @@ function activateMenu(id){
    scroll (up/down) and snap-turn (left/right), grip/trigger backup edges.
    Quest mapping: buttons[0]=trigger, [1]=squeeze/grip, [4]=A/X, [5]=B/Y; axes[2],[3]=thumbstick. */
 function pollControllers(dt){
+  walkingNow=false;
   if(!renderer.xr.isPresenting)return;
   controllers.forEach(function(ctrl){
     updateHand(ctrl,dt);
@@ -2724,6 +3148,15 @@ function pollControllers(dt){
     if(edge(0)&&ctrl.userData.grabbed&&ctrl.userData.gripHeld)copyHeld(ctrl);
     // A (right) / X (left) toggles the in-VR menu
     if(edge(4))toggleMenu();
+    // Left menu (hamburger) button: Quest usually reserves it for the
+    // system, but if the browser passes it through (buttons 6+) it
+    // opens the menu too — A/X above is the always-works fallback,
+    // as noted on the chalkboard and in Controls.
+    if((ctrl.userData.handedness||(ctrl.userData.index===0?'left':'right'))==='left'){
+      for(var mbi=6;mbi<gp.buttons.length;mbi++){
+        if(edge(mbi)){toggleMenu();break;}
+      }
+    }
     // B (right) / Y (left) while holding = erase from the bench
     if(edge(5)&&ctrl.userData.grabbed){
       var orb=ctrl.userData.grabbed;
@@ -2743,7 +3176,7 @@ function pollControllers(dt){
         ctrl.userData.grabDist=THREE.MathUtils.clamp(
           dist-axisY*dt*(0.9+dist*0.6),0.3,3);
       }
-    }else if(ctrl.userData.resizing||ctrl.userData.scrollDrag){
+    }else if(ctrl.userData.resizing||ctrl.userData.scrollDrag||ctrl.userData.panelDrag){
       // stick rests while resizing with both grips or scroll-dragging
     }else if(hand==='left'){
       walkWithStick(axisX,axisY,dt);
@@ -2790,6 +3223,7 @@ function pollControllers(dt){
   }else setHoverOrb(null);
   // two-hand resize + held-orb following
   controllers.forEach(function(ctrl){
+    updatePanelDrag(ctrl);
     var rz=ctrl.userData.resizing;
     if(rz&&ctrl.userData.gripHeld){
       var dist=controllerPos(ctrl).distanceTo(controllerPos(rz.other));
@@ -2867,7 +3301,7 @@ function tryVrAttempt(index,errors){
         ? enabled.indexOf('local-floor')!==-1
         : !!attempt.init;
       try{renderer.xr.setReferenceSpaceType(useFloor?'local-floor':'local');}catch(e){}
-      dolly.position.y=useFloor?0:1.55;
+      baseEyeY=useFloor?0:1.55;dolly.position.y=baseEyeY+heightOffset;
       return renderer.xr.setSession(session);
     })
     .then(function(){return session;})
@@ -2875,7 +3309,7 @@ function tryVrAttempt(index,errors){
       errors.push('Attempt '+(index+1)+' ('+attempt.label+'): '+vrErrorText(err));
       setMessage('VR attempt '+(index+1)+' ('+attempt.label+') failed: '+vrErrorText(err)+
         (index+1<VR_ATTEMPTS.length?' Trying a simpler request…':''));
-      dolly.position.y=0;
+      baseEyeY=0;dolly.position.y=0;
       return endSessionQuietly(session).then(function(){
         return tryVrAttempt(index+1,errors);
       });
@@ -2896,16 +3330,16 @@ vrBtn.addEventListener('click',function(){
     currentSession=session;
     resetPlayerXZ();   // always start at the bench, facing it (y keeps its eye-height offset)
     vrBtn.disabled=false;vrBtn.textContent='Enter VR';
-    setMessage('Welcome! Left stick walks, right stick turns, A/X opens the menu. Grip a starter and pull a copy onto the bench.');
+    setMessage('Welcome! Left stick walks, right stick turns, ☰ or A/X opens the menu (height + garden sounds inside). Grip a starter and pull a copy out — place it anywhere.');
     session.addEventListener('end',function(){
       currentSession=null;toggleMenu(false);
-      dolly.position.y=0;resetPlayerXZ();
+      baseEyeY=0;dolly.position.y=0;resetPlayerXZ();
       vrBtn.disabled=false;vrBtn.textContent='Enter VR';
       placeCamera();
     });
   }).catch(function(errors){
     vrStarting=false;
-    dolly.position.y=0;resetPlayerXZ();
+    baseEyeY=0;dolly.position.y=0;resetPlayerXZ();
     vrBtn.disabled=false;vrBtn.textContent='Enter VR';
     var detail=(errors&&errors.length)?errors.join(' | '):vrErrorText(errors);
     setMessage('Could not start VR. '+detail+
@@ -2980,7 +3414,7 @@ canvas.addEventListener('pointermove',function(e){
     setRayFromClient(e.clientX,e.clientY);
     var hit=new THREE.Vector3();
     if(raycaster.ray.intersectPlane(dragPlane,hit)){
-      dragOrb.basePos.copy(clampToBench(hit));
+      dragOrb.basePos.copy(clampToRoom(hit));
     }
     return;
   }
@@ -3004,6 +3438,12 @@ function endPointer(e){
     if(tapPanel&&tapPanel.panel==='listbar'){setListExpanded(true);dragOrb=null;panelDrag=null;downPos=null;return;}
     if(tapPanel&&tapPanel.panel==='list'&&tapPanel.uv&&tapPanel.uv.y>0.87){
       setListExpanded(false);dragOrb=null;panelDrag=null;downPos=null;return;
+    }
+    if(tapPanel&&tapPanel.panel==='guidebar'){
+      setGuideExpanded(true);dragOrb=null;panelDrag=null;downPos=null;return;
+    }
+    if(tapPanel&&tapPanel.panel==='guide'&&tapPanel.uv&&tapPanel.uv.y>0.88){
+      setGuideExpanded(false);dragOrb=null;panelDrag=null;downPos=null;return;
     }
     var orb=pickOrbFromRay();
     if(!orb){setSelected(null);}
@@ -3070,6 +3510,15 @@ function resetBench(){
 }
 function initGreenhouse(){
   loadSave();
+  if(savedListPos){
+    listPanel.position.set(savedListPos.x,savedListPos.y,savedListPos.z);
+    listPanel.rotation.y=savedListPos.ry||0;
+  }
+  if(savedGuidePos){
+    guidePanel.position.set(savedGuidePos.x,savedGuidePos.y,savedGuidePos.z);
+    guidePanel.rotation.y=savedGuidePos.ry||0;
+  }
+  drawGuide();
   // a save with all eight colour lightsabers always carries the Aurora too
   if(discovered.indexOf('Aurora Lightsaber')===-1&&
      COLOR_SABERS.every(function(n){return discovered.indexOf(n)!==-1;})){
@@ -3083,7 +3532,7 @@ function initGreenhouse(){
     setMessage('Welcome back — '+discovered.length+' discoveries restored. '+
       'Pull elements from the columns onto the bench.');
   }
-  syncSoundButton();syncMusicButton();
+  syncSoundButton();syncMusicButton();syncGardenButton();
 }
 document.getElementById('resetBtn').addEventListener('click',function(){ensureAudio();resetBench();});
 document.getElementById('undoBtn').addEventListener('click',function(){ensureAudio();undoCombine();});
@@ -3104,6 +3553,15 @@ function syncMusicButton(){
 musicBtn.addEventListener('click',function(){
   ensureAudio();
   musicOn=!musicOn;applyMusicSettings();syncMusicButton();
+});
+var gardenBtn=document.getElementById('gardenBtn');
+function syncGardenButton(){
+  gardenBtn.textContent=gardenOn?'Garden on':'Garden off';
+  gardenBtn.setAttribute('aria-pressed',String(gardenOn));
+}
+gardenBtn.addEventListener('click',function(){
+  ensureAudio();
+  gardenOn=!gardenOn;applyGardenSettings();syncGardenButton();
 });
 var help=document.getElementById('help');
 document.getElementById('helpClose').addEventListener('click',function(){help.style.display='none';});
@@ -3129,6 +3587,11 @@ function animate(){
     var dt=Math.min(clock.getDelta(),0.05);
     var t=clock.elapsedTime;
     pollControllers(dt);
+    var vTarget=(renderer.xr.isPresenting&&walkingNow)?1:0;
+    vignetteLevel+=(vTarget-vignetteLevel)*Math.min(1,dt*7);
+    if(vignetteLevel<0.01&&vTarget===0)vignetteLevel=0;
+    vignette.material.opacity=vignetteLevel*0.9;
+    vignette.visible=vignetteLevel>0.01;
     for(var ci2=celebrations.length-1;ci2>=0;ci2--){
       var cel=celebrations[ci2];cel.t-=dt;
       if(cel.t<=0){
