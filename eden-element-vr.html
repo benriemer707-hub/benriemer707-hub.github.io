@@ -39,7 +39,7 @@
   #help h2{margin:0 0 6px;font-size:16px}
   #help p{margin:5px 0}
   #help .close{float:right;padding:2px 10px;min-height:36px}
-  #together{position:fixed;z-index:7;right:12px;top:96px;width:min(92vw,360px);background:rgba(28,58,36,.95);border:1px solid rgba(220,245,205,.45);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45;backdrop-filter:blur(8px);display:none}
+  #together{position:fixed;z-index:7;right:12px;top:96px;width:min(92vw,360px);max-height:calc(100dvh - 112px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(28,58,36,.95);border:1px solid rgba(220,245,205,.45);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45;backdrop-filter:blur(8px);display:none}
   #together h2{margin:0 0 6px;font-size:18px}
   #together p{margin:6px 0}
   #together .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -48,9 +48,16 @@
   #together #roomInput{flex:1 1 110px;text-transform:uppercase;letter-spacing:.18em;text-align:center;font-weight:700}
   #together .code{font-size:30px;font-weight:700;letter-spacing:.28em;text-align:center;background:rgba(255,240,200,.14);border:1px dashed rgba(255,233,168,.7);border-radius:12px;padding:6px 4px 6px 12px;margin:8px 0}
   #togetherStatus{font-style:italic;opacity:.96}
+  #together a.btn{display:inline-flex;align-items:center;font-family:inherit;cursor:pointer;border:1px solid rgba(220,245,205,.65);background:rgba(38,74,44,.88);color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;min-height:44px;text-decoration:none}
+  #together a.btn:hover{background:rgba(54,102,60,.94)}
+  #together .steps{margin:8px 0;padding-left:22px}
+  #together .steps li{margin:3px 0}
+  #enterVr.readyPulse{animation:vrPulse 1.6s ease-in-out infinite}
+  @keyframes vrPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,163,61,.0)}50%{box-shadow:0 0 0 7px rgba(232,163,61,.45)}}
+  @media (prefers-reduced-motion:reduce){#enterVr.readyPulse{animation:none}}
   #error{position:fixed;z-index:20;inset:auto 12px 130px 12px;background:#7a1f1f;color:#fff;border-radius:12px;padding:12px;display:none;font-family:monospace;font-size:13px;white-space:pre-wrap}
   @media (max-width:640px){
-    #together{top:150px;left:10px;right:10px;width:auto}
+    #together{top:150px;left:10px;right:10px;width:auto;max-height:calc(100dvh - 166px)}
     #top{padding:10px;flex-direction:column;gap:6px}
     #top h1{font-size:24px;white-space:nowrap}
     #top p{display:none}
@@ -109,7 +116,7 @@
   <p><strong>Bigger / smaller:</strong> while holding an element with one grip, hold the <strong>other grip</strong> too and pull your hands apart or push them together, like pinch zoom.</p>
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
   <p><strong>All 144 elements</strong> from Eden Element are here, with all 147 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up. <strong>Discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
-  <p><strong>Play together:</strong> tap <strong>Play together</strong> (or menu → Play together in VR). One person hosts and gets a 6-letter room code; the other joins with that code or the invite link (<em>?room=CODE</em>), then both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room.</p>
+  <p><strong>Play together:</strong> no account or login for anyone. Tap <strong>Play together</strong> (or menu → Play together in VR), tap <strong>Host a room</strong>, and send the invite message. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-letter code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room.</p>
   <p><strong>Movable panels:</strong> grip-drag the <strong>header/frame of the menu</strong> (or My Elements / the recipe guide) to move it anywhere; while holding it, that hand's <strong>thumbstick up/down pushes it farther or pulls it closer</strong>. It stays where you leave it, turns to face you, and is remembered. Walking while holding a panel no longer drags it along with you.</p>
   <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it. Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
@@ -121,8 +128,13 @@
 
 <section id="together" aria-label="Play together">
   <h2>Play together in one greenhouse</h2>
-  <p>One of you hosts a room, the other joins with the code or invite link. You will see each other's avatar — head, torso, arms and natural hands — and share the bench and discoveries.</p>
-  <div class="row"><input id="nameInput" type="text" maxlength="16" placeholder="Your name (Ben / Tim)" aria-label="Your name"></div>
+  <p><strong>No account, no login, nothing to install</strong> — for either of you.</p>
+  <ol class="steps">
+    <li>One of you taps <strong>Host a room</strong> and sends the invite.</li>
+    <li>Your friend just <strong>opens the invite link</strong> — joining is automatic. If they open it on their phone, <strong>Open this room on my Quest</strong> sends it to their headset.</li>
+    <li>You both tap <strong>Enter VR</strong>. That's it — same greenhouse, shared bench and discoveries, each other's avatar beside you.</li>
+  </ol>
+  <div class="row"><input id="nameInput" type="text" maxlength="16" placeholder="Your name (optional, remembered)" aria-label="Your name"></div>
   <div class="row">
     <button id="hostBtn" type="button">Host a room</button>
     <input id="roomInput" type="text" maxlength="6" placeholder="CODE" aria-label="Room code">
@@ -131,7 +143,8 @@
   <div class="code" id="roomCode" style="display:none"></div>
   <p id="togetherStatus">Not in a room — single-player works as always.</p>
   <div class="row">
-    <button id="copyInviteBtn" type="button" style="display:none">Copy invite link</button>
+    <button id="copyInviteBtn" type="button" style="display:none">Copy invite message</button>
+    <a id="questInviteBtn" class="btn" style="display:none" target="_blank" rel="noopener">Open this room on my Quest</a>
     <button id="leaveBtn" type="button" style="display:none">Leave room</button>
   </div>
   <h2 style="margin-top:12px">My avatar look</h2>
@@ -505,6 +518,7 @@ var OUTFIT_COLORS=[['Leaf green','#4a7a4a'],['Sky blue','#4a7ab8'],['Berry red',
 var FACIAL_HAIR=['No facial hair','Goatee','Full beard','Moustache'];
 var GLASSES_STYLES=['No glasses','Round glasses','Square glasses'];
 var avatarLook={skin:1,hairStyle:0,hairColor:1,outfitStyle:0,outfitColor:0,facialHair:0,glasses:0};
+var playerName='';   // remembered co-op name, so joining needs no typing
 function cleanAvatarLook(raw){
   var out={skin:1,hairStyle:0,hairColor:1,outfitStyle:0,outfitColor:0,facialHair:0,glasses:0};
   if(!raw||typeof raw!=='object')return out;
@@ -557,6 +571,11 @@ function loadSave(){
   if(save.menuPos&&typeof save.menuPos.x==='number')savedMenuPos=save.menuPos;
   if(save.starterPos&&typeof save.starterPos.x==='number')savedStarterPos=save.starterPos;
   if(save.avatarLook)avatarLook=cleanAvatarLook(save.avatarLook);
+  if(typeof save.playerName==='string'&&save.playerName){
+    playerName=save.playerName.slice(0,16);
+    var nameEl=document.getElementById('nameInput');
+    if(nameEl&&!nameEl.value)nameEl.value=playerName;
+  }
 }
 function saveGame(){
   try{
@@ -587,7 +606,8 @@ function saveGame(){
       musicVolume:musicVolume,sortMode:sortMode,familySectionsV2:true,
       heightOffset:heightOffset,gardenOn:gardenOn,
       listPos:listPos,guidePos:guidePos,menuPos:menuPos,starterPos:starterPos,
-      avatarLook:avatarLook
+      avatarLook:avatarLook,
+      playerName:playerName||prev.playerName||''
     }));
   }catch(e){/* storage unavailable (private mode etc.): play on without saving */}
 }
@@ -3656,7 +3676,7 @@ function activateMenu(id){
   if(id==='together'){menuView='together';drawMenu();return;}
   if(id==='avatar'){menuView='avatar';ensureAvatarPreview();drawMenu();return;}
   if(id.indexOf('av_')===0){avatarCycle(id.slice(3));drawMenu();return;}
-  if(id==='hostRoom'){netHostRoom();drawMenu();return;}
+  if(id==='hostRoom'){netHostTries=0;netHostRoom();drawMenu();return;}
   if(id==='joinRoom'){netJoinRoom();drawMenu();return;}
   if(id==='leaveRoom'){netLeaveRoom();drawMenu();return;}
   if(id==='recipes'){menuView='recipes';recipesPage=0;drawMenu();return;}
@@ -3805,6 +3825,7 @@ var netClientId='p'+Math.random().toString(36).slice(2,9);
 var netPeer=null,netConn=null,netRole=null,netRoomCode='',netConnected=false;
 var netRemoteName='',netApplying=0,netStatusText='Not in a room.';
 var netPresenceTimer=0,netMoveTimer=0,netLastPresenceAt=0,netJoinTimer=null;
+var netRetryTimer=null,netJoinTries=0,netHostFresh=false,netHostTries=0;
 var netParams={};
 try{new URLSearchParams(window.location.search).forEach(function(v,k){netParams[k]=v;});}catch(e){}
 function netCleanCode(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);}
@@ -3816,12 +3837,25 @@ function netGenCode(){
 function netPeerId(code){return 'eden-element-vr-'+code.toLowerCase()+'-host';}
 function netMyName(){
   var el=document.getElementById('nameInput');
-  var n=(el&&el.value.trim())||netParams.name||'';
+  var n=(el&&el.value.trim())||playerName||netParams.name||'';
   n=String(n).slice(0,16).trim();
   return n||(netRole==='guest'?'Player 2':'Player 1');
 }
 function netInviteLink(){
   return 'https://benriemer707-hub.github.io/eden-element-vr.html?room='+netRoomCode;
+}
+function netQuestLink(){
+  /* Meta's send-to-headset wrapper: tapping this on a phone opens the
+     room link in that person's Quest Browser, where it auto-joins. */
+  return 'https://www.oculus.com/open_url/?url='+encodeURIComponent(netInviteLink());
+}
+function netInviteMessage(){
+  return 'Come build with me in Eden Element VR — no account or login needed.\n'+
+    '1. Open this link in your Quest Browser (it joins my room automatically):\n'+
+    netInviteLink()+'\n'+
+    '   On your phone instead? Tap this to send it to your Quest:\n'+
+    '   '+netQuestLink()+'\n'+
+    '2. Tap Enter VR. Room code: '+netRoomCode;
 }
 function netSetStatus(text,announce){
   netStatusText=text;
@@ -3829,6 +3863,10 @@ function netSetStatus(text,announce){
   var codeEl=document.getElementById('roomCode');
   if(codeEl){codeEl.style.display=netRoomCode?'block':'none';codeEl.textContent=netRoomCode;}
   var cp=document.getElementById('copyInviteBtn');if(cp)cp.style.display=netRoomCode?'':'none';
+  var qb=document.getElementById('questInviteBtn');
+  if(qb){qb.style.display=netRoomCode?'':'none';if(netRoomCode)qb.href=netQuestLink();}
+  var vr=document.getElementById('enterVr');
+  if(vr)vr.classList.toggle('readyPulse',!!netConnected);
   var lv=document.getElementById('leaveBtn');if(lv)lv.style.display=(netPeer||netConn)?'':'none';
   var inp=document.getElementById('roomInput');
   if(inp&&netRoomCode&&document.activeElement!==inp)inp.value=netRoomCode;
@@ -3874,7 +3912,7 @@ function netDrawTogether(g){
   g.fillStyle='#4a3018';g.font='29px Georgia, serif';g.textAlign='left';
   var y=netWrap(g,netStatusText,72,netRoomCode?312:292,496,38);
   g.font='italic 26px Georgia, serif';g.fillStyle='#7a5a34';
-  y=netWrap(g,'Your friend joins with this code or the invite link (?room='+ (netRoomCode||'CODE') +'), then you both Enter VR. Bench, discoveries, heads and hands are shared.',72,y+14,496,34);
+  y=netWrap(g,'No login for anyone: your friend just opens the invite link and joins automatically, then you both Enter VR. Bench, discoveries, heads and hands are shared.',72,y+14,496,34);
   y=netWrap(g,'Peer-to-peer: most home networks connect directly. Strict NAT/firewalls may block some pairs (no TURN relay) — same Wi-Fi or a hotspot usually fixes it.',72,y+10,496,34);
 }
 var netLibCallbacks=null;
@@ -4071,8 +4109,8 @@ function netHandleData(data){
     netRemoteName=String(data.name||'').slice(0,16)||netRemoteName;
     if(data.look)netApplyRemoteLook(data.look);
     netMergeDiscoveries(data.discovered,netRemoteName,false);
-    netSetStatus('Connected with '+netRemoteName+' in room '+netRoomCode+
-      ' — one shared greenhouse. Enter VR and look beside you!',true);
+    netSetStatus(netRemoteName+' is here in room '+netRoomCode+
+      ' — one shared greenhouse. Tap Enter VR and look beside you!',true);
     sndCopy();
     if(netRole==='host'){
       netSend({t:'snapshot',from:netMyName(),discovered:discovered.slice(),
@@ -4105,7 +4143,7 @@ function netSetupConn(conn,role){
     dolly.position.x=role==='host'?-0.55:0.55;clampPlayer();
     netSend({t:'hello',name:netMyName(),look:avatarLook,discovered:discovered.slice()});
     netSendPresence();
-    netSetStatus('Connected! Sharing the greenhouse in room '+netRoomCode+'.',true);
+    netSetStatus('You are in together in room '+netRoomCode+'! Now tap Enter VR — look beside you at the bench.',true);
   });
   conn.on('data',netHandleData);
   conn.on('close',function(){if(netConn===conn)netOnPeerGone('Connection closed.');});
@@ -4116,9 +4154,27 @@ function netSetupConn(conn,role){
 }
 function netPeerError(err){
   var type=err&&err.type?err.type:'';
-  if(type==='unavailable-id'){
+  if(type==='unavailable-id'&&netRole==='host'&&netHostFresh&&netHostTries<5){
+    /* a just-invented code happened to be taken: quietly pick another */
+    netHostTries++;netRoomCode='';
+    if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
+    netHostRoom();
+  }else if(type==='unavailable-id'){
     netSetStatus('Room '+netRoomCode+' is already being hosted — tap Join to enter it instead.',true);
     if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
+  }else if(type==='peer-unavailable'&&netRole==='guest'&&netRoomCode&&netJoinTries<24&&!netRetryTimer){
+    /* Guest opened the invite before the host: wait and join on our own,
+       no tapping, no re-typing the code. ~2 minutes of retries. */
+    netJoinTries++;
+    netSetStatus('Waiting for your friend to open room '+netRoomCode+
+      '… you will join automatically, nothing to tap. (Check the code matches theirs.)',true);
+    clearTimeout(netRetryTimer);
+    var waitCode=netRoomCode;
+    netRetryTimer=setTimeout(function(){
+      netRetryTimer=null;
+      if(netRole==='guest'&&netRoomCode===waitCode&&!netConnected)
+        netJoinRoom(waitCode,true);
+    },5000);
   }else if(type==='peer-unavailable'){
     netSetStatus('No one is hosting room '+netRoomCode+' yet. Check the code, or host it yourself.',true);
   }else if(type==='network'||type==='server-error'||type==='socket-error'||type==='socket-closed'){
@@ -4135,14 +4191,15 @@ function netUpdateUrl(){
   }catch(e){}
 }
 function netTeardown(silent){
-  clearTimeout(netJoinTimer);
+  clearTimeout(netJoinTimer);clearTimeout(netRetryTimer);netRetryTimer=null;
   if(netConn){try{netConn.close();}catch(e){}netConn=null;}
   if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
   netConnected=false;netRole=null;netHideAvatar();
   if(!silent)netSetStatus('Left the room — single-player as always.',true);
 }
 function netHostRoom(codeOpt){
-  var code=netCleanCode(codeOpt)||netGenCode();
+  netHostFresh=!netCleanCode(codeOpt)&&!netRoomCode;
+  var code=netCleanCode(codeOpt)||netRoomCode||netGenCode();
   netTeardown(true);
   netRoomCode=code;netRole='host';netUpdateUrl();
   netSetStatus('Opening room '+code+'…',true);
@@ -4151,7 +4208,7 @@ function netHostRoom(codeOpt){
     if(netRoomCode!==code||netRole!=='host')return;
     netPeer=new Peer(netPeerId(code),{debug:0});
     netPeer.on('open',function(){
-      netSetStatus('Hosting room '+code+' — share the code or invite link, then Enter VR. Waiting for your friend…',true);
+      netSetStatus('Hosting room '+code+' — copy the invite message and send it, then tap Enter VR. Your friend just opens the link; no login. Waiting for them…',true);
     });
     netPeer.on('connection',function(conn){
       if(netConn&&netConn.open){
@@ -4165,7 +4222,8 @@ function netHostRoom(codeOpt){
     netPeer.on('disconnected',function(){try{netPeer.reconnect();}catch(e){}});
   });
 }
-function netJoinRoom(codeOpt){
+function netJoinRoom(codeOpt,isRetry){
+  if(!isRetry)netJoinTries=0;
   var inp=document.getElementById('roomInput');
   var code=netCleanCode(codeOpt||(inp&&inp.value)||netRoomCode||netParams.room);
   if(code.length<4){
@@ -4184,7 +4242,12 @@ function netJoinRoom(codeOpt){
       netSetupConn(conn,'guest');
       clearTimeout(netJoinTimer);
       netJoinTimer=setTimeout(function(){
-        if(!netConnected)netSetStatus('Still trying to reach room '+code+
+        if(netConnected||netRole!=='guest'||netRoomCode!==code)return;
+        if(netJoinTries<3){
+          netJoinTries++;
+          netSetStatus('Still connecting to room '+code+'… retrying automatically.',true);
+          netJoinRoom(code,true);
+        }else netSetStatus('Still trying to reach room '+code+
           '… If it never connects, a strict NAT/firewall may be blocking the direct link (no TURN relay). Same Wi-Fi or a phone hotspot usually works; also make sure the host has the page open.',true);
       },15000);
     });
@@ -4253,7 +4316,7 @@ function netTick(dt){
     avatarPreviewPhone=panel.style.display==='block';
   });
   document.getElementById('hostBtn').addEventListener('click',function(){
-    ensureAudio();netHostRoom();
+    ensureAudio();netHostTries=0;netHostRoom();
   });
   document.getElementById('joinBtn').addEventListener('click',function(){
     ensureAudio();netJoinRoom();
@@ -4263,20 +4326,24 @@ function netTick(dt){
   });
   document.getElementById('leaveBtn').addEventListener('click',function(){netLeaveRoom();});
   document.getElementById('copyInviteBtn').addEventListener('click',function(){
-    var link=netInviteLink();
-    function done(){netSetStatus('Invite link copied: '+link,true);}
+    var msg=netInviteMessage();
+    function done(){netSetStatus('Invite message copied — paste it to your friend. They just open the link and tap Enter VR; no login.',true);}
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(link).then(done,function(){
-        netSetStatus('Invite link: '+link,true);
+      navigator.clipboard.writeText(msg).then(done,function(){
+        netSetStatus('Invite link: '+netInviteLink(),true);
       });
-    }else netSetStatus('Invite link: '+link,true);
+    }else netSetStatus('Invite link: '+netInviteLink(),true);
+  });
+  if(nameEl)nameEl.addEventListener('input',function(){
+    playerName=nameEl.value.trim().slice(0,16);saveGame();
+    if(netConnected)netSend({t:'look',name:netMyName(),look:avatarLook});
   });
   var roomParam=netCleanCode(netParams.room);
   if(roomParam){
     netRoomCode=roomParam;
     panel.style.display='block';
     netSetStatus(netParams.host?'Re-hosting room '+roomParam+'…'
-      :'Invite link for room '+roomParam+' — joining…',false);
+      :'Invite opened — joining room '+roomParam+' automatically. No login needed; then tap Enter VR.',false);
     setTimeout(function(){
       if(netParams.host)netHostRoom(roomParam);
       else netJoinRoom(roomParam);
