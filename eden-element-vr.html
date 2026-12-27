@@ -100,6 +100,7 @@
 
 <div class="hud" id="orbActions">
   <span class="selName" id="selName"></span>
+  <button id="breakoutBtn" type="button">Break out 3D</button>
   <button id="copyBtn" type="button">Copy</button>
   <button id="biggerBtn" type="button">Bigger</button>
   <button id="smallerBtn" type="button">Smaller</button>
@@ -110,13 +111,15 @@
   <button class="close" id="helpClose" type="button" aria-label="Close help">×</button>
   <h2>Playing in the greenhouse</h2>
   <p><strong>On Meta Quest:</strong> open this page in the Meta Quest Browser, then tap <strong>Enter VR</strong>.</p>
-  <p><strong>Move around:</strong> push the <strong>left thumbstick</strong> to walk forward, back, or sideways in the direction you're facing (a very soft vignette fades in while you walk). Flick the <strong>right thumbstick</strong> left or right to snap-turn 30°. You can wander the whole greenhouse. Your hands are shown at the controllers in a natural grip, fingers curling as you squeeze. Sitting down? The menu's <strong>Height + / −</strong> raises your viewpoint so it feels like standing, and it is remembered.</p>
+  <p><strong>Move around:</strong> push the <strong>left thumbstick</strong> to walk forward, back, or sideways in the direction you're facing (a very soft vignette fades in while you walk). Flick the <strong>right thumbstick</strong> left or right to snap-turn 30°. You can wander the whole greenhouse. Your hands are shown at the controllers in a natural grip, fingers curling as you squeeze — and wrapping right around the handle when you break out a saber, sword, bat, hammer or torch. The greenhouse is a little bigger now, with a proper stream flowing past the back glass. Sitting down? The menu's <strong>Height + / −</strong> raises your viewpoint so it feels like standing, and it is remembered.</p>
   <p><strong>Menu:</strong> press the left controller's <strong>menu (☰) button</strong> if Quest passes it through, or <strong>A</strong> (right) / <strong>X</strong> (left) — those always work. The solid floating menu has <strong>Host a room</strong> right near the top — you can host from inside VR, and your room code is shown big on the panel with waiting / joined status — plus <strong>Free Play / Creative</strong> mode buttons, Play together (join a room), Exit VR, reset or clear, undo, sound, music and garden sounds, height, My Elements sorting, your discovered recipes, and the controls. Grip-drag its header to move it anywhere. Point and tap the trigger to choose.</p>
   <p><strong>Free Play vs Creative:</strong> the menu's <strong>Free Play / Creative</strong> buttons (or <strong>Mode</strong> at the top, on phone/computer) switch modes. <strong>Free Play</strong> is your normal game — only the elements you have discovered. <strong>Creative</strong> unlocks <strong>all 154 elements</strong> and every recipe for testing: pull anything from the elements wall, combine and break freely, without having to make it first. Creative never adds to, overwrites, or merges into your saved discoveries — switch back to Free Play and your progress is exactly as you left it. The game always starts in Free Play.</p>
-  <p><strong>Mirror &amp; avatar preview:</strong> a framed mirror hangs on the <strong>left greenhouse wall</strong> — walk over and you will see yourself (your avatar, head and hands moving with you) reflected in it, along with the bench and anyone visiting. Changing your look in menu → <strong>My avatar look</strong> shows a live preview figure beside the menu as you tap each choice.</p>
+  <p><strong>Mirror &amp; avatar preview:</strong> a framed mirror hangs <strong>behind you, beside the garden door</strong> (right side of the door as you face it) — turn around and you will see yourself (your avatar, head and hands moving with you) reflected in it like a real mirror, along with the bench and anyone visiting. Changing your look in menu → <strong>My avatar look</strong> shows a live preview figure beside the menu as you tap each choice.</p>
   <p><strong>Pull out a copy:</strong> squeeze the <strong>grip</strong> button on an element in the left starter column — or in <strong>My Elements</strong> — and pull it out. The original stays in the column, just like the phone. <strong>Elements stay wherever you place them</strong>, anywhere in the room — on the bench, on a shelf, floating by the window.</p>
   <p><strong>My Elements:</strong> your discoveries sit in a wall of orbs grouped by family, with a <strong>★ Recent &amp; favourites</strong> row at the top — point at one and it grows with its name, and point + <strong>B / Y</strong> stars it as a favourite. Scroll with the <strong>right thumbstick</strong> up/down or grip-drag the body, sort by family or A–Z from the menu, and point at the header chevron + trigger to collapse it to a slim bar (same again to reopen). <strong>Grip the header and drag</strong> to move the whole wall anywhere; it stays there and is remembered. The small <strong>recipe guide</strong> panel works the same way: it shows “Next: make …” with the ingredients, tap its header with the trigger to expand your chain, grip-drag its header to move it.</p>
-  <p><strong>Hold &amp; turn:</strong> a held element follows your hand's rotation fully — rotate, spin or tilt it any way your hand moves, and it keeps that orientation where you place it. While holding one, everything on the bench that <strong>mixes with it glows</strong>, brighter as you bring them close. That hand's <strong>thumbstick up/down</strong> pushes it farther away or pulls it closer. Holding a <strong>Sword, Sword of the Spirit or a Lightsaber</strong>, press <strong>A</strong> (right) / <strong>X</strong> (left) and it <strong>breaks out of its orb</strong> into an item in your hand to wield — swing it and it whooshes with your swing speed (sabers hum as they swing; still means silent). Press A/X again, or release the grip, and it returns to orb form. While holding any element A/X does this instead of opening the menu; the menu opens as before when you are not holding anything.</p>
+  <p><strong>Hold &amp; turn:</strong> when you first grab an element its picture turns to <strong>face you flat</strong>, whatever angle you grabbed it from; after that it follows your hand's rotation fully and keeps whatever direction you last turned it. That hand's <strong>thumbstick up/down</strong> pushes it farther away or pulls it closer, and <strong>thumbstick left/right rotates it</strong> left or right. While holding one, everything that <strong>mixes with it glows</strong>, brighter as you bring them close. Put your hand <strong>inside an element's sphere</strong> and squeeze — a little tick tells you your hand is in it — and you grab that one.</p>
+  <p><strong>Break out into 3D (every element):</strong> grip any element at any distance and press <strong>A</strong> (right) / <strong>X</strong> (left): it <strong>breaks out of its orb into its real 3D object</strong> and comes to your hand — a transparent droplet for Water, a deer for Animal, a lightsaber in your fist. <strong>Let go and it stays 3D</strong>, sitting where you leave it; only gripping it again and pressing A/X puts it back in the orb. Sabers hum softly while out and bend in pitch as you swing, like the films. While holding any element A/X does this instead of opening the menu; the menu opens as before when you are not holding anything. On phone/computer, select an element and tap <strong>Break out 3D</strong>.</p>
+  <p><strong>Throwing:</strong> swing your hand and let go — the element flies, bounces, and <strong>lands and stays where it lands</strong> (bench, shelf or floor), with a soft shadow showing where it will come down and a thud you can feel. A gentle release still places it exactly where you leave it. Throw <strong>Echo</strong> and it pings off the walls three or four times, softer each bounce, then fades away.</p>
   <p><strong>Combine:</strong> bring a held element <strong>right up to touching</strong> a glowing partner — it settles against it with a little tick — then let go. They have to touch; there is no long-range magnetism. A successful combine buzzes the controllers. Made a mistake? <strong>Undo</strong> in the menu brings the last pair back (it also undoes a break).</p>
   <p><strong>In your hand vs free:</strong> a held element is unmistakable — a <strong>gold tether</strong> runs from your hand to it and a <strong>gold ring</strong> circles it, with a hint floating above it. No tether and no ring means it is free, just placed/floating where you left it.</p>
   <p><strong>Two at once:</strong> grip one element in each hand and move them independently — point the free hand at a <strong>different element</strong> and squeeze its grip, just like the triggers. Bring the two together and let go to combine.</p>
@@ -156,7 +159,7 @@
     <button id="leaveBtn" type="button" style="display:none">Leave room</button>
   </div>
   <h2 style="margin-top:12px">My avatar look</h2>
-  <p>Bigscreen-style choices — tap to cycle and watch your avatar preview beside the bench change as you go. In VR the same preview stands beside the menu, and a framed mirror hangs on the left greenhouse wall so you can see yourself any time. Remembered here and shown to your partner.</p>
+  <p>Bigscreen-style choices — tap to cycle and watch your avatar preview beside the bench change as you go. In VR the same preview stands beside the menu, and a framed mirror hangs beside the garden door so you can see yourself any time. Remembered here and shown to your partner.</p>
   <div class="row" id="avatarControls"></div>
   <p style="font-size:13px;opacity:.9">Connection is peer-to-peer (PeerJS public broker for introductions only). Most home networks connect directly; strict NAT/firewalls without TURN may block some pairs — try the same Wi-Fi or a phone hotspot if joining stalls.</p>
 </section>
@@ -738,10 +741,10 @@ try{
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12;
+renderer.toneMappingExposure=1.02;
 renderer.xr.enabled=true;
 try{renderer.xr.setReferenceSpaceType('local-floor');}catch(e){}
 
@@ -802,10 +805,32 @@ function woodTexture(base,dark,planks){
 }
 
 /* ---------- lights: warm sun through the glass ---------- */
-scene.add(new THREE.HemisphereLight(0xd6efff,0x6a8f4f,1.05));
+scene.add(new THREE.HemisphereLight(0xd6efff,0x5d7f45,0.78));
+/* a simple sky/garden environment so glass, water, crystal and metal
+   pick up believable reflections instead of flat grey */
+setTimeout(function(){
+try{
+  var envC=document.createElement('canvas');envC.width=256;envC.height=128;
+  var eg=envC.getContext('2d');
+  var egrad=eg.createLinearGradient(0,0,0,128);
+  egrad.addColorStop(0,'#bfe6ff');egrad.addColorStop(0.45,'#eef7e0');
+  egrad.addColorStop(0.62,'#8fbf6a');egrad.addColorStop(1,'#4a6a3a');
+  eg.fillStyle=egrad;eg.fillRect(0,0,256,128);
+  eg.fillStyle='rgba(255,244,200,0.95)';
+  eg.beginPath();eg.arc(190,26,17,0,Math.PI*2);eg.fill();
+  var envTex=new THREE.CanvasTexture(envC);
+  envTex.mapping=THREE.EquirectangularReflectionMapping;
+  envTex.colorSpace=THREE.SRGBColorSpace;
+  var pmrem=new THREE.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromEquirectangular(envTex).texture;
+  if('environmentIntensity' in scene)scene.environmentIntensity=0.16;
+}catch(e){}
+},60);
 var windowLight=new THREE.DirectionalLight(0xffe3ae,2.9);
 windowLight.position.set(5.5,7.5,-6.5);windowLight.castShadow=true;
-windowLight.shadow.mapSize.set(1024,1024);
+windowLight.shadow.mapSize.set(1536,1536);
+windowLight.shadow.bias=-0.0004;
+windowLight.shadow.radius=4;
 windowLight.shadow.camera.left=-6;windowLight.shadow.camera.right=6;
 windowLight.shadow.camera.top=6;windowLight.shadow.camera.bottom=-4;
 scene.add(windowLight);
@@ -816,6 +841,7 @@ var fill=new THREE.DirectionalLight(0xd8f0ff,0.5);fill.position.set(-4,3,3);scen
 /* ---------- greenhouse + the garden outside its windows ---------- */
 var flicker=null;
 var butterflies=[];
+var streamWaterTex=null;
 (function buildRoom(){
   function cyl(rt,rb,h,color,x,y,z,parent,seg,rough){
     var gk='c'+rt+','+rb+','+h+','+(seg||14);
@@ -839,8 +865,9 @@ var butterflies=[];
     (parent||scene).add(m);return m;
   }
   var FRAME=0xe9e2cc,FRAME_DARK=0x5d7a52,TERRA=0xb05a38,LEAF=0x4a9a48,LEAF_D=0x35703c,LEAF_L=0x74b95e;
-  var glassMat=new THREE.MeshStandardMaterial({color:0xd8f2f7,roughness:0.08,metalness:0,
-    transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false});
+  var glassMat=new THREE.MeshPhysicalMaterial({color:0xd8f2f7,roughness:0.05,metalness:0,
+    transparent:true,opacity:0.12,side:THREE.DoubleSide,depthWrite:false,
+    clearcoat:1,envMapIntensity:1.5});
   function glassPane(w,h,x,y,z,ry){
     var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),glassMat);
     m.position.set(x,y,z);m.rotation.y=ry||0;m.renderOrder=2;scene.add(m);return m;
@@ -882,9 +909,9 @@ var butterflies=[];
 
   /* garden ground, hills, stream */
   var grassC=document.createElement('canvas');grassC.width=grassC.height=256;
-  var gg=grassC.getContext('2d');gg.fillStyle='#67a84e';gg.fillRect(0,0,256,256);
+  var gg=grassC.getContext('2d');gg.fillStyle='#57963f';gg.fillRect(0,0,256,256);
   for(var gi=0;gi<2600;gi++){
-    gg.fillStyle=['#5b9a44','#76b85a','#4f8c3e','#86c468'][gi%4];
+    gg.fillStyle=['#4c8a38','#67a84e','#427c32','#74b95e'][gi%4];
     gg.fillRect(Math.random()*256,Math.random()*256,2,4);
   }
   var grassTex=new THREE.CanvasTexture(grassC);grassTex.colorSpace=THREE.SRGBColorSpace;
@@ -908,20 +935,49 @@ var butterflies=[];
     var geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
     geo.setIndex(idx);geo.computeVertexNormals();
+    material.side=THREE.DoubleSide;   // ribbon winding faces down: never cull the stream
     var m=new THREE.Mesh(geo,material);m.receiveShadow=true;scene.add(m);return m;
   }
   var streamPts=[];
-  for(var sx=-17;sx<=5.6;sx+=1.9)streamPts.push([sx,-6.5+Math.sin(sx*0.34)*0.65]);
-  streamPts.push([6.5,-5.2],[6.9,-3.2],[6.5,-1.0],[6.9,1.4],[6.5,3.8],[7.0,6.5],[6.6,10]);
-  ribbon(streamPts,1.85,0.004,mat(0xd8c49a,1));                       // sandy banks
-  ribbon(streamPts,1.35,0.02,new THREE.MeshStandardMaterial({color:0x35b4dc,roughness:0.12,
-    transparent:true,opacity:0.93,emissive:0x14607e,emissiveIntensity:0.35}));
+  for(var sx=-17;sx<=4.8;sx+=1.6)streamPts.push([sx,-5.55+Math.sin(sx*0.34)*0.5]);
+  streamPts.push([5.7,-4.6],[6.0,-2.8],[5.7,-0.8],[6.0,1.4],[5.7,3.8],[6.1,6.5],[5.8,10]);
+  ribbon(streamPts,2.5,0.004,mat(0xd8c49a,1));                        // sandy banks
+  /* animated flowing water: streak texture scrolling along the ribbon,
+     bright enough to read clearly through the glass */
+  var waterC=document.createElement('canvas');waterC.width=waterC.height=256;
+  var wg=waterC.getContext('2d');
+  wg.fillStyle='#2ea8dc';wg.fillRect(0,0,256,256);
+  for(var wi=0;wi<90;wi++){
+    wg.strokeStyle=wi%3?'rgba(190,240,255,0.55)':'rgba(20,110,160,0.5)';
+    wg.lineWidth=2+Math.random()*3;
+    var wy=Math.random()*256,wx=Math.random()*256,wl=26+Math.random()*70;
+    wg.beginPath();wg.moveTo(wx,wy);
+    wg.quadraticCurveTo(wx+wl/2,wy+5,wx+wl,wy);wg.stroke();
+  }
+  var waterTex=new THREE.CanvasTexture(waterC);
+  waterTex.colorSpace=THREE.SRGBColorSpace;
+  waterTex.wrapS=waterTex.wrapT=THREE.RepeatWrapping;waterTex.repeat.set(7,1);
+  streamWaterTex=waterTex;
+  ribbon(streamPts,1.9,0.022,new THREE.MeshPhysicalMaterial({map:waterTex,
+    color:0xffffff,roughness:0.06,metalness:0,transparent:true,opacity:0.94,
+    clearcoat:1,emissive:0x0d4a66,emissiveIntensity:0.3,envMapIntensity:1.6}));
+  ribbon(streamPts,1.25,0.032,new THREE.MeshBasicMaterial({color:0xd8f6ff,
+    transparent:true,opacity:0.16,depthWrite:false}));
+  // reeds and rocks along the near bank so the stream reads at a glance
+  for(var rxi=-9;rxi<=5;rxi+=1.15){
+    var rz2=-4.62+Math.sin(rxi*0.34)*0.5;
+    for(var rj=0;rj<3;rj++)
+      cyl(0.014,0.02,0.55+((rxi*7+rj*13)%10)/22,rj%2?LEAF:LEAF_D,
+        rxi+rj*0.09-0.09,0.3,rz2+(rj-1)*0.07,scene,6).rotation.z=(rj-1)*0.14;
+    if(Math.round(rxi*2)%3===0)
+      ball(0.17,0x9aa0a2,rxi+0.4,0.07,rz2+0.16,scene,1.25,0.6,0.9,true).castShadow=false;
+  }
   // stepping stones across the stream + a stone path to the greenhouse
-  [[1.5,-7.3],[1.75,-6.55],[1.5,-5.8]].forEach(function(p){
+  [[1.5,-6.25],[1.75,-5.55],[1.5,-4.85]].forEach(function(p){
     var st=cyl(0.34,0.4,0.09,0x9aa0a2,p[0],0.045,p[1],scene,10,0.95);st.scale.z=0.75;
   });
   for(var pi=0;pi<4;pi++){
-    var ps=cyl(0.3,0.36,0.07,0xb0a894,1.55+(pi%2?0.14:-0.1),0.035,-5.0+pi*0.62,scene,10,0.95);
+    var ps=cyl(0.3,0.36,0.07,0xb0a894,1.55+(pi%2?0.14:-0.1),0.035,-4.35+pi*0.5,scene,10,0.95);
     ps.scale.z=0.78;
   }
   /* trees, bushes, fence, flowers */
@@ -938,13 +994,13 @@ var butterflies=[];
    [-13.5,-7,1.8],[14,-9,1.85],[-7.5,7.5,1.4],[8.5,8.5,1.5],[0.5,-13,1.6],[-3.8,-10.8,1.25]
   ].forEach(function(t,i){tree(t[0],t[1],t[2],[LEAF,LEAF_D,0x5da24a,0x74b95e][i%4]);});
   // bushes hugging the outside of the glass
-  for(var bx=-3.1;bx<=3.15;bx+=0.78){
+  for(var bx=-3.7;bx<=3.75;bx+=0.78){
     if(Math.abs(bx-1.55)<0.5)continue;               // keep the stone path clear
-    ball(0.42,[LEAF,LEAF_D,LEAF_L][Math.abs(Math.round(bx*3))%3],bx,0.3,-3.95,scene,1.15,0.78,0.9,true).castShadow=false;
+    ball(0.42,[LEAF,LEAF_D,LEAF_L][Math.abs(Math.round(bx*3))%3],bx,0.3,-4.45,scene,1.15,0.78,0.9,true).castShadow=false;
   }
-  for(var bz=-2.6;bz<=2.8;bz+=0.9){
-    ball(0.4,LEAF_D,-4.05,0.28,bz,scene,0.9,0.75,1.1,true).castShadow=false;
-    ball(0.4,LEAF,4.05,0.28,bz+0.4,scene,0.9,0.75,1.1,true).castShadow=false;
+  for(var bz=-3.1;bz<=3.3;bz+=0.9){
+    ball(0.4,LEAF_D,-4.55,0.28,bz,scene,0.9,0.75,1.1,true).castShadow=false;
+    ball(0.4,LEAF,4.55,0.28,bz+0.4,scene,0.9,0.75,1.1,true).castShadow=false;
   }
   // low garden fence beyond the stream
   var fence=new THREE.Group();scene.add(fence);
@@ -955,9 +1011,9 @@ var butterflies=[];
   function gardenSpot(){
     for(var tries=0;tries<24;tries++){
       var x=(Math.random()-0.5)*34,z=-16+Math.random()*26;
-      if(Math.abs(x)<4.4&&Math.abs(z)<4.2)continue;                 // inside the greenhouse
-      if(z>-7.7&&z<-5.2&&x<7.6)continue;                            // in the stream
-      if(x>5.3&&x<8.1&&z>-5.6)continue;
+      if(Math.abs(x)<5.0&&Math.abs(z)<4.8)continue;                 // inside the greenhouse
+      if(z>-6.9&&z<-4.3&&x<6.9)continue;                            // in the stream
+      if(x>4.6&&x<7.2&&z>-5.0)continue;
       if(z<-8.4&&z>-9.4)continue;                                   // on the fence
       return [x,z];
     }
@@ -992,7 +1048,7 @@ var butterflies=[];
   scene.add(tufts);
 
   /* greenhouse shell: glass walls, whitewashed frames, pitched glass roof */
-  var W=3.6,BACK=-3.4,FRONT=3.4,EAVE=2.9,RIDGE=4.15;
+  var W=4.1,BACK=-3.9,FRONT=3.9,EAVE=3.05,RIDGE=4.4;
   var tileC=document.createElement('canvas');tileC.width=tileC.height=512;
   var tg=tileC.getContext('2d');
   var tileCols=['#c08552','#b87848','#c98f5c','#ad6f42'];
@@ -1008,7 +1064,7 @@ var butterflies=[];
   var tileTex=new THREE.CanvasTexture(tileC);tileTex.colorSpace=THREE.SRGBColorSpace;
   tileTex.wrapS=tileTex.wrapT=THREE.RepeatWrapping;tileTex.repeat.set(3,3);
   var floor=new THREE.Mesh(new THREE.PlaneGeometry(W*2,FRONT-BACK),
-    new THREE.MeshStandardMaterial({map:tileTex,roughness:0.92}));
+    new THREE.MeshStandardMaterial({map:tileTex,roughness:0.62,envMapIntensity:0.55}));
   floor.rotation.x=-Math.PI/2;floor.position.set(0,0.001,0);floor.receiveShadow=true;scene.add(floor);
   // woven mat under the potting bench
   box(3.1,0.022,2.0,0xb7a06a,0,0.013,-1.35,scene,1);
@@ -1017,8 +1073,8 @@ var butterflies=[];
   box(W*2,0.5,0.14,0xa8763f,0,0.25,BACK,scene,0.9);
   box(0.14,0.5,FRONT-BACK,0xa8763f,-W,0.25,0,scene,0.9);
   box(0.14,0.5,FRONT-BACK,0xa8763f,W,0.25,0,scene,0.9);
-  box(3.05,0.5,0.14,0xa8763f,-2.08,0.25,FRONT,scene,0.9);
-  box(3.05,0.5,0.14,0xa8763f,2.08,0.25,FRONT,scene,0.9);
+  box(3.55,0.5,0.14,0xa8763f,-2.33,0.25,FRONT,scene,0.9);
+  box(3.55,0.5,0.14,0xa8763f,2.33,0.25,FRONT,scene,0.9);
   glassPane(W*2,EAVE-0.5,0,(EAVE+0.5)/2,BACK,0);
   glassPane(W*2,EAVE-0.5,0,(EAVE+0.5)/2,FRONT,0);
   glassPane(FRONT-BACK,EAVE-0.5,-W,(EAVE+0.5)/2,0,Math.PI/2);
@@ -1029,9 +1085,9 @@ var butterflies=[];
     shape.moveTo(-W,EAVE);shape.lineTo(W,EAVE);shape.lineTo(0,RIDGE);shape.closePath();
     var gable=new THREE.Mesh(new THREE.ShapeGeometry(shape),glassMat);
     gable.position.z=z;gable.renderOrder=2;scene.add(gable);
-    var beamL=box(3.85,0.09,0.09,FRAME,-W/2,(EAVE+RIDGE)/2,z,scene,0.7);
+    var beamL=box(4.35,0.09,0.09,FRAME,-W/2,(EAVE+RIDGE)/2,z,scene,0.7);
     beamL.rotation.z=Math.atan2(RIDGE-EAVE,W);
-    var beamR=box(3.85,0.09,0.09,FRAME,W/2,(EAVE+RIDGE)/2,z,scene,0.7);
+    var beamR=box(4.35,0.09,0.09,FRAME,W/2,(EAVE+RIDGE)/2,z,scene,0.7);
     beamR.rotation.z=-Math.atan2(RIDGE-EAVE,W);
     box(0.09,RIDGE-EAVE,0.09,FRAME,0,(EAVE+RIDGE)/2,z,scene,0.7);
   });
@@ -1089,6 +1145,13 @@ var butterflies=[];
     cyl(0.02,0.03,0.22,LEAF_D,0,0.32,0,g,6);
     ball(0.2,leafColor||LEAF,0,0.52,0,g,1.05,0.95,1.05,true);
     ball(0.13,LEAF_D,-0.15,0.43,0.04,g,1,1,1,true);
+    ball(0.12,LEAF_L,0.15,0.46,-0.03,g,1,0.9,1,true);
+    for(var li=0;li<7;li++){
+      var la=li/7*Math.PI*2;
+      var lf=ball(0.075,li%2?LEAF_L:(leafColor||LEAF),
+        Math.cos(la)*0.17,0.5+((li*37)%10)/55,Math.sin(la)*0.17,g,1.6,0.42,0.85,false);
+      lf.rotation.y=-la;lf.rotation.z=-0.5;
+    }
     if(flowers){
       [[0.12,0.62,0.1],[-0.15,0.55,0.08]].forEach(function(f,i){
         ball(0.045,[0xe86a9a,0xf2c94c,0xffffff,0xe85a4a][i%4],f[0],f[1],f[2],g,1,0.8,1,false);
@@ -1127,19 +1190,19 @@ var butterflies=[];
     g.traverse(function(m){m.castShadow=false;});
     return g;
   }
-  shelfUnit(-2.42,-3.08,0);
-  shelfUnit(2.42,-3.08,0);
+  shelfUnit(-2.75,-3.58,0);
+  shelfUnit(2.75,-3.58,0);
   [-1,1].forEach(function(side){
-    var crate=box(0.62,0.42,0.5,0x9a6a3a,side*3.18,0.21,0.55,scene,0.95);
+    var crate=box(0.62,0.42,0.5,0x9a6a3a,side*3.68,0.21,0.55,scene,0.95);
     crate.castShadow=false;
-    var sideTray=seedlingTray();sideTray.position.set(side*3.18,0.42,0.55);
+    var sideTray=seedlingTray();sideTray.position.set(side*3.68,0.42,0.55);
     sideTray.rotation.y=Math.PI/2;scene.add(sideTray);
     var sidePlant=plant(1.25,side<0?LEAF_L:LEAF,TERRA,side>0);
-    sidePlant.position.set(side*3.05,0,1.45);scene.add(sidePlant);
+    sidePlant.position.set(side*3.55,0,1.55);scene.add(sidePlant);
   });
   // big floor plants in the corners + beside the bench
-  [[-3.0,-2.75,1.7,LEAF],[3.0,-2.75,1.5,LEAF_D],[-3.0,2.75,1.6,LEAF_L],
-   [3.0,2.75,1.7,LEAF],[-1.68,-0.92,1.15,LEAF],[1.72,-2.35,1.25,LEAF_L]
+  [[-3.5,-3.25,1.7,LEAF],[3.5,-3.25,1.5,LEAF_D],[-3.5,3.25,1.6,LEAF_L],
+   [3.5,3.25,1.7,LEAF],[-1.68,-0.92,1.15,LEAF],[1.72,-2.35,1.25,LEAF_L]
   ].forEach(function(p,i){
     var pl=plant(p[2],p[3],i%2?0x7a9a8a:TERRA,i%2===0);
     pl.position.set(p[0],0,p[1]);scene.add(pl);
@@ -1208,15 +1271,15 @@ var butterflies=[];
   ch.fillStyle='#ffe9a8';ch.textAlign='center';ch.font='600 64px Georgia, serif';
   ch.fillText('In the greenhouse',400,110);
   ch.fillStyle='#ffffff';ch.textAlign='left';ch.font='27px Georgia, serif';
-  var lines=['Left stick: walk around.','Right stick: turn / scroll.','Menu: left ☰ button,','   or A / X (always works).','   Height +/-, garden sounds','   are in the menu.','','Grip a column element,','pull out a copy. Elements','stay wherever you place','them, anywhere in the room.','Holding: stick up/down','pushes / pulls the element.','','Grip + bring two together','= combine. Gold tether +','ring = in your hand; none','means free / placed.','Grip a different element','with the other hand =','hold two independently.','In hand range, grip with','BOTH hands, pull = break.','Other grip in air = resize.','','Grip + trigger = copy.','Grip + B / Y = erase.','Grip any panel/menu to move','it. Wrist turn rotates','whatever you are holding.','Menu: Play together to','share with a friend.','Discoveries are saved','on this headset.'];
+  var lines=['Left stick: walk around.','Right stick: turn / scroll.','Menu: left ☰ button,','   or A / X (not holding).','   Height +/-, garden sounds','   are in the menu.','','Grip a column element,','pull out a copy. It faces','you when first grabbed.','Hand inside a sphere +','grip = grab that one.','Holding: stick up/down','push/pull, left/right turns.','','Holding + A / X = break','out into 3D, comes to hand.','Stays 3D when released;','grip + A / X = back in orb.','Throw: swing + let go —','lands where it falls.','Echo bounces, then fades.','','Grip + bring two together','= combine. Gold tether +','ring = in your hand.','Both hands on it, pull','apart = break in two.','Other grip in air = resize.','Grip + trigger = copy.','Grip + B / Y = erase.','Mirror: beside the door,','behind you. Discoveries','are saved on this headset.'];
   lines.forEach(function(l,i){ch.fillText(l,64,158+i*24.5);});
   var chTex=new THREE.CanvasTexture(chC);chTex.colorSpace=THREE.SRGBColorSpace;
   var board=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.3,0.05),
     [mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),
      new THREE.MeshStandardMaterial({map:chTex,roughness:0.9}),mat(0x6e4a26)]);
-  board.position.set(2.22,2.08,BACK+0.1);scene.add(board);
-  box(1.16,0.08,0.09,0x6e4a26,2.22,2.77,BACK+0.1);
-  box(1.16,0.08,0.09,0x6e4a26,2.22,1.39,BACK+0.1);
+  board.position.set(2.55,2.15,BACK+0.1);scene.add(board);
+  box(1.16,0.08,0.09,0x6e4a26,2.55,2.84,BACK+0.1);
+  box(1.16,0.08,0.09,0x6e4a26,2.55,1.46,BACK+0.1);
 
   /* the wooden potting bench: play area (same place and size as before) */
   var bench=new THREE.Group();scene.add(bench);
@@ -1826,7 +1889,7 @@ function labelSprite(text){
   g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2,58);
   var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false}));
-  sp.renderOrder=6;sp.scale.set(0.136*w/112,0.136,1);return sp;
+  sp.renderOrder=6;sp.scale.set(0.102*w/112,0.102,1);return sp;  // 25% smaller
 }
 function fitSourceLabel(orb,groupScale){
   var maxLocal=0.36/groupScale;
@@ -2057,13 +2120,17 @@ function makeOrb(name,kind){
     new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:0}));
   ring.rotation.x=Math.PI/2.4;spin.add(ring);
   var orb={name:name,kind:kind,group:group,spin:spin,core:core,glow:glow,icon:icon,iconBack:iconBack,label:label,ring:ring,
-    wielded:false,wieldGroup:null,wieldBladeMat:null,
+    wielded:false,wieldGroup:null,wieldBladeMat:null,animParts:[],
+    labelBase:label.scale.clone(),vel:new THREE.Vector3(),
+    angVel:new THREE.Vector3(),flying:false,resting:false,bounces:0,
+    fadeOut:0,shadow:null,
     size:1,baseScale:1,inList:false,basePos:new THREE.Vector3(),phase:Math.random()*Math.PI*2,
     grabbedBy:null,shake:0,grow:0,visible:true,yaw:0,
     quaternion:new THREE.Quaternion(),netTarget:null,glowLevel:0};
   core.userData.orb=orb;orbs.push(orb);return orb;
 }
 function removeOrb(orb){
+  if(orb.shadow){scene.remove(orb.shadow);orb.shadow=null;}
   if(orb.kind==='play'&&orb.netId&&typeof netBroadcastRemove==='function')netBroadcastRemove(orb);
   if(orb.group.parent)orb.group.parent.remove(orb.group);
   var i=orbs.indexOf(orb);if(i>=0)orbs.splice(i,1);
@@ -2073,7 +2140,7 @@ function removeOrb(orb){
 /* Elements stay wherever they are placed, anywhere in the greenhouse.
    This only keeps them inside the glass and off the floor / ceiling —
    there is no snapping back to the bench. */
-var ROOM={minX:-3.25,maxX:3.25,minY:0.28,maxY:2.65,minZ:-3.05,maxZ:3.05};
+var ROOM={minX:-3.75,maxX:3.75,minY:0.14,maxY:2.8,minZ:-3.55,maxZ:3.55};
 function clampToRoom(p){
   p.x=THREE.MathUtils.clamp(p.x,ROOM.minX,ROOM.maxX);
   p.y=THREE.MathUtils.clamp(p.y,ROOM.minY,ROOM.maxY);
@@ -2090,6 +2157,7 @@ function spawnPlayOrb(name,pos,size,netId){
   orb.basePos.copy(pos.clone());   // may start at a column; stays wherever dropped
   orb.group.position.copy(orb.basePos);
   orb.group.scale.setScalar(0.01);orb.grow=1;
+  orb.shadow=makeBlobShadow();
   scene.add(orb.group);playOrbs.push(orb);
   if(typeof netBroadcastAdd==='function')netBroadcastAdd(orb);
   return orb;
@@ -2683,51 +2751,144 @@ var SWING_ELEMENTS={'Sword':1,'Sword of the Spirit':1,'Lightsaber':1,
 function isSwingElement(name){return !!SWING_ELEMENTS[name];}
 function isSaber(name){return /Lightsaber$/.test(name);}
 var swingNodes=null;
+/* Lightsaber sound, rebuilt from how the original was made (Ben Burtt):
+   the idle hum of two old 35mm projector motors beating slowly against
+   each other, layered ~50/50 with the electronic buzz of a TV picture
+   tube; swings are that same hum pitch-bent by the Doppler shift of a
+   microphone waved past a speaker. So: two slightly detuned low
+   oscillators (the motors, slow beat between them) + a quiet filtered
+   buzz an octave-plus up (the tube), a soft steady idle hum while the
+   saber is out, and pitch — not noise volume — rising smoothly with
+   swing speed. Long smoothing everywhere: no warble, no vibration. */
 function ensureSwingNodes(){
   if(swingNodes||!audioCtx)return swingNodes;
+  var master=audioCtx.createGain();master.gain.value=0;
+  var comp=audioCtx.createDynamicsCompressor();
+  comp.threshold.value=-24;comp.ratio.value=6;
+  master.connect(comp);comp.connect(audioCtx.destination);
+  function osc(type,freq,gainVal,filterType,filterFreq){
+    var o=audioCtx.createOscillator();o.type=type;o.frequency.value=freq;
+    var f=audioCtx.createBiquadFilter();f.type=filterType||'lowpass';
+    f.frequency.value=filterFreq||600;
+    var gn=audioCtx.createGain();gn.gain.value=gainVal;
+    o.connect(f);f.connect(gn);gn.connect(master);o.start();
+    return {osc:o,gain:gn,filter:f};
+  }
+  /* the two projector motors: a hair apart, beating slowly */
+  var motorA=osc('sawtooth',58,0.5,'lowpass',340);
+  var motorB=osc('sawtooth',58.7,0.42,'lowpass',340);
+  var body=osc('triangle',116,0.34,'lowpass',520);
+  /* the picture-tube buzz: quiet, high, mostly felt as fizz */
+  var buzzOsc=osc('square',232,0.045,'bandpass',900);
+  buzzOsc.filter.Q.value=2.2;
+  /* a whisper of air noise for fast swings only */
   var len=audioCtx.sampleRate;
   var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
   var data=buf.getChannelData(0),last=0;
-  for(var i=0;i<len;i++){           // softened (pinkish) noise
+  for(var i=0;i<len;i++){
     var white=Math.random()*2-1;
-    last=(last+0.22*white)/1.22;data[i]=last*3.2;
+    last=(last+0.18*white)/1.18;data[i]=last*2.6;
   }
   var src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
   var bp=audioCtx.createBiquadFilter();bp.type='bandpass';
-  bp.frequency.value=700;bp.Q.value=1.1;
-  var gn=audioCtx.createGain();gn.gain.value=0;
-  src.connect(bp);bp.connect(gn);gn.connect(audioCtx.destination);src.start();
-  var humOsc=audioCtx.createOscillator();humOsc.type='sawtooth';
-  humOsc.frequency.value=82;
-  var humFilter=audioCtx.createBiquadFilter();humFilter.type='lowpass';
-  humFilter.frequency.value=420;
-  var humGain=audioCtx.createGain();humGain.gain.value=0;
-  humOsc.connect(humFilter);humFilter.connect(humGain);
-  humGain.connect(audioCtx.destination);humOsc.start();
-  swingNodes={bp:bp,gn:gn,humOsc:humOsc,humGain:humGain,level:0};
+  bp.frequency.value=900;bp.Q.value=0.55;
+  var noiseGain=audioCtx.createGain();noiseGain.gain.value=0;
+  src.connect(bp);bp.connect(noiseGain);noiseGain.connect(master);src.start();
+  swingNodes={master:master,motorA:motorA,motorB:motorB,body:body,
+    buzz:buzzOsc,bp:bp,noiseGain:noiseGain,level:0,doppler:1};
   return swingNodes;
 }
-/* Called every frame with the fastest held swing element's speed
-   (metres/sec equivalent), or 0 when none is held / all are still. */
-function updateSwingSound(speed,saber){
+/* speed = blade-tip speed of the fastest held swing element;
+   saber = that element is a lightsaber; saberOut = a saber is broken
+   out and held (idle hum). Sword whoosh uses the air noise only. */
+function updateSwingSound(speed,saber,saberOut){
   if(!audioCtx)return;
-  if(!soundOn||speed<=0.02){
+  var t=audioCtx.currentTime;
+  if(!soundOn||(!saberOut&&speed<=0.25)){
     if(swingNodes){
-      var t0=audioCtx.currentTime;
-      swingNodes.gn.gain.setTargetAtTime(0,t0,0.06);
-      swingNodes.humGain.gain.setTargetAtTime(0,t0,0.06);
-      swingNodes.level=0;
+      swingNodes.master.gain.setTargetAtTime(0,t,0.14);
+      swingNodes.noiseGain.gain.setTargetAtTime(0,t,0.12);
+      swingNodes.level+=(0-swingNodes.level)*0.08;
     }
     return;
   }
   var n=ensureSwingNodes();if(!n)return;
+  /* heavy smoothing: the level glides, it never chatters per-frame */
+  var energy=THREE.MathUtils.clamp((speed-0.7)/3.4,0,1);
+  n.level+=(energy-n.level)*0.07;
+  var lvl=n.level;
+  /* Doppler: pitch bends up as the blade whips through, settles back */
+  var doppler=1+lvl*0.42;
+  n.doppler+=(doppler-n.doppler)*0.09;
+  var base=58*n.doppler;
+  n.motorA.osc.frequency.setTargetAtTime(base,t,0.09);
+  n.motorB.osc.frequency.setTargetAtTime(base*1.012,t,0.09);
+  n.body.osc.frequency.setTargetAtTime(base*2,t,0.09);
+  n.buzz.osc.frequency.setTargetAtTime(base*4,t,0.09);
+  n.buzz.filter.frequency.setTargetAtTime(750+lvl*900,t,0.12);
+  if(saberOut){
+    /* steady idle hum, swelling gently with the swing */
+    n.master.gain.setTargetAtTime(0.05+lvl*0.11,t,0.1);
+    n.noiseGain.gain.setTargetAtTime(lvl*lvl*0.05,t,0.12);
+    n.bp.frequency.setTargetAtTime(800+lvl*700,t,0.14);
+  }else{
+    /* sword / orb-form whoosh: air only, soft */
+    n.master.gain.setTargetAtTime(0,t,0.1);
+    n.noiseGain.gain.setTargetAtTime(0,t,0.1);
+    if(speed>0.9){
+      n.master.gain.setTargetAtTime(0.16,t,0.08);
+      n.noiseGain.gain.setTargetAtTime(Math.min(0.5,(speed-0.9)/4),t,0.08);
+      n.bp.frequency.setTargetAtTime(650+Math.min(speed,5)*260,t,0.12);
+    }
+  }
+}
+/* ignition: the hum sweeps up and catches; retraction sweeps down */
+function sndIgnite(){
+  if(!soundOn||!audioCtx)return;
   var t=audioCtx.currentTime;
-  var energy=Math.min(1,Math.max(0,(speed-0.55)/2.6));   // still = silent
-  n.level+=(energy-n.level)*0.45;
-  n.gn.gain.setTargetAtTime(n.level*(saber?0.16:0.22),t,0.03);
-  n.bp.frequency.setTargetAtTime(520+n.level*1500+(saber?350:0),t,0.03);
-  n.humGain.gain.setTargetAtTime(saber?n.level*0.028:0,t,0.04);
-  n.humOsc.frequency.setTargetAtTime(78+n.level*46,t,0.04);
+  [58,116,232].forEach(function(f,i){
+    var o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+    var fl=audioCtx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=900;
+    o.type=i?'triangle':'sawtooth';
+    o.frequency.setValueAtTime(f*0.55,t);
+    o.frequency.exponentialRampToValueAtTime(f*1.65,t+0.16);
+    o.frequency.exponentialRampToValueAtTime(f,t+0.42);
+    gn.gain.setValueAtTime(0.0001,t);
+    gn.gain.exponentialRampToValueAtTime(i?0.03:0.075,t+0.07);
+    gn.gain.exponentialRampToValueAtTime(0.0001,t+0.5);
+    o.connect(fl);fl.connect(gn);gn.connect(audioCtx.destination);
+    o.start(t);o.stop(t+0.55);
+  });
+}
+function sndRetract(){
+  if(!soundOn||!audioCtx)return;
+  var t=audioCtx.currentTime;
+  [116,58].forEach(function(f,i){
+    var o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+    o.type=i?'sawtooth':'triangle';
+    o.frequency.setValueAtTime(f*1.5,t);
+    o.frequency.exponentialRampToValueAtTime(f*0.5,t+0.3);
+    gn.gain.setValueAtTime(i?0.05:0.03,t);
+    gn.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
+    o.connect(gn);gn.connect(audioCtx.destination);
+    o.start(t);o.stop(t+0.4);
+  });
+}
+function sndBreakout(){
+  tone(523,0.22,'triangle',0.07);tone(784,0.3,'sine',0.07,0.06);
+  tone(1047,0.36,'sine',0.05,0.12);
+}
+function sndLand(strength){
+  if(!soundOn||!audioCtx)return;
+  var s=THREE.MathUtils.clamp(strength||0.4,0.08,1);
+  tone(88,0.2,'sine',0.05+0.13*s);
+  tone(57,0.28,'sine',0.04+0.1*s,0.015);
+}
+function sndEchoBounce(n){
+  /* each wall ping a step lower and softer, like a real echo dying */
+  var f=1180*Math.pow(0.82,n-1);
+  tone(f,0.5,'sine',Math.max(0.02,0.1-n*0.018));
+  tone(f*2,0.32,'sine',Math.max(0.008,0.035-n*0.007),0.01);
 }
 /* Gentle generative background music: slow warm pads (C–Am–F–G in a
    garden-key voicing) with occasional soft pentatonic plucks, like
@@ -2950,6 +3111,8 @@ function setSelected(orb){
   orbs.forEach(function(o){o.ring.material.opacity=(o===selected)?0.95:0;});
   if(selected&&selected.kind==='play'){
     selNameEl.textContent=selected.name;
+    var bb=document.getElementById('breakoutBtn');
+    if(bb)bb.textContent=selected.wielded?'Put back in orb':'Break out 3D';
     orbActions.style.display='flex';
   }else orbActions.style.display='none';
 }
@@ -3003,7 +3166,7 @@ function recordCombine(ingredients,resultOrb){
   if(combineHistory.length>30)combineHistory.shift();
 }
 function orbSpec(o){return {name:o.name,pos:o.basePos.clone(),size:o.size,
-  quat:o.quaternion?o.quaternion.clone():null};}
+  wielded:!!o.wielded,quat:o.quaternion?o.quaternion.clone():null};}
 function clearOrbHands(orb){
   if(orb.grabbedBy){orb.grabbedBy.userData.grabbed=null;orb.grabbedBy=null;}
   if(typeof controllers!=='undefined')controllers.forEach(function(c){
@@ -3035,6 +3198,7 @@ function undoCombine(){
   var restored=last.ingredients.map(function(spec){
     var orb=spawnPlayOrb(spec.name,clampToRoom(spec.pos.clone()),spec.size);
     if(spec.quat)orb.quaternion.copy(spec.quat);
+    if(spec.wielded)setWielded(orb,true);
     orb.grow=1;burst(orb.basePos.clone(),ELEMENTS[spec.name].color);
     return orb;
   });
@@ -3074,7 +3238,7 @@ function snapTargetFor(held,desiredPos){
 function heldPlayOrbs(){
   var held=[];
   if(typeof controllers!=='undefined')controllers.forEach(function(c){
-    if(c.userData.grabbed&&!c.userData.grabbed.wielded)held.push(c.userData.grabbed);
+    if(c.userData.grabbed)held.push(c.userData.grabbed);
   });
   if(typeof dragOrb!=='undefined'&&dragOrb&&held.indexOf(dragOrb)===-1)
     held.push(dragOrb);
@@ -3167,7 +3331,1156 @@ function breakOrb(orb,posA,posB,sizeOpt){
         : name+' stays in your collection.'));
   return [a,b];
 }
-/* ---------- wield mode: swords/lightsabers break out of the orb ----------
+/* ---------- every element breaks out into a real 3D object ----------
+   Procedural models built from solid geometry (lathe / extrude / tube /
+   torus / faceted primitives) with physical materials for water, glass
+   and crystal — modelled to match each element's picture: a transparent
+   droplet for Water, a robed figure for Man, a deer for Animal, and so
+   on for all 154. Intrinsic motion (flame flicker, tornado spin, echo
+   rings, aurora sway) is tagged per part and driven in the main loop. */
+function buildElementModel(orb,g){
+  var name=orb.name,def=ELEMENTS[name],kind=def.icon;
+  var C=def.color;
+  function M(color,rough,metal,extra){
+    var o={color:color,roughness:rough==null?0.75:rough,metalness:metal||0};
+    if(extra)for(var k in extra)o[k]=extra[k];
+    return new THREE.MeshStandardMaterial(o);
+  }
+  function PHYS(color,opacity,rough,extra){
+    var o={color:color,roughness:rough==null?0.08:rough,metalness:0,
+      transparent:true,opacity:opacity,clearcoat:1,clearcoatRoughness:0.12,
+      envMapIntensity:1.4};
+    if(extra)for(var k in extra)o[k]=extra[k];
+    return new THREE.MeshPhysicalMaterial(o);
+  }
+  function glowMat(color,opacity){
+    return new THREE.MeshBasicMaterial({color:color,transparent:true,
+      opacity:opacity==null?0.35:opacity,blending:THREE.AdditiveBlending,
+      depthWrite:false});
+  }
+  function add(geo,material,x,y,z,rx,ry,rz,sx,sy,sz){
+    var m=new THREE.Mesh(geo,material);
+    m.position.set(x||0,y||0,z||0);
+    m.rotation.set(rx||0,ry||0,rz||0);
+    if(sx!=null)m.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);
+    m.castShadow=true;m.receiveShadow=true;g.add(m);return m;
+  }
+  function ball(r,material,x,y,z,sx,sy,sz){
+    return add(new THREE.SphereGeometry(r,24,18),material,x,y,z,0,0,0,sx,sy,sz);
+  }
+  function box(w,h,d,material,x,y,z,rx,ry,rz){
+    return add(new THREE.BoxGeometry(w,h,d),material,x,y,z,rx,ry,rz);
+  }
+  function cyl(rt,rb,h,material,x,y,z,rx,ry,rz,seg){
+    return add(new THREE.CylinderGeometry(rt,rb,h,seg||20),material,x,y,z,rx,ry,rz);
+  }
+  function cone(r,h,material,x,y,z,rx,ry,rz,seg){
+    return add(new THREE.ConeGeometry(r,h,seg||20),material,x,y,z,rx,ry,rz);
+  }
+  function torus(r,t,material,x,y,z,rx,ry,rz,arc){
+    return add(new THREE.TorusGeometry(r,t,12,40,arc||Math.PI*2),material,x,y,z,rx,ry,rz);
+  }
+  function lathe(pts,material,x,y,z,seg){
+    var v=pts.map(function(p){return new THREE.Vector2(Math.max(p[0],0.0001),p[1]);});
+    return add(new THREE.LatheGeometry(v,seg||28),material,x,y,z);
+  }
+  function extrude(shape,depth,material,x,y,z,rx,ry,rz){
+    var geo=new THREE.ExtrudeGeometry(shape,{depth:depth,bevelEnabled:true,
+      bevelThickness:depth*0.25,bevelSize:depth*0.2,bevelSegments:2,curveSegments:20});
+    geo.center();
+    return add(geo,material,x,y,z,rx,ry,rz);
+  }
+  function tube(pts,r,material,closed){
+    var curve=new THREE.CatmullRomCurve3(
+      pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]||0);}),!!closed);
+    return add(new THREE.TubeGeometry(curve,48,r,10,!!closed),material,0,0,0);
+  }
+  function tag(m,type,amt){
+    m.userData.anim=type;m.userData.animAmt=amt==null?1:amt;
+    m.userData.baseScale=m.scale.clone();
+    m.userData.basePos=m.position.clone();
+    m.userData.baseRot=m.rotation.clone();
+    orb.animParts.push(m);return m;
+  }
+  function shade(color,f){return new THREE.Color(color).multiplyScalar(f).getHex();}
+  function lighten(color,f){return new THREE.Color(color).lerp(new THREE.Color(0xffffff),f).getHex();}
+  var white=M(0xffffff,0.6),cream=M(0xf7f0d8,0.8),dark=M(0x2e2a26,0.7),
+      wood=M(0x8a6238,0.85),woodD=M(0x6e4a26,0.9),bark=M(0x5d4028,0.95),
+      leaf=M(0x4a9a48,0.9),leafD=M(0x35703c,0.9),leafL=M(0x74b95e,0.9),
+      terra=M(0xb05a38,0.9),stone=M(0x9aa0a2,0.95),gold=M(0xf2c94c,0.28,0.9),
+      silver=M(0xd8e2ea,0.22,0.92),skin=M(0xf0c08a,0.55);
+  function flame(x,y,z,s,inner){
+    var fg=new THREE.Group();fg.position.set(x,y,z);g.add(fg);
+    function fl(pts,material,zz){
+      var v=pts.map(function(p){return new THREE.Vector2(Math.max(p[0],0.0001),p[1]);});
+      var m=new THREE.Mesh(new THREE.LatheGeometry(v,24),material);
+      m.position.z=zz||0;m.castShadow=false;fg.add(m);return m;
+    }
+    var outer=fl([[0.001,-0.09],[0.055,-0.075],[0.075,-0.02],[0.06,0.05],[0.032,0.13],[0.001,0.21]],
+      M(0xff6a1e,0.4,0,{emissive:0xff5a00,emissiveIntensity:1.5,transparent:true,opacity:0.94}));
+    var mid=fl([[0.001,-0.07],[0.04,-0.05],[0.05,0.01],[0.036,0.08],[0.001,0.155]],
+      M(0xffa02e,0.4,0,{emissive:0xff8a00,emissiveIntensity:1.9,transparent:true,opacity:0.96}));
+    var core=fl([[0.001,-0.05],[0.024,-0.03],[0.028,0.02],[0.001,0.09]],
+      M(0xfff2b0,0.4,0,{emissive:0xffe98a,emissiveIntensity:2.4}));
+    fg.scale.setScalar(s||1);
+    [outer,mid,core].forEach(function(m,i){
+      m.userData.anim='flicker';m.userData.animAmt=0.7+i*0.35;
+      m.userData.baseScale=m.scale.clone();m.userData.basePos=m.position.clone();
+      m.userData.baseRot=m.rotation.clone();orb.animParts.push(m);
+    });
+    var halo=ball(0.11,glowMat(0xff9a3d,0.22),x,y+0.03*s,z);
+    halo.castShadow=false;halo.scale.setScalar(s||1);
+    return fg;
+  }
+  function droplet(x,y,z,s,material){
+    var d=lathe([[0.001,-0.105],[0.045,-0.095],[0.075,-0.055],[0.082,-0.005],
+      [0.066,0.055],[0.038,0.115],[0.001,0.175]],
+      material||PHYS(0x3fb6f2,0.62,0.03,{emissive:0x0d5a8a,emissiveIntensity:0.35}),x,y,z,36);
+    d.scale.setScalar(s||1);d.castShadow=false;
+    var inner=lathe([[0.001,-0.08],[0.034,-0.07],[0.052,-0.03],[0.04,0.03],[0.001,0.1]],
+      PHYS(0x9fdcff,0.5,0.02),x,y,z,28);
+    inner.scale.setScalar(s||1);inner.castShadow=false;
+    var hl=ball(0.016,M(0xffffff,0.15,0,{emissive:0xffffff,emissiveIntensity:1.6}),
+      x-0.032*(s||1),y+0.045*(s||1),z+0.062*(s||1),0.7,1.5,0.45);
+    hl.castShadow=false;
+    tag(d,'bob',0.6);tag(inner,'bob',0.6);
+    return d;
+  }
+  function ripple(x,y,z,s){
+    [0.075,0.11,0.145].forEach(function(r,i){
+      var ring=torus(r*(s||1),0.006,PHYS(0x7fd4f7,0.75,0.05),x,y,z,Math.PI/2);
+      ring.castShadow=false;tag(ring,'ripple',i);
+    });
+  }
+  function cloudPuff(x,y,z,s,material){
+    var m=material||M(0xffffff,0.95);
+    [[0,0,0,0.085],[0.075,-0.018,0.01,0.062],[-0.075,-0.02,-0.005,0.058],
+     [0.03,0.038,-0.02,0.06],[-0.035,0.03,0.025,0.052],[0,-0.035,0.03,0.07]
+    ].forEach(function(b){
+      ball(b[3]*s,m,x+b[0]*s,y+b[1]*s,z+b[2]*s,1.15,0.78,1);
+    });
+  }
+  function treeAt(x,y,z,s,canopy,apples){
+    cyl(0.016*s,0.03*s,0.17*s,bark,x,y+0.085*s,z,0,0,0.06);
+    cyl(0.01*s,0.016*s,0.11*s,bark,x+0.035*s,y+0.16*s,z,0,0,-0.6);
+    cyl(0.009*s,0.014*s,0.1*s,bark,x-0.032*s,y+0.155*s,z,0,0,0.65);
+    var cm=M(canopy||0x3e8a4a,0.92,0,{flatShading:true});
+    [[0,0.26,0,0.105],[0.07,0.2,0.02,0.072],[-0.07,0.21,-0.01,0.068],
+     [0.02,0.31,-0.03,0.07],[-0.03,0.19,0.05,0.06]].forEach(function(b,i){
+      add(new THREE.IcosahedronGeometry(b[3]*s,1),
+        i%2?leafL:cm,x+b[0]*s,y+b[1]*s,z+b[2]*s,0,i*1.3,0,1,0.92,1);
+    });
+    if(apples)[[0.08,0.24,0.06],[-0.09,0.27,0.04],[0.02,0.19,0.09],[-0.04,0.33,0.05],[0.1,0.18,-0.02]]
+      .forEach(function(p){ball(0.016*s,M(0xe83a3a,0.35),x+p[0]*s,y+p[1]*s,z+p[2]*s);});
+  }
+  function boltShape(s){
+    var sh=new THREE.Shape();
+    var pts=[[0.03,0.17],[-0.055,0.015],[-0.008,0.015],[-0.045,-0.17],[0.07,-0.005],[0.018,-0.005]];
+    sh.moveTo(pts[0][0]*s,pts[0][1]*s);
+    for(var i=1;i<pts.length;i++)sh.lineTo(pts[i][0]*s,pts[i][1]*s);
+    sh.closePath();return sh;
+  }
+  function starShape(R,r,n){
+    var sh=new THREE.Shape();
+    for(var i=0;i<n*2;i++){
+      var a=i/(n*2)*Math.PI*2-Math.PI/2,rad=i%2?r:R;
+      var px=Math.cos(a)*rad,py=Math.sin(a)*rad;
+      if(i===0)sh.moveTo(px,py);else sh.lineTo(px,py);
+    }
+    sh.closePath();return sh;
+  }
+  function figure(robeColor,opts){
+    opts=opts||{};
+    var robe=M(robeColor,0.85);
+    lathe([[0.001,-0.17],[0.085,-0.165],[0.07,-0.05],[0.052,0.05],[0.058,0.1],[0.001,0.115]],robe,0,0,0,24);
+    if(opts.sash)torus(0.056,0.014,M(opts.sash,0.6),0,0.015,0,Math.PI/2.25,0,0.5);
+    ball(0.042,skin,0,0.155,0,0.92,1.12,0.98);
+    if(opts.halo){
+      var halo=torus(0.062,0.007,M(0xffe98a,0.3,0,{emissive:0xffd95a,emissiveIntensity:1.8}),0,0.19,-0.015,0.35);
+      halo.castShadow=false;
+      var glow=ball(0.1,glowMat(0xfff2b0,0.3),0,0.14,-0.03);glow.castShadow=false;
+    }
+    if(!opts.bald){
+      var hair=M(opts.hair||0x5a3a22,0.85);
+      ball(0.045,hair,0,0.172,0.012,0.98,0.95,1);
+      cyl(0.04,0.048,0.13,hair,0,0.1,0.032,0.12);
+    }
+    if(opts.beard)ball(0.034,M(opts.beard,0.9),0,0.112,-0.026,0.95,1.3,0.8);
+    [-1,1].forEach(function(sd){
+      var arm=cyl(0.016,0.02,0.13,robe,sd*0.07,0.045,-0.01,0.25,0,sd*(opts.armsUp?-2.25:0.72));
+      ball(0.017,skin,sd*(opts.armsUp?0.115:0.105),opts.armsUp?0.13:-0.015,-0.03);
+    });
+    if(opts.staff){
+      cyl(0.009,0.011,0.34,woodD,0.115,-0.01,-0.02,0,0,0.08);
+      ball(0.016,wood,0.128,0.165,-0.02);
+    }
+  }
+  function boat(x,y,z,s){
+    var hull=lathe([[0.001,-0.05],[0.07,-0.045],[0.1,0],[0.105,0.035]],wood,x,y,z,20);
+    hull.scale.set(1.5*s,1*s,0.72*s);
+    box(0.11*s,0.07*s,0.09*s,woodD,x,y+0.07*s,z);
+    var roof=cone(0.085*s,0.05*s,M(0x9a5a34,0.9),x,y+0.13*s,z,0,Math.PI/4,0,4);
+    roof.scale.set(1.25,1,0.95);
+    box(0.03*s,0.045*s,0.012,M(0xffe9a8,0.4,0,{emissive:0xffc95a,emissiveIntensity:1.2}),x,y+0.07*s,z-0.048*s);
+  }
+  function swirlDisc(color){
+    var disc=ball(0.125,M(color,0.32,0.05),0,0,0,1,1,0.42);
+    var pts=[];
+    for(var i=0;i<=40;i++){
+      var a=i/40*Math.PI*4.4,r=0.008+i/40*0.095;
+      pts.push([Math.cos(a)*r,Math.sin(a)*r,0.048]);
+    }
+    var sp=tube(pts,0.013,M(lighten(color,0.4),0.3));
+    tag(sp,'spinZ',0.25);
+    var pts2=pts.map(function(p){return [-p[0],-p[1],-0.048];});
+    tube(pts2,0.013,M(shade(color,0.72),0.35));
+    return disc;
+  }
+  function mound(color,r,h,x,y,z,rough){
+    var m=cone(r,h,M(color,rough==null?0.95:rough,0,{flatShading:true}),x,y,z,0,0,0,26);
+    m.scale.z=0.85;return m;
+  }
+  function rockChunk(color,r,x,y,z,flat){
+    var m=add(new THREE.DodecahedronGeometry(r,0),
+      M(color,0.92,0.05,{flatShading:true}),x,y,z,
+      Math.random()*0.7,Math.random()*2,Math.random()*0.5,1,flat||0.82,0.9);
+    return m;
+  }
+  function crystalCluster(color,s){
+    var cm=PHYS(color,0.72,0.05,{emissive:color,emissiveIntensity:0.28,flatShading:true});
+    [[0,0.1,0,0.045,0.24,0],[0.065,0.06,0.02,0.034,0.16,-0.35],[-0.06,0.055,-0.01,0.03,0.14,0.4],
+     [0.03,0.04,-0.05,0.026,0.11,-0.2],[-0.035,0.035,0.045,0.024,0.1,0.25]].forEach(function(p){
+      cyl(0.001,p[3]*s,p[4]*s,cm,p[0]*s,(p[1]-0.06)*s,p[2]*s,0,0,p[5],6);
+    });
+    rockChunk(0x6a5a72,0.075*s,0,-0.085*s,0,0.55);
+  }
+  function waterDisc(r,color,x,y,z){
+    var d=cyl(r,r*1.02,0.035,PHYS(color,0.82,0.04,{emissive:shade(color,0.5),emissiveIntensity:0.4}),x,y,z,0,0,0,36);
+    d.castShadow=false;
+    [0.45,0.68,0.88].forEach(function(f,i){
+      var ring=torus(r*f,0.005,PHYS(0xbfeaff,0.7,0.05),x,y+0.02,z,Math.PI/2,0,0,Math.PI*1.5);
+      ring.castShadow=false;tag(ring,'ripple',i);
+    });
+    return d;
+  }
+  function waveCrest(color,s,foam){
+    var wm=PHYS(color,0.88,0.06,{emissive:shade(color,0.55),emissiveIntensity:0.45});
+    var arc=torus(0.105*s,0.052*s,wm,0,0.01,0,0,0,2.25,Math.PI*1.25);
+    arc.scale.z=0.72;
+    ball(0.085*s,wm,-0.05*s,-0.085*s,0,1.5,0.62,0.85);
+    if(foam!==false)[[0.1,0.1],[0.13,0.045],[0.07,0.14],[-0.02,0.15]].forEach(function(p){
+      ball(0.026*s,white,p[0]*s,p[1]*s,0.02,1.2,0.8,1);
+    });
+    tag(arc,'sway',0.5);
+  }
+  function quadruped(bodyColor,opts){
+    opts=opts||{};
+    var bm=M(bodyColor,0.85);
+    ball(0.085,bm,0,0.015,0,1.55,0.95,0.82);                       // body
+    ball(0.062,bm,0.1,0.045,0,1,0.95,0.85);                        // chest
+    cyl(0.03,0.042,0.13,bm,0.145,0.1,0,0,0,-0.7);                  // neck
+    ball(0.045,bm,0.2,0.165,0,1.25,0.92,0.8);                      // head
+    ball(0.026,M(lighten(bodyColor,0.25),0.85),0.245,0.145,0,1.35,0.8,0.75); // muzzle
+    ball(0.009,dark,0.272,0.15,0);
+    [-1,1].forEach(function(sd){
+      ball(0.0085,dark,0.215,0.18,sd*0.032);
+      cone(0.016,0.045,bm,0.175,0.215,sd*0.03,sd*0.5,0,-0.25);     // ears
+      [[0.085,sd*0.038],[-0.095,sd*0.038]].forEach(function(p){
+        cyl(0.016,0.013,0.15,bm,p[0],-0.1,p[1]);
+        ball(0.017,M(shade(bodyColor,0.7),0.9),p[0]+0.006,-0.178,p[1],1.25,0.55,1);
+      });
+    });
+    cyl(0.008,0.014,0.09,bm,-0.145,0.045,0,0,0,0.85);              // tail
+    if(opts.antlers)[-1,1].forEach(function(sd){
+      tube([[0.185,0.2,sd*0.025],[0.16,0.27,sd*0.045],[0.12,0.32,sd*0.06]],0.006,M(0xd8c49a,0.8));
+      tube([[0.165,0.255,sd*0.04],[0.19,0.3,sd*0.055]],0.0045,M(0xd8c49a,0.8));
+      tube([[0.14,0.295,sd*0.052],[0.15,0.345,sd*0.07]],0.004,M(0xd8c49a,0.8));
+    });
+    if(opts.horn){
+      cone(0.014,0.11,gold,0.235,0.24,0,0,0,-0.5);
+      var maneCols=[0xe86a9a,0xf2c94c,0x4ae0c8,0xb87aff];
+      for(var i=0;i<5;i++)
+        ball(0.026,M(maneCols[i%4],0.7),0.155-i*0.018,0.19-i*0.032,0,0.8,1.25,0.55);
+      tube([[-0.15,0.06,0],[-0.2,-0.02,0],[-0.19,-0.12,0]],0.016,M(0xe86a9a,0.7));
+    }
+    g.scale.setScalar(0.82);
+  }
+  function seaCreature(bodyColor,bellyColor,opts){
+    opts=opts||{};
+    var bm=M(bodyColor,0.38),belly=M(bellyColor,0.5);
+    ball(0.085,bm,0,0.01,0,1.7,0.92,0.78);
+    ball(0.07,belly,0.015,-0.028,0,1.55,0.72,0.66);
+    if(opts.beak)cone(0.026,0.085,bm,0.165,-0.005,0,0,0,-Math.PI/2);
+    else ball(0.042,bm,0.135,0.02,0,1.05,0.92,0.85);              // melon head
+    cone(0.035,0.075,bm,-0.02,0.095,0,0,0,0.45);                   // dorsal fin
+    [-1,1].forEach(function(sd){
+      ball(0.0085,dark,0.125,0.03,sd*0.052);
+      var fin=ball(0.042,bm,0.055,-0.055,sd*0.075,1.35,0.32,0.62); // pectoral
+      fin.rotation.x=sd*0.55;fin.rotation.z=-0.35;
+      var fluke=ball(0.05,bm,-0.165,0.035,sd*0.045,1.05,0.3,0.78); // tail flukes
+      fluke.rotation.y=sd*0.55;
+    });
+    cyl(0.02,0.038,0.09,bm,-0.145,0.025,0,0,0,Math.PI/2.25);
+    ripple(0,-0.105,0,0.9);
+    g.scale.setScalar(0.9);
+  }
+  function birdFigure(bodyColor,wingColor,opts){
+    opts=opts||{};
+    var bm=M(bodyColor,0.75),wm=M(wingColor,0.8);
+    ball(0.062,bm,0,0,0,1.35,0.95,0.85);
+    ball(0.04,bm,0.085,0.055,0);
+    cone(0.016,0.055,M(0xf28a2e,0.6),0.14,0.05,0,0,0,-Math.PI/2);
+    [-1,1].forEach(function(sd){
+      ball(0.008,dark,0.1,0.07,sd*0.03);
+      var wing=ball(0.062,wm,-0.015,0.035,sd*0.07,1.45,0.32,0.72);
+      wing.rotation.x=sd*(opts.wingsUp?-0.85:0.35);
+      wing.rotation.z=opts.wingsUp?0.55:-0.15;
+      if(opts.wingsUp)tag(wing,'flap',sd);
+    });
+    for(var i=-1;i<=1;i++){
+      var tail=box(0.11,0.008,0.026,wm,-0.115,-0.015,i*0.024,0,i*0.22,0.28);
+      if(opts.longTail)tail.scale.x=1.7;
+    }
+    if(opts.crest)for(var c=0;c<3;c++)
+      cone(0.011,0.07,M(0xffe14a,0.6,0,{emissive:0xffb830,emissiveIntensity:0.7}),
+        0.065-c*0.018,0.115,0,0,0,0.35+c*0.3);
+    if(opts.legs)[-1,1].forEach(function(sd){
+      cyl(0.004,0.004,0.07,M(0xf28a2e,0.7),0.01,-0.085,sd*0.025);
+    });
+  }
+  function molecule(atoms,bonds){
+    atoms.forEach(function(a){
+      ball(a[3],M(a[4],0.32),a[0],a[1],a[2]);
+      ball(a[3]*0.32,M(0xffffff,0.2,0,{emissive:0xffffff,emissiveIntensity:0.7}),
+        a[0]-a[3]*0.38,a[1]+a[3]*0.42,a[2]+a[3]*0.72);
+    });
+    bonds.forEach(function(b){
+      var a=atoms[b[0]],c=atoms[b[1]];
+      tube([[a[0],a[1],a[2]],[c[0],c[1],c[2]]],0.013,M(0xd8dce0,0.4));
+    });
+  }
+  function ingot(color){
+    var m=cyl(0.075,0.1,0.07,M(color,0.24,0.92),0,0,0,0,Math.PI/4,0,4);
+    m.scale.set(1.65,1,1);
+    var top=cyl(0.062,0.075,0.018,M(lighten(color,0.25),0.18,0.95),0,0.042,0,0,Math.PI/4,0,4);
+    top.scale.set(1.65,1,1);
+  }
+
+  /* ---- name-specific models first (picture-accurate) ---- */
+  switch(name){
+    case 'Water': droplet(0,0.01,0,1.15); ripple(0,-0.125,0,1.05); return;
+    case 'H2O':
+      molecule([[0,0.045,0,0.062,0xe83a3a],[-0.095,-0.05,0,0.042,0xffffff],
+        [0.095,-0.05,0,0.042,0xffffff]],[[0,1],[0,2]]);
+      ripple(0,-0.13,0,0.8); return;
+    case 'Oxygen':
+      molecule([[-0.062,0,0,0.06,0xe83a3a],[0.062,0,0,0.06,0xe83a3a]],[[0,1]]); return;
+    case 'Hydrogen':
+      molecule([[-0.055,0,0,0.052,0xf4f8fa],[0.055,0,0,0.052,0xf4f8fa]],[[0,1]]); return;
+    case 'Carbon Dioxide':
+      molecule([[-0.115,0,0,0.052,0xe83a3a],[0,0,0,0.058,0x2e3438],
+        [0.115,0,0,0.052,0xe83a3a]],[[0,1],[1,2]]); return;
+    case 'Helium':{
+      ball(0.045,M(0xe86a9a,0.35),-0.02,0.02,0);ball(0.045,M(0x4a7ae8,0.35),0.025,-0.015,0.02);
+      ball(0.04,M(0xe86a9a,0.35),0.01,0.045,-0.025);ball(0.04,M(0x4a7ae8,0.35),-0.015,-0.04,-0.01);
+      [0,1.05,2.1].forEach(function(a,i){
+        var orbit=torus(0.125,0.005,M(0xf2c94c,0.35,0.6),0,0,0,a,a*0.7,0);
+        tag(orbit,'spinZ',0.5+i*0.22);
+        ball(0.016,M(0x7ac8f0,0.3,0,{emissive:0x2e9be6,emissiveIntensity:0.8}),
+          Math.cos(a*2)*0.125,Math.sin(a*2)*0.09,0.05);
+      }); return; }
+    case 'Fire': flame(0,-0.01,0,1.25); return;
+    case 'Earth':{
+      cyl(0.145,0.15,0.035,leaf,0,0.075,0,0,0,0,28);
+      cone(0.145,0.19,M(0x7a5230,0.95,0,{flatShading:true}),0,-0.035,0,Math.PI,0,0,9);
+      [-0.05,0,0.055].forEach(function(x,i){
+        cone(0.016,0.09,bark,x,-0.15,(i-1)*0.03,Math.PI,0,(i-1)*0.3,7);
+      });
+      treeAt(-0.055,0.09,0,0.62);
+      ball(0.032,leafL,0.075,0.115,0.03,1.2,0.75,1);
+      rockChunk(0x9aa0a2,0.028,0.1,0.1,-0.04,0.7);
+      return; }
+    case 'Animal': quadruped(0xa8763f,{antlers:true}); return;
+    case 'Polar Bear': quadruped(0xf4f8fa,{}); return;
+    case 'Unicorn': quadruped(0xf8f4fa,{horn:true}); return;
+    case 'Bird': birdFigure(0x4a8ac8,0x2e6aa8,{legs:true});
+      cyl(0.012,0.016,0.3,bark,0,-0.14,0,0,0,Math.PI/2.15); return;
+    case 'Phoenix': birdFigure(0xf28a2e,0xe85a1e,{wingsUp:true,crest:true,longTail:true});
+      flame(0,-0.1,0,0.55); return;
+    case 'Bat':{
+      ball(0.045,M(0x6a4a3a,0.9),0,0,0,0.9,1.15,0.85);
+      ball(0.032,M(0x7a5a42,0.9),0,0.065,0);
+      [-1,1].forEach(function(sd){
+        cone(0.014,0.045,M(0x6a4a3a,0.9),sd*0.022,0.11,0,0,0,-sd*0.3);
+        ball(0.007,M(0xffd95a,0.4),sd*0.014,0.07,-0.028);
+        var sh=new THREE.Shape();
+        sh.moveTo(0,0.03);sh.quadraticCurveTo(sd*0.1,0.09,sd*0.19,0.045);
+        sh.quadraticCurveTo(sd*0.15,-0.01,sd*0.12,0.005);
+        sh.quadraticCurveTo(sd*0.09,-0.045,sd*0.05,-0.01);
+        sh.quadraticCurveTo(sd*0.02,-0.04,0,-0.02);sh.closePath();
+        var wing=extrude(sh,0.006,M(0x8a5f42,0.85,0,{side:THREE.DoubleSide}),sd*0.03,0.01,0);
+        tag(wing,'flap',sd);
+      }); return; }
+    case 'Fish':{
+      var fb=M(0xf28a4a,0.45);
+      ball(0.07,fb,0,0,0,1.65,0.95,0.42);
+      ball(0.055,M(0xf8c8a0,0.5),0.01,-0.025,0,1.5,0.7,0.36);
+      var tailSh=new THREE.Shape();
+      tailSh.moveTo(0,0);tailSh.lineTo(-0.085,0.07);tailSh.lineTo(-0.065,0);
+      tailSh.lineTo(-0.085,-0.07);tailSh.closePath();
+      extrude(tailSh,0.012,M(0xe86a2e,0.55,0,{side:THREE.DoubleSide}),-0.115,0,0);
+      cone(0.032,0.06,M(0xe86a2e,0.55),-0.01,0.075,0,0,0,0.35);
+      [-1,1].forEach(function(sd){
+        ball(0.011,dark,0.085,0.02,sd*0.026);
+        var fin=ball(0.032,M(0xe86a2e,0.55),0.02,-0.035,sd*0.035,1.3,0.3,0.6);
+        fin.rotation.x=sd*0.6;
+        [0.035,0,-0.035].forEach(function(x){
+          torus(0.052,0.004,M(0xd85a2e,0.5),x,0,sd*0.027,0,0,0,Math.PI);
+        });
+      });
+      ripple(0,-0.115,0,0.75); return; }
+    case 'Dolphin': seaCreature(0x6aa8c8,0xeaf4fa,{beak:true}); return;
+    case 'Beluga': seaCreature(0xf4f8fa,0xffffff,{}); return;
+    case 'Orca': seaCreature(0x232c36,0xffffff,{});
+      ball(0.02,white,0.1,0.045,0.045,1.3,0.6,0.4);
+      ball(0.02,white,0.1,0.045,-0.045,1.3,0.6,0.4); return;
+    case 'Man': figure(0x8a6a4a,{hair:0x3a2818}); return;
+    case 'Jesus': figure(0xf7f0e0,{hair:0x5a3a22,beard:0x5a3a22,sash:0xf2c94c,halo:true,armsUp:true}); return;
+    case 'Noah': figure(0x7a5a3a,{hair:0xd8d8d8,beard:0xe8e8e8,staff:true});
+      g.position.x=-0.07; boat(0.11,-0.1,0.03,0.62); return;
+    case 'Spirit':{
+      var dove=M(0xffffff,0.55,0,{emissive:0xfff2cc,emissiveIntensity:0.55});
+      ball(0.055,dove,0,0,0,1.4,0.9,0.8);
+      ball(0.034,dove,0.08,0.045,0);
+      cone(0.012,0.04,gold,0.125,0.04,0,0,0,-Math.PI/2);
+      [-1,1].forEach(function(sd){
+        var wing=ball(0.07,dove,-0.01,0.075,sd*0.075,1.5,0.26,0.75);
+        wing.rotation.x=sd*-0.8;wing.rotation.z=0.5;tag(wing,'flap',sd);
+      });
+      for(var i=-1;i<=1;i++)box(0.1,0.007,0.024,dove,-0.11,-0.02,i*0.022,0,i*0.25,0.3);
+      var gl=ball(0.13,glowMat(0xfff2b0,0.3),0,0.02,0);gl.castShadow=false;
+      return; }
+    case 'New Creation':{
+      mound(0x58a84e,0.16,0.09,-0.05,-0.1,0);
+      mound(0x74b95e,0.13,0.075,0.08,-0.105,0.02);
+      ball(0.062,M(0xffd95a,0.4,0,{emissive:0xffb830,emissiveIntensity:1.6}),0,0.0,-0.02,1,1,0.55);
+      for(var i=0;i<7;i++){
+        var a=i/7*Math.PI;
+        cone(0.013,0.06,M(0xffe98a,0.4,0,{emissive:0xffc95a,emissiveIntensity:1.2}),
+          Math.cos(a)*0.105,Math.sin(a)*0.105,-0.02,0,0,a-Math.PI/2);
+      }
+      treeAt(0.09,-0.075,0.03,0.5); return; }
+    case 'Breath of Life':{
+      var pts=[];for(var i=0;i<=36;i++){var a=i/36*Math.PI*3.6,r=0.015+i/36*0.1;
+        pts.push([Math.cos(a)*r,Math.sin(a)*r*0.72,(i/36-0.5)*0.05]);}
+      var sw=tube(pts,0.014,PHYS(0xa8e6c9,0.75,0.1,{emissive:0x58b368,emissiveIntensity:0.5}));
+      sw.castShadow=false;tag(sw,'spinZ',0.6);
+      ball(0.03,M(0xffffff,0.4,0,{emissive:0xa8e6c9,emissiveIntensity:1}),0,0,0);
+      [[0.1,0.07],[-0.11,-0.05],[0.05,-0.1]].forEach(function(p){
+        ball(0.02,leafL,p[0],p[1],0.03,1.5,0.45,0.8);
+      }); return; }
+    case 'Baseball Bat':{
+      var bat=lathe([[0.001,-0.19],[0.02,-0.185],[0.021,-0.16],[0.016,-0.14],
+        [0.017,-0.02],[0.026,0.08],[0.034,0.15],[0.032,0.185],[0.001,0.2]],
+        M(0xd8a868,0.55),0,0,0,24);
+      torus(0.0175,0.004,M(0x8a5a33,0.8),0,-0.1,0,Math.PI/2);
+      torus(0.0175,0.004,M(0x8a5a33,0.8),0,-0.125,0,Math.PI/2);
+      return; }
+    case 'Hammer':{
+      cyl(0.017,0.02,0.3,wood,0,-0.05,0);
+      box(0.17,0.062,0.062,M(0x8a949c,0.35,0.85),0,0.125,0);
+      cyl(0.034,0.034,0.03,M(0xaab4bc,0.3,0.9),-0.095,0.125,0,0,0,Math.PI/2);
+      box(0.05,0.045,0.05,M(0x7a848c,0.4,0.85),0.1,0.135,0,0,0,-0.35);
+      return; }
+    case 'Snowman':{
+      ball(0.085,white,0,-0.085,0,1,0.92,1);
+      ball(0.062,white,0,0.045,0);
+      ball(0.045,white,0,0.145,0);
+      cone(0.013,0.07,M(0xf28a2e,0.6),0,0.14,-0.07,-Math.PI/2);
+      [-1,1].forEach(function(sd){
+        ball(0.007,dark,sd*0.016,0.16,-0.04);
+        cyl(0.006,0.009,0.13,bark,sd*0.095,0.06,0,0,0,sd*1.15);
+      });
+      torus(0.048,0.016,M(0xc83a3a,0.85),0,0.1,0,Math.PI/2.15);
+      box(0.035,0.11,0.012,M(0xc83a3a,0.85),0.035,0.03,-0.055,0.1,0,0.12);
+      [0.06,0.015,-0.03].forEach(function(y){ball(0.008,dark,0,y,-0.06);});
+      return; }
+    case 'Iron Man': case 'Robot':{
+      var robot=name==='Robot';
+      var main=robot?M(0xf0f4f6,0.35,0.3):M(0xc83a2e,0.32,0.65);
+      var trim=robot?M(0x2e3438,0.4,0.6):gold;
+      ball(0.052,main,0,0.145,0,0.92,1.08,0.98);
+      box(0.07,0.075,0.02,robot?dark:gold,0,0.14,-0.045);
+      [-1,1].forEach(function(sd){
+        ball(0.009,M(0x9feaff,0.2,0,{emissive:0x4ae8f0,emissiveIntensity:2}),sd*0.02,0.155,-0.057,1.5,0.6,0.4);
+        cyl(0.02,0.024,0.12,main,sd*0.085,0.02,0,0,0,sd*0.35);
+        ball(0.026,trim,sd*0.11,-0.045,0);
+        cyl(0.024,0.02,0.13,main,sd*0.038,-0.115,0);
+        box(0.045,0.025,0.07,trim,sd*0.038,-0.19,-0.01);
+      });
+      lathe([[0.001,-0.045],[0.055,-0.04],[0.068,0.02],[0.06,0.085],[0.001,0.095]],main,0,0,0,20);
+      ball(0.02,M(0x9feaff,0.2,0,{emissive:0x4ae8f0,emissiveIntensity:2.2}),0,0.045,-0.058,1,1,0.45);
+      if(robot){cyl(0.004,0.004,0.06,trim,0,0.225,0);ball(0.011,M(0x4ae8f0,0.3,0,{emissive:0x4ae8f0,emissiveIntensity:1.6}),0,0.26,0);}
+      return; }
+    case 'Echo':{
+      ball(0.038,M(0xeafff6,0.3,0,{emissive:0x4ae0c8,emissiveIntensity:1.5}),0,0,0);
+      [0.07,0.105,0.14].forEach(function(r,i){
+        var ring=torus(r,0.009-i*0.0015,
+          M(i%2?0x2e9be6:0x4ae0c8,0.35,0,{emissive:i%2?0x2e9be6:0x4ae0c8,
+            emissiveIntensity:0.9,transparent:true,opacity:0.92-i*0.18}),0,0,0);
+        ring.castShadow=false;tag(ring,'echoRing',i);
+      });
+      return; }
+    case 'Sound':{
+      var brass=M(0xf2c94c,0.25,0.9);
+      cone(0.075,0.13,brass,0.09,0.02,0,0,0,Math.PI/2);
+      cyl(0.014,0.014,0.16,brass,-0.03,0.02,0,0,0,Math.PI/2);
+      torus(0.045,0.011,brass,-0.045,-0.035,0,0,0,0,Math.PI*1.5);
+      [-0.02,0.015,0.05].forEach(function(x){cyl(0.009,0.009,0.035,brass,x,0.055,0);});
+      [0.1,0.135].forEach(function(r,i){
+        var arc=torus(r,0.006,M(0xf2c94c,0.4,0,{emissive:0xffb830,emissiveIntensity:0.8,transparent:true,opacity:0.8}),
+          0.1,0.02,0,0,0,-0.7,1.4);
+        tag(arc,'echoRing',i);
+      }); return; }
+    case 'Log Cabin':{
+      for(var i=0;i<5;i++){
+        cyl(0.026,0.026,0.3,M(i%2?0x9a6a3f:0x8a5f36,0.9),0,-0.11+i*0.05,0.085,0,0,Math.PI/2,12);
+        cyl(0.026,0.026,0.3,M(i%2?0x8a5f36:0x9a6a3f,0.9),0,-0.11+i*0.05,-0.085,0,0,Math.PI/2,12);
+        cyl(0.026,0.026,0.19,wood,-0.15,-0.11+i*0.05,0,Math.PI/2,0,0,12);
+        cyl(0.026,0.026,0.19,wood,0.15,-0.11+i*0.05,0,Math.PI/2,0,0,12);
+      }
+      var roof=cone(0.24,0.13,M(0x6e4a26,0.9),0,0.17,0,0,Math.PI/4,0,4);
+      roof.scale.set(1.35,1,1);
+      box(0.07,0.13,0.015,woodD,-0.06,-0.06,-0.115);
+      box(0.06,0.06,0.015,M(0xffe9a8,0.4,0,{emissive:0xffc95a,emissiveIntensity:1.4}),0.075,-0.02,-0.115);
+      box(0.045,0.1,0.045,stone,0.1,0.2,0.03);
+      cloudPuff(0.1,0.3,0.03,0.42,M(0xeef2ee,0.95));
+      return; }
+    case 'Wall':{
+      var brickCols=[0xb5563c,0xa84e36,0xc06044];
+      for(var r=0;r<5;r++)for(var cix=0;cix<3;cix++){
+        box(0.105,0.048,0.055,M(brickCols[(r+cix)%3],0.92),
+          -0.11+cix*0.11+(r%2?0.028:0),-0.11+r*0.055,0);
+      } return; }
+    case 'Brick':{
+      box(0.24,0.11,0.12,M(0xb5563c,0.92),0,0,0,0,0.35,0);
+      [-0.06,0,0.06].forEach(function(x){
+        cyl(0.016,0.016,0.012,M(0x8a3f2a,0.95),x*Math.cos(0.35),0.056,-x*Math.sin(0.35),0,0,0,12);
+      }); return; }
+    case 'Gold':{
+      [[0,0,0,0.055],[0.07,-0.02,0.02,0.042],[-0.065,-0.025,-0.01,0.046],
+       [0.03,0.045,-0.02,0.04],[-0.03,0.04,0.03,0.036]].forEach(function(p){
+        add(new THREE.DodecahedronGeometry(p[3],0),M(0xf2c94c,0.3,0.9,{flatShading:true}),
+          p[0],p[1],p[2],p[0]*4,p[1]*6,0,1,0.82,1);
+      }); return; }
+    case 'Silver': case 'Copper':{
+      var coinMat=M(name==='Silver'?0xd8dce0:0xd87a4a,0.24,0.92);
+      cyl(0.105,0.105,0.028,coinMat,0,0,0,Math.PI/2,0,0,36);
+      torus(0.09,0.008,M(lighten(name==='Silver'?0xd8dce0:0xd87a4a,0.3),0.2,0.95),0,0,-0.016);
+      extrude(starShape(0.055,0.024,5),0.01,M(lighten(name==='Silver'?0xd8dce0:0xd87a4a,0.18),0.25,0.9),0,0,-0.018);
+      return; }
+    case 'Sunflower':{
+      cyl(0.012,0.016,0.24,leafD,0,-0.06,0);
+      ball(0.045,leaf,0.055,-0.09,0,1.5,0.4,0.8);
+      ball(0.04,leaf,-0.05,-0.13,0,1.5,0.4,0.8);
+      for(var i=0;i<14;i++){
+        var a=i/14*Math.PI*2;
+        var petal=ball(0.032,M(0xf2c94c,0.65),Math.cos(a)*0.085,0.1+Math.sin(a)*0.085,-0.005,1.45,0.55,0.35);
+        petal.rotation.z=a;
+      }
+      cyl(0.058,0.058,0.03,M(0x6e4a26,0.9),0,0.1,-0.012,Math.PI/2,0,0,24);
+      for(var s2=0;s2<9;s2++)ball(0.007,M(0x4a3018,0.9),
+        (Math.random()-0.5)*0.07,0.1+(Math.random()-0.5)*0.07,-0.03);
+      return; }
+    case 'Flower':{
+      cyl(0.009,0.012,0.22,leafD,0,-0.07,0,0,0,0.06);
+      ball(0.04,leaf,0.05,-0.1,0,1.5,0.4,0.8);
+      ball(0.035,leaf,-0.045,-0.14,0,1.5,0.4,0.8);
+      for(var i=0;i<6;i++){
+        var a=i/6*Math.PI*2;
+        var petal=ball(0.045,M(0xf28ab2,0.6),Math.cos(a)*0.062,0.09+Math.sin(a)*0.062,0,1.25,0.72,0.4);
+        petal.rotation.z=a;
+      }
+      ball(0.032,M(0xf2c94c,0.55),0,0.09,-0.02,1,1,0.7);
+      return; }
+  }
+
+  /* ---- by icon kind: the rest of the 154 ---- */
+  switch(kind){
+    case 'flame': flame(0,-0.01,0,1.25); break;
+    case 'drop': droplet(0,0.01,0,1.15); ripple(0,-0.125,0,1.05); break;
+    case 'swirl': case 'air':{
+      var pts=[];for(var i=0;i<=42;i++){var a=i/42*Math.PI*4.2,r=0.012+i/42*0.105;
+        pts.push([Math.cos(a)*r,Math.sin(a)*r*0.78,(i/42-0.5)*0.06]);}
+      var sw=tube(pts,0.016,PHYS(kind==='air'?0xeaf7fa:0xcfeef2,0.8,0.15,
+        {emissive:0x9fd4da,emissiveIntensity:0.35}));
+      sw.castShadow=false;tag(sw,'spinZ',0.7);
+      [[0.12,0.06],[-0.12,-0.07]].forEach(function(p){
+        ball(0.022,leafL,p[0],p[1],0.04,1.6,0.4,0.8);
+      }); break; }
+    case 'rays':{
+      ball(0.055,M(0xfff6c8,0.35,0,{emissive:0xffe98a,emissiveIntensity:2}),0,0,0);
+      for(var i=0;i<12;i++){
+        var a=i/12*Math.PI*2;
+        cone(0.014,0.085,M(0xffe98a,0.4,0,{emissive:0xffd95a,emissiveIntensity:1.4}),
+          Math.cos(a)*0.115,Math.sin(a)*0.115,0,0,0,a-Math.PI/2);
+      }
+      var gl=ball(0.13,glowMat(0xfff2b0,0.32),0,0,0);gl.castShadow=false; break; }
+    case 'sun':{
+      ball(0.075,M(0xffb830,0.4,0,{emissive:0xff9a1e,emissiveIntensity:1.5}),0,0,0);
+      for(var i=0;i<12;i++){
+        var a=i/12*Math.PI*2;
+        cone(0.016,0.07,M(0xffc95a,0.4,0,{emissive:0xffb830,emissiveIntensity:1.2}),
+          Math.cos(a)*0.125,Math.sin(a)*0.125,0,0,0,a-Math.PI/2);
+      } break; }
+    case 'star':{
+      extrude(starShape(0.15,0.065,5),0.045,
+        M(0xf2c94c,0.3,0.55,{emissive:0xcc8a1e,emissiveIntensity:0.55}),0,0,0);
+      var gl2=ball(0.14,glowMat(0xffe98a,0.25),0,0,0);gl2.castShadow=false; break; }
+    case 'moon':{
+      var sh=new THREE.Shape();
+      sh.absarc(0,0,0.13,Math.PI*0.32,Math.PI*1.68,false);
+      sh.absarc(0.055,0,0.105,Math.PI*1.62,Math.PI*0.38,true);
+      extrude(sh,0.04,M(0xf2e8c8,0.5,0,{emissive:0xd8c898,emissiveIntensity:0.4}),0,0,0);
+      [[0.13,0.1],[-0.14,-0.12]].forEach(function(p){
+        extrude(starShape(0.028,0.012,5),0.012,M(0xffe98a,0.4,0,{emissive:0xffd95a,emissiveIntensity:1}),p[0],p[1],0);
+      }); break; }
+    case 'night': case 'starry': case 'darkness': case 'shadow':{
+      var base=name==='Shadow'?0x3a3550:name==='Darkness'?0x1c1830:0x24355e;
+      ball(0.125,M(base,0.65,0,{emissive:base,emissiveIntensity:0.5}),0,0,0);
+      if(name!=='Darkness'&&name!=='Shadow'){
+        var sh2=new THREE.Shape();
+        sh2.absarc(0,0,0.05,Math.PI*0.32,Math.PI*1.68,false);
+        sh2.absarc(0.022,0,0.04,Math.PI*1.62,Math.PI*0.38,true);
+        extrude(sh2,0.015,M(0xf2e8c8,0.5,0,{emissive:0xd8c898,emissiveIntensity:0.7}),0.045,0.04,-0.105);
+      }
+      for(var i=0;i<(name==='Starry Night'?22:10);i++){
+        var th=Math.random()*Math.PI*2,ph=Math.acos(Math.random()*1.6-0.8);
+        var st=ball(0.006+Math.random()*0.005,
+          M(0xfff6c8,0.3,0,{emissive:0xffe98a,emissiveIntensity:1.8}),
+          Math.sin(ph)*Math.cos(th)*0.127,Math.cos(ph)*0.127,Math.sin(ph)*Math.sin(th)*0.127);
+        st.castShadow=false;
+      }
+      if(name==='Starry Night'){
+        var swirl=torus(0.07,0.012,M(0x7ac8e8,0.5,0,{emissive:0x4a9ad8,emissiveIntensity:0.9,transparent:true,opacity:0.85}),
+          -0.03,-0.02,-0.11,0.3,0,0.6,Math.PI*1.6);
+        tag(swirl,'spinZ',0.4);
+      }
+      if(name==='Shadow'){
+        [-1,1].forEach(function(sd){
+          ball(0.011,M(0xb87aff,0.3,0,{emissive:0x8a4ae0,emissiveIntensity:2}),sd*0.04,0.03,-0.115,1.4,0.7,0.4);
+        });
+        cone(0.09,0.16,M(0x2a2440,0.8,0,{transparent:true,opacity:0.85}),0,-0.13,0,Math.PI,0,0,18);
+      }
+      if(name==='Darkness'){
+        var ring=torus(0.145,0.012,M(0x8a4ae0,0.4,0,{emissive:0x6a2ac8,emissiveIntensity:1.1,transparent:true,opacity:0.85}),0,0,0,1.1,0.4,0);
+        tag(ring,'spinZ',0.5);
+      } break; }
+    case 'day': case 'sky':{
+      ball(0.13,PHYS(0x8ad0f0,0.9,0.15,{emissive:0x4a9ad8,emissiveIntensity:0.35}),0,-0.02,0,1,0.82,1);
+      ball(0.045,M(0xffd95a,0.4,0,{emissive:0xffb830,emissiveIntensity:1.5}),-0.05,0.06,-0.07);
+      cloudPuff(0.055,-0.015,-0.08,0.62);
+      cloudPuff(-0.07,-0.07,-0.05,0.5); break; }
+    case 'cloud': cloudPuff(0,0,0,1.35); break;
+    case 'steam': case 'smoke':{
+      var sm=M(name==='Smoke'?0x8a8f96:0xf2f6f2,0.95,0,{transparent:true,opacity:0.92});
+      cloudPuff(0,-0.07,0,1.0,sm);
+      [[-0.04,0.03],[0.035,0.09],[-0.01,0.15]].forEach(function(p,i){
+        var puff=ball(0.045-i*0.007,sm,p[0],p[1],0,1.15,0.85,1);
+        tag(puff,'rise',i);
+      }); break; }
+    case 'rain': case 'storm':{
+      cloudPuff(0,0.075,0,1.15,M(name==='Storm'?0x5a6a8a:0xdcecf4,0.95));
+      if(name==='Storm'){
+        extrude(boltShape(0.85),0.025,M(0xffe14a,0.35,0,{emissive:0xffc95a,emissiveIntensity:1.6}),0.01,-0.07,0);
+      }else[-0.085,-0.03,0.03,0.085].forEach(function(x,i){
+        var drop=droplet(x,-0.055-(i%2)*0.035,0,0.42);
+        tag(drop,'fall',i);
+      }); break; }
+    case 'snowflake':{
+      var sm2=M(0xffffff,0.35,0,{emissive:0xd8ecf8,emissiveIntensity:0.5});
+      for(var i=0;i<6;i++){
+        var a=i/6*Math.PI*2;
+        cyl(0.008,0.008,0.27,sm2,0,0,0,0,0,a+Math.PI/2,8);
+        [-1,1].forEach(function(sd){
+          [0.07,0.11].forEach(function(r){
+            cyl(0.005,0.005,0.055,sm2,Math.cos(a)*r,Math.sin(a)*r,0,0,0,a+sd*0.8,6);
+          });
+        });
+      }
+      cyl(0.028,0.028,0.03,sm2,0,0,0,Math.PI/2,0,0,6); break; }
+    case 'ice': crystalCluster(0xb8e8f8,1.05); break;
+    case 'crystal': crystalCluster(name==='Geode'?0xb87aff:0x9a6ae8,1.1);
+      if(name==='Geode'){
+        var shell=ball(0.115,M(0x7a6a72,0.95,0,{flatShading:true,side:THREE.BackSide}),0,-0.02,0.035,1,0.92,0.8);
+        shell.castShadow=false;
+      } break;
+    case 'diamond':{
+      var dm=PHYS(0xc8f0ff,0.55,0.02,{emissive:0x7ac8e8,emissiveIntensity:0.35,flatShading:true});
+      cyl(0.085,0.105,0.055,dm,0,0.055,0,0,0,0,8);
+      cone(0.105,0.14,dm,0,-0.045,0,Math.PI,0,0,8);
+      cyl(0.055,0.085,0.03,dm,0,0.095,0,0,0,0,8);
+      var gl3=ball(0.12,glowMat(0xbfeaff,0.22),0,0,0);gl3.castShadow=false; break; }
+    case 'mountain':{
+      var rock=M(name==='Glacier'?0xa8d8ec:0x8a8f98,0.9,0,{flatShading:true});
+      cone(0.16,0.3,rock,0,0,0,0,0.4,0,7);
+      cone(0.075,0.14,M(0xffffff,0.7,0,{flatShading:true}),0,0.085,0,0,0.4,0,7);
+      cone(0.1,0.19,rock,0.12,-0.055,0.04,0,1.1,0,7);
+      cone(0.085,0.15,rock,-0.12,-0.07,-0.02,0,2,0,7);
+      if(name==='Glacier')waterDisc(0.15,0x7fd4f7,0,-0.145,0.02);
+      break; }
+    case 'hill':{
+      mound(0x5da24a,0.17,0.13,-0.03,-0.05,0);
+      mound(0x74b95e,0.12,0.095,0.1,-0.065,0.03);
+      tube([[-0.14,-0.1,-0.06],[-0.04,-0.045,-0.09],[0.05,-0.075,-0.07],[0.13,-0.03,-0.04]],
+        0.014,M(0xe8d8a8,0.95));
+      treeAt(0.07,-0.03,-0.02,0.55); break; }
+    case 'volcano':{
+      cone(0.17,0.26,M(0x7a5a4a,0.95,0,{flatShading:true}),0,-0.02,0,0,0.5,0,9);
+      cyl(0.055,0.075,0.04,M(0x5d4030,0.95),0,0.115,0,0,0,0,12);
+      ball(0.048,M(0xff6a1e,0.4,0,{emissive:0xff5a00,emissiveIntensity:1.8}),0,0.13,0,1,0.45,1);
+      tube([[0.02,0.12,-0.04],[0.06,0.03,-0.1],[0.045,-0.08,-0.13]],0.016,
+        M(0xff7a26,0.4,0,{emissive:0xff5a00,emissiveIntensity:1.5}));
+      cloudPuff(0,0.22,0,0.62,M(0xb8bcc0,0.95));
+      flame(0,0.15,0,0.5); break; }
+    case 'lava':{
+      rockChunk(0x4a3430,0.13,0,-0.03,0,0.75);
+      [[-0.05,0.045,-0.09,0.5],[0.045,0.02,-0.1,-0.4],[0,0.075,-0.07,0.1]].forEach(function(p){
+        box(0.09,0.014,0.014,M(0xff7a26,0.4,0,{emissive:0xff5a00,emissiveIntensity:1.9}),
+          p[0],p[1],p[2],0,0,p[3]);
+      });
+      ball(0.055,M(0xff6a1e,0.4,0,{emissive:0xff5a00,emissiveIntensity:1.6}),0.06,-0.11,0.05,1.4,0.4,1);
+      flame(-0.05,0.06,0,0.42); break; }
+    case 'wave': case 'crest': case 'tsunami': waveCrest(0x1e8ac4,name==='Tsunami'?1.25:1.05); break;
+    case 'flood':{
+      waterDisc(0.16,0x2e7fc4,0,-0.08,0);
+      box(0.13,0.1,0.11,cream,-0.02,0.0,0);
+      var rf=cone(0.11,0.07,M(0xb5563c,0.9),-0.02,0.085,0,0,Math.PI/4,0,4);
+      rf.scale.set(1.25,1,1.05);
+      waveCrest(0x35a8dc,0.62); g.children[g.children.length-1].position.x=0.09;
+      break; }
+    case 'lake': case 'sea': case 'ocean':{
+      var col=name==='Ocean'?0x14609a:name==='Sea'?0x1e8ac4:0x4ab0d8;
+      waterDisc(0.155,col,0,-0.04,0);
+      torus(0.155,0.018,M(0xd8c49a,0.95),0,-0.055,0,Math.PI/2);
+      if(name==='Lake'){treeAt(-0.13,-0.03,-0.06,0.6);treeAt(0.14,-0.03,-0.04,0.5,0x35703c);}
+      else waveCrest(col,0.55);
+      break; }
+    case 'river': case 'stream': case 'waterfall':{
+      if(name==='Waterfall'){
+        box(0.13,0.3,0.09,M(0x8a7a68,0.95,0,{flatShading:true}),-0.11,0.0,0);
+        box(0.13,0.3,0.09,M(0x7a6a58,0.95,0,{flatShading:true}),0.11,0.0,0);
+        var fall=box(0.11,0.27,0.025,PHYS(0x9fdcff,0.78,0.04,
+          {emissive:0x35a8dc,emissiveIntensity:0.5}),0,-0.01,-0.02);
+        fall.castShadow=false;tag(fall,'fallSheet',1);
+        waterDisc(0.15,0x4ab0d8,0,-0.155,0.02);
+        cloudPuff(0,-0.12,-0.05,0.55,M(0xffffff,0.9));
+        treeAt(-0.14,0.14,0,0.45);treeAt(0.14,0.14,0,0.4);
+      }else{
+        mound(0x74b95e,0.17,0.07,0,-0.1,0);
+        var pts2=[[-0.15,0.06],[-0.06,0.01],[0.03,-0.03],[0.12,-0.09]];
+        pts2.forEach(function(p,i){
+          var seg=cyl(0.052,0.052,0.02,PHYS(0x35b4dc,0.9,0.04,
+            {emissive:0x14607e,emissiveIntensity:0.4}),p[0],-0.055+i*0.004,p[1],0,0,0,20);
+          seg.scale.set(1.35,1,0.85);seg.castShadow=false;
+        });
+        rockChunk(0x9aa0a2,0.035,-0.1,-0.045,0.07,0.65);
+        rockChunk(0xb0a894,0.028,0.09,-0.05,0.03,0.65);
+        treeAt(-0.13,-0.07,-0.08,0.55);
+        if(name==='River')treeAt(0.14,-0.07,-0.09,0.48,0x35703c);
+      } break; }
+    case 'beach':{
+      waterDisc(0.16,0x35c4d8,0,-0.075,0);
+      cyl(0.105,0.12,0.04,M(0xf2d89a,0.95),0,-0.045,0,0,0,0,28);
+      cyl(0.014,0.02,0.19,bark,-0.03,0.05,0,0,0,0.28);
+      for(var i=0;i<6;i++){
+        var a=i/6*Math.PI*2;
+        var frond=ball(0.07,leaf,Math.cos(a)*0.065-0.055,0.16,Math.sin(a)*0.065,1.6,0.28,0.5);
+        frond.rotation.y=-a;frond.rotation.z=-0.45;
+      }
+      cone(0.075,0.035,M(0xe86a9a,0.7),0.07,0.045,0.03,0.25,0,-0.2,12);
+      cyl(0.006,0.006,0.11,white,0.07,-0.01,0.03,0.25,0,-0.2);
+      break; }
+    case 'desert':{
+      mound(0xf2c878,0.17,0.11,-0.02,-0.06,0);
+      mound(0xe8b868,0.12,0.08,0.1,-0.075,0.04);
+      cyl(0.022,0.026,0.13,M(0x4a9a5a,0.8),0.07,0.02,-0.03);
+      cyl(0.014,0.014,0.06,M(0x4a9a5a,0.8),0.105,0.045,-0.03,0,0,-0.9);
+      ball(0.032,M(0xffd95a,0.4,0,{emissive:0xffb830,emissiveIntensity:1.3}),-0.11,0.11,-0.04);
+      break; }
+    case 'swamp':{
+      waterDisc(0.155,0x5a8a6a,0,-0.06,0);
+      [[-0.09,0.03],[0.08,-0.04],[0.02,0.09]].forEach(function(p){
+        cyl(0.04,0.04,0.01,leaf,p[0],-0.035,p[1],0,0,0,18);
+        ball(0.014,M(0xf28ab2,0.6),p[0],-0.02,p[1]);
+      });
+      [-0.12,-0.1,0.12].forEach(function(x,i){
+        cyl(0.005,0.007,0.2,leafD,x,0.03,(i-1)*0.05,0,0,(i-1)*0.12);
+        cyl(0.011,0.011,0.05,bark,x+(i-1)*0.012,0.14,(i-1)*0.05);
+      }); break; }
+    case 'quicksand': case 'sand': case 'dust': case 'ash': case 'seasalt':{
+      var col=name==='Ash'?0xb8b8b8:name==='Sea Salt'?0xffffff:
+        name==='Dust'?0xd8c49a:0xe8d29a;
+      mound(col,0.15,0.13,0,-0.055,0,name==='Sea Salt'?0.55:0.98);
+      if(name==='Quicksand'){
+        [0.05,0.09,0.125].forEach(function(r,i){
+          var ring=torus(r,0.008,M(0xc8a868,0.9),0,-0.005-i*0.028,0,Math.PI/2,0,0,Math.PI*1.6);
+          tag(ring,'spinY',0.4+i*0.2);
+        });
+      }
+      if(name==='Sea Salt')waterDisc(0.15,0x35b4dc,0,-0.125,0);
+      if(name==='Ash')rockChunk(0x8a8a8a,0.04,0.06,-0.01,0.04,0.7);
+      for(var i=0;i<14;i++)
+        ball(0.006,M(lighten(col,0.25),0.9),(Math.random()-0.5)*0.2,
+          -0.02+Math.random()*0.05,(Math.random()-0.5)*0.14);
+      break; }
+    case 'mud':{
+      var pud=ball(0.14,M(0x6e4526,0.32),0,-0.07,0,1.15,0.42,1);
+      ball(0.09,M(0x8a5a33,0.38),0.03,-0.035,0.02,1.1,0.5,1);
+      [[-0.06,-0.01],[0.07,0.0],[0.0,0.03]].forEach(function(p,i){
+        var bub=ball(0.02,M(0xa8763f,0.3),p[0],p[1],0.07,1,0.75,1);
+        tag(bub,'pulse',i);
+      }); break; }
+    case 'sandstorm': case 'tornado': case 'hurricane':{
+      var funnelCol=name==='Sandstorm'?0xd8b878:0xb9c8cc;
+      var funnel=lathe([[0.02,-0.16],[0.045,-0.08],[0.075,0.0],[0.115,0.09],[0.15,0.15]],
+        PHYS(funnelCol,0.82,0.5,{emissive:shade(funnelCol,0.6),emissiveIntensity:0.3}),0,0,0,26);
+      funnel.castShadow=false;tag(funnel,'spinY',2.2);
+      var pts3=[];for(var i=0;i<=40;i++){var t=i/40,a=t*Math.PI*5,r=0.03+t*0.115;
+        pts3.push([Math.cos(a)*r,-0.15+t*0.3,Math.sin(a)*r]);}
+      var spiral=tube(pts3,0.011,M(lighten(funnelCol,0.3),0.8,0,{transparent:true,opacity:0.9}));
+      tag(spiral,'spinY',2.2);
+      cloudPuff(0,0.17,0,1.05,M(name==='Sandstorm'?0xe8d0a0:0xdce6ea,0.95));
+      break; }
+    case 'rainbow':{
+      var cols=[0xe83a3a,0xf28a2e,0xf2d13c,0x58b368,0x2e9be6,0x8a4ae0];
+      cols.forEach(function(c,i){
+        torus(0.145-i*0.016,0.0085,M(c,0.45,0,{emissive:c,emissiveIntensity:0.45}),
+          0,-0.03,0,0,0,0,Math.PI);
+      });
+      cloudPuff(-0.145,-0.045,0,0.55);cloudPuff(0.145,-0.045,0,0.55);
+      break; }
+    case 'aurora':{
+      var cols2=[0x4ae0a8,0x2ed8e0,0x8a4ae0,0xe86ad8];
+      cols2.forEach(function(c,i){
+        var pts4=[];
+        for(var j=0;j<=8;j++){
+          var t=j/8;
+          pts4.push([(t-0.5)*0.3,Math.sin(t*Math.PI*1.6+i)*0.055+0.03-i*0.035,(i-1.5)*0.028]);
+        }
+        var ribbon=tube(pts4,0.02-i*0.002,glowMat(c,0.5-i*0.07));
+        ribbon.scale.y=2.1;ribbon.castShadow=false;tag(ribbon,'sway',i);
+      });
+      ball(0.11,M(0x1e2a4a,0.7,0,{emissive:0x14203c,emissiveIntensity:0.6}),0,-0.13,0,1.35,0.45,0.8);
+      break; }
+    case 'spectrum': case 'em':{
+      var cols3=[0xe83a3a,0xf28a2e,0xf2d13c,0x58b368,0x2e9be6,0x8a4ae0];
+      if(kind==='em'){
+        var pts5=[];for(var i=0;i<=40;i++){var t=i/40;
+          pts5.push([(t-0.5)*0.3,Math.sin(t*Math.PI*4)*0.055,0]);}
+        tube(pts5,0.009,M(0xffffff,0.4,0,{emissive:0xb8a8f0,emissiveIntensity:0.8}));
+        cols3.forEach(function(c,i){
+          ball(0.02,M(c,0.4,0,{emissive:c,emissiveIntensity:0.9}),
+            -0.125+i*0.05,Math.sin(i/5*Math.PI*4)*0.055,0);
+        });
+      }else cols3.forEach(function(c,i){
+        var wedge=box(0.24,0.026,0.012,M(c,0.45,0,{emissive:c,emissiveIntensity:0.5}),
+          0.02,0.075-i*0.03,0,0,0,-0.32+i*0.13);
+        wedge.position.x=0.03;
+      });
+      ball(0.028,M(0xffffff,0.3,0,{emissive:0xffffff,emissiveIntensity:1.6}),-0.13,0,0);
+      break; }
+    case 'prism':{
+      var tri=new THREE.Shape();
+      tri.moveTo(-0.085,-0.075);tri.lineTo(0.085,-0.075);tri.lineTo(0,0.1);tri.closePath();
+      extrude(tri,0.09,PHYS(0xd8f2fa,0.5,0.03,{emissive:0x9fd4e8,emissiveIntensity:0.3}),-0.03,0,0);
+      var beam=cyl(0.006,0.006,0.13,M(0xffffff,0.3,0,{emissive:0xffffff,emissiveIntensity:1.8}),
+        -0.145,0.03,0,0,0,Math.PI/2.3);
+      beam.castShadow=false;
+      [0xe83a3a,0xf2d13c,0x58b368,0x2e9be6].forEach(function(c,i){
+        var ray=cyl(0.005,0.009,0.14,M(c,0.4,0,{emissive:c,emissiveIntensity:1.1,transparent:true,opacity:0.9}),
+          0.1,0.015-i*0.022,0,0,0,Math.PI/2+0.12-i*0.09);
+        ray.castShadow=false;
+      }); break; }
+    case 'glass':{
+      var pane=box(0.19,0.24,0.014,PHYS(0xc8e8f0,0.38,0.03),0,0,0,0,0.3,0.08);
+      pane.castShadow=false;
+      box(0.2,0.018,0.02,silver,0,0.125,0,0,0.3,0.08);
+      box(0.2,0.018,0.02,silver,0,-0.125,0,0,0.3,0.08);
+      var shine=box(0.035,0.2,0.004,M(0xffffff,0.2,0,{transparent:true,opacity:0.55,emissive:0xffffff,emissiveIntensity:0.7}),
+        -0.04,0,-0.012,0,0.3,0.35);
+      shine.castShadow=false; break; }
+    case 'lens': case 'maglens':{
+      var lens=ball(0.105,PHYS(0xbfeaff,0.45,0.02,{emissive:0x7ac8e8,emissiveIntensity:0.3}),0,0,0,1,1,0.34);
+      lens.castShadow=false;
+      torus(0.105,0.009,gold,0,0,0);
+      var shine2=ball(0.028,M(0xffffff,0.2,0,{transparent:true,opacity:0.75,emissive:0xffffff,emissiveIntensity:1}),
+        -0.04,0.045,-0.032,0.7,1.4,0.3);
+      shine2.castShadow=false; break; }
+    case 'magglass':{
+      var lens2=ball(0.09,PHYS(0xbfeaff,0.42,0.02),0,0.045,0,1,1,0.3);
+      lens2.castShadow=false;
+      torus(0.09,0.01,gold,0,0.045,0);
+      cyl(0.013,0.016,0.15,wood,0.055,-0.09,0,0,0,0.6);
+      ball(0.018,woodD,0.098,-0.155,0); break; }
+    case 'mirror':{
+      var disc=cyl(0.09,0.09,0.014,M(0xeaf6fa,0.05,1),0,0.05,0,Math.PI/2,0,0,36);
+      disc.scale.set(0.82,1,1.12);
+      var frame=torus(0.09,0.011,gold,0,0.05,0);frame.scale.x=0.82;frame.scale.y=1.12;
+      cyl(0.011,0.014,0.13,gold,0,-0.1,0);
+      ball(0.018,gold,0,-0.17,0); break; }
+    case 'concave':{
+      var bowl=lathe([[0.001,-0.035],[0.06,-0.028],[0.1,0.005],[0.12,0.04]],
+        M(0xd8ecf4,0.06,1,{side:THREE.DoubleSide}),0,0,0,36);
+      bowl.rotation.x=Math.PI/2.4;
+      torus(0.12,0.008,silver,0,0.018,-0.028,Math.PI/2.4- Math.PI/2+Math.PI/2);
+      cyl(0.012,0.016,0.09,dark,0,-0.1,0.03,0.3);
+      cyl(0.055,0.065,0.02,dark,0,-0.145,0.045); break; }
+    case 'glasses':{
+      [-1,1].forEach(function(sd){
+        var lens3=ball(0.052,PHYS(0xc8e8f0,0.4,0.03),sd*0.062,0,0,1.15,0.9,0.18);
+        lens3.castShadow=false;
+        var rim=torus(0.052,0.006,dark,sd*0.062,0,0);rim.scale.set(1.15,0.9,1);
+        cyl(0.004,0.004,0.13,dark,sd*0.125,0.025,0.06,Math.PI/2.2,0,sd*0.15,8);
+      });
+      cyl(0.004,0.004,0.035,dark,0,0.018,0,0,0,Math.PI/2,8); break; }
+    case 'microscope':{
+      var mm=M(0x3a4a5a,0.35,0.7);
+      box(0.15,0.025,0.11,mm,0,-0.14,0);
+      cyl(0.014,0.018,0.2,mm,-0.045,-0.03,0.03,0.15);
+      box(0.13,0.014,0.1,dark,0.01,-0.055,0);
+      var tubeM=cyl(0.026,0.03,0.17,mm,0.035,0.05,-0.01,0.5,0,-0.18);
+      cyl(0.018,0.022,0.045,dark,0.065,0.135,-0.035,0.5,0,-0.18);
+      cone(0.016,0.045,silver,0.005,-0.03,-0.005,Math.PI,0,0);
+      ball(0.012,M(0xffe9a8,0.3,0,{emissive:0xffc95a,emissiveIntensity:1.2}),0.01,-0.085,0);
+      break; }
+    case 'laser':{
+      cyl(0.032,0.038,0.13,M(0x4a4a52,0.35,0.8),-0.09,0,0,0,0,Math.PI/2);
+      torus(0.036,0.007,M(0xff4a6a,0.4,0,{emissive:0xff2a4a,emissiveIntensity:1.2}),-0.035,0,0,0,Math.PI/2,0);
+      var beam2=cyl(0.006,0.006,0.24,M(0xff2a4a,0.3,0,{emissive:0xff2a4a,emissiveIntensity:2.4}),0.085,0,0,0,0,Math.PI/2);
+      beam2.castShadow=false;
+      var beamGlow=cyl(0.016,0.016,0.24,glowMat(0xff4a6a,0.35),0.085,0,0,0,0,Math.PI/2);
+      beamGlow.castShadow=false;
+      extrude(starShape(0.045,0.018,6),0.01,M(0xff8aa8,0.35,0,{emissive:0xff4a6a,emissiveIntensity:1.8}),0.21,0,0);
+      break; }
+    case 'bolt':{
+      var isPlasma=name==='Plasma';
+      extrude(boltShape(1.15),0.035,
+        M(isPlasma?0xb87aff:0xffe14a,0.35,0,{emissive:isPlasma?0x8a4ae0:0xffc95a,emissiveIntensity:1.7}),0,0,0);
+      var boltGlow=ball(0.13,glowMat(isPlasma?0xb87aff:0xffe14a,0.28),0,0,0);
+      boltGlow.castShadow=false;tag(boltGlow,'pulse',0);
+      [0.4,2.2].forEach(function(a,i){
+        var arc=torus(0.12,0.004,M(0xfff2b0,0.35,0,{emissive:0xffd95a,emissiveIntensity:1.4,transparent:true,opacity:0.85}),
+          0,0,0,a,a*0.8,0,Math.PI*1.3);
+        tag(arc,'spinZ',0.9+i*0.4);
+      });
+      if(isPlasma){
+        var core2=ball(0.075,PHYS(0x8a4ae0,0.55,0.1,{emissive:0x6a2ac8,emissiveIntensity:1.2}),0,0,0.02);
+        core2.castShadow=false;tag(core2,'pulse',0);
+        [0,1.05,2.1].forEach(function(a,i){
+          var arc=torus(0.115,0.006,M(0xe8c8ff,0.35,0,{emissive:0xb87aff,emissiveIntensity:1.5,transparent:true,opacity:0.9}),
+            0,0,0,a,a*0.8,0,Math.PI*1.5);
+          tag(arc,'spinZ',0.8+i*0.3);
+        });
+      } break; }
+    case 'battery':{
+      cyl(0.062,0.062,0.2,M(0x2e7a3e,0.4,0.3),0,-0.01,0,0,0,0,28);
+      cyl(0.064,0.064,0.045,M(0xf2c94c,0.35,0.6),0,0.075,0,0,0,0,28);
+      cyl(0.024,0.024,0.025,silver,0,0.11,0,0,0,0,16);
+      extrude(boltShape(0.42),0.012,M(0xffe14a,0.35,0,{emissive:0xffc95a,emissiveIntensity:1.1}),0,-0.02,-0.062);
+      break; }
+    case 'tesla':{
+      cyl(0.085,0.1,0.045,woodD,0,-0.14,0,0,0,0,24);
+      cyl(0.035,0.045,0.13,M(0x6a5a8a,0.5,0.4),0,-0.055,0,0,0,0,20);
+      [0,-0.035,-0.07].forEach(function(y){torus(0.048,0.008,M(0xd87a4a,0.3,0.9),0,y,0,Math.PI/2);});
+      var orbTop=ball(0.052,M(0xb8a8e8,0.25,0.6,{emissive:0x8a7ae0,emissiveIntensity:0.9}),0,0.075,0);
+      [0,1.2,2.4].forEach(function(a,i){
+        var arc=torus(0.085,0.004,M(0xa8e8ff,0.3,0,{emissive:0x7ac8f0,emissiveIntensity:1.8,transparent:true,opacity:0.9}),
+          0,0.075,0,a,a*0.7,0,Math.PI*1.4);
+        tag(arc,'spinZ',1+i*0.35);
+      }); break; }
+    case 'rod':{
+      cyl(0.008,0.012,0.3,M(0x8a6a3a,0.35,0.8),0,-0.02,0);
+      ball(0.026,gold,0,0.1,0);
+      cone(0.014,0.07,gold,0,0.165,0);
+      cyl(0.07,0.085,0.03,stone,0,-0.175,0,0,0,0,18);
+      extrude(boltShape(0.55),0.016,M(0xffe14a,0.35,0,{emissive:0xffc95a,emissiveIntensity:1.5}),0.075,0.1,0);
+      break; }
+    case 'radio':{
+      cyl(0.006,0.03,0.24,M(0x7a8a9a,0.4,0.8),0,-0.03,0,0,0,0,4);
+      [-0.09,-0.02,0.05].forEach(function(y,i){
+        box(0.1-i*0.025,0.008,0.008,M(0x7a8a9a,0.4,0.8),0,y,0);
+      });
+      ball(0.016,M(0xff4a4a,0.35,0,{emissive:0xff2a2a,emissiveIntensity:1.6}),0,0.11,0);
+      [0.055,0.09,0.125].forEach(function(r,i){
+        var arc=torus(r,0.006,M(0x4a9ad8,0.4,0,{emissive:0x2e7fc4,emissiveIntensity:0.9,transparent:true,opacity:0.9-i*0.2}),
+          0,0.11,0,0,0,-0.65,1.3);
+        tag(arc,'echoRing',i);
+        var arc2=torus(r,0.006,M(0x4a9ad8,0.4,0,{emissive:0x2e7fc4,emissiveIntensity:0.9,transparent:true,opacity:0.9-i*0.2}),
+          0,0.11,0,0,0,Math.PI-0.65,1.3);
+        tag(arc2,'echoRing',i);
+      }); break; }
+    case 'xray':{
+      box(0.19,0.24,0.012,M(0x14304a,0.5,0,{emissive:0x0d2a44,emissiveIntensity:0.7}),0,0,0,0,0.18,0.05);
+      var bone=M(0xeaf6fa,0.45,0,{emissive:0xbfeaff,emissiveIntensity:0.65});
+      box(0.07,0.08,0.008,bone,0,-0.045,-0.01,0,0.18,0.05);
+      [-0.045,-0.018,0.01,0.038].forEach(function(x,i){
+        cyl(0.008,0.009,0.1-(i===0||i===3?0.025:0),bone,x,0.055,-0.01,0,0,(i-1.5)*0.09,8);
+      });
+      cyl(0.008,0.009,0.065,bone,0.065,-0.01,-0.01,0,0,-0.8,8);
+      break; }
+    case 'formula':{
+      ball(0.07,M(0xb87aff,0.35,0,{emissive:0x8a4ae0,emissiveIntensity:1.4}),0,0,0);
+      for(var i=0;i<8;i++){
+        var a=i/8*Math.PI*2;
+        cone(0.013,0.07,M(0xe8c8ff,0.35,0,{emissive:0xb87aff,emissiveIntensity:1.2}),
+          Math.cos(a)*0.115,Math.sin(a)*0.115,0,0,0,a-Math.PI/2);
+      } break; }
+    case 'hourglass':{
+      cyl(0.085,0.085,0.022,woodD,0,0.145,0,0,0,0,24);
+      cyl(0.085,0.085,0.022,woodD,0,-0.145,0,0,0,0,24);
+      [-1,1].forEach(function(sd){cyl(0.009,0.009,0.27,wood,sd*0.072,0,0);});
+      var glassM=PHYS(0xd8f2fa,0.4,0.03);
+      var top=cone(0.062,0.13,glassM,0,0.07,0,Math.PI,0,0,24);top.castShadow=false;
+      var bot=cone(0.062,0.13,glassM,0,-0.07,0,0,0,0,24);bot.castShadow=false;
+      cone(0.04,0.07,M(0xe8c98a,0.9),0,-0.1,0,0,0,0,18);
+      cyl(0.003,0.003,0.09,M(0xe8c98a,0.9),0,-0.02,0,0,0,0,6);
+      break; }
+    case 'clock':{
+      cyl(0.125,0.125,0.04,woodD,0,0,0,Math.PI/2,0,0,36);
+      cyl(0.11,0.11,0.045,cream,0,0,-0.004,Math.PI/2,0,0,36);
+      for(var i=0;i<12;i++){
+        var a=i/12*Math.PI*2;
+        box(0.008,i%3?0.016:0.026,0.006,dark,Math.cos(a)*0.092,Math.sin(a)*0.092,-0.03,0,0,a+Math.PI/2);
+      }
+      box(0.011,0.065,0.006,dark,0.014,0.024,-0.032,0,0,-0.6);
+      box(0.008,0.09,0.006,dark,-0.026,0.03,-0.033,0,0,0.85);
+      ball(0.012,gold,0,0,-0.034); break; }
+    case 'gauge':{
+      cyl(0.095,0.095,0.045,M(0x8a949c,0.3,0.85),0,0.03,0,Math.PI/2,0,0,32);
+      cyl(0.08,0.08,0.05,cream,0,0.03,-0.004,Math.PI/2,0,0,32);
+      [0xe83a3a,0xf2c94c,0x58b368].forEach(function(c,i){
+        torus(0.062,0.009,M(c,0.5),0,0.03,-0.032,0,0,2.4-i*0.85,0.8);
+      });
+      box(0.009,0.07,0.006,M(0xe83a3a,0.5),0.02,0.055,-0.034,0,0,-0.7);
+      ball(0.011,dark,0,0.03,-0.035);
+      cyl(0.016,0.02,0.09,M(0xb87a4a,0.35,0.85),0,-0.1,0);
+      cloudPuff(0.07,0.14,0,0.45,M(0xffffff,0.95)); break; }
+    case 'torch': case 'littorch':{
+      cyl(0.02,0.027,0.24,wood,0,-0.06,0,0,0,0.05);
+      cyl(0.032,0.026,0.07,M(0x4a3420,0.95),0,0.085,0,0,0,0.05);
+      torus(0.03,0.006,bark,0,0.055,0,Math.PI/2);
+      if(kind==='littorch')flame(0,0.17,0,0.72);
+      else ball(0.026,M(0x2e2a26,0.95),0,0.13,0,1,0.8,1);
+      break; }
+    case 'campfire':{
+      for(var i=0;i<8;i++){
+        var a=i/8*Math.PI*2;
+        rockChunk(0x9aa0a2,0.032,Math.cos(a)*0.11,-0.115,Math.sin(a)*0.11,0.7);
+      }
+      [-0.5,0.15,0.8].forEach(function(r){
+        cyl(0.02,0.024,0.2,bark,0,-0.095,0,Math.PI/2.3,r,0,10);
+      });
+      flame(0,-0.01,0,1.05); break; }
+    case 'fireplace':{
+      box(0.28,0.3,0.09,M(0xa85a3a,0.92),0,0,0.03);
+      box(0.32,0.045,0.13,woodD,0,0.165,0.01);
+      box(0.15,0.17,0.1,M(0x2a1c12,0.95),0,-0.045,-0.005);
+      var arch=torus(0.075,0.02,M(0xc8b8a8,0.9),0,0.04,-0.045,0,0,0,Math.PI);
+      [-0.04,0.04].forEach(function(x){
+        cyl(0.016,0.02,0.13,bark,x,-0.115,-0.03,Math.PI/2.2,x*4,0,10);
+      });
+      flame(0,-0.045,-0.035,0.62); break; }
+    case 'tree': treeAt(0,-0.16,0,1.25,name==='Fruit Tree'?0x4a9a4a:0x3e8a4a,name==='Fruit Tree'); break;
+    case 'forest':{
+      mound(0x58a84e,0.17,0.06,0,-0.13,0);
+      treeAt(-0.09,-0.11,0.02,1.05);
+      treeAt(0.02,-0.11,-0.05,1.3,0x35703c);
+      treeAt(0.11,-0.11,0.04,0.9,0x74b95e); break; }
+    case 'plant':{
+      cyl(0.075,0.055,0.1,terra,0,-0.11,0,0,0,0,20);
+      cyl(0.068,0.068,0.025,M(0x4a3018,0.95),0,-0.055,0,0,0,0,20);
+      cyl(0.009,0.013,0.13,leafD,0,0.0,0);
+      [[-0.055,0.045,0.7],[0.055,0.07,-0.7],[0,0.11,0]].forEach(function(p){
+        var lf=ball(0.045,leaf,p[0],p[1],0,1.55,0.42,0.85);
+        lf.rotation.z=p[2];
+      }); break; }
+    case 'branch':{
+      tube([[-0.13,-0.13,0],[-0.04,-0.03,0],[0.06,0.07,0],[0.13,0.15,0]],0.017,bark);
+      tube([[0.0,0.01,0],[0.09,0.03,0.03],[0.15,0.02,0.05]],0.009,bark);
+      tube([[-0.07,-0.07,0],[-0.13,0.0,-0.03]],0.008,bark);
+      [[0.13,0.16,0],[0.16,0.03,0.05],[-0.14,0.01,-0.03],[0.07,0.1,0.02]].forEach(function(p){
+        ball(0.034,leafL,p[0],p[1],p[2],1.5,0.45,0.85);
+      }); break; }
+    case 'log':{
+      var log=cyl(0.085,0.085,0.26,M(0x8a6238,0.92),0,0,0,0,0,Math.PI/2,22);
+      [-1,1].forEach(function(sd){
+        cyl(0.082,0.082,0.012,M(0xe0c090,0.9),sd*0.132,0,0,0,0,Math.PI/2,22);
+        torus(0.05,0.005,M(0xb88a52,0.9),sd*0.14,0,0,0,Math.PI/2,0);
+        torus(0.026,0.004,M(0xb88a52,0.9),sd*0.14,0,0,0,Math.PI/2,0);
+      });
+      ball(0.035,leaf,0.05,0.09,0.03,1.4,0.5,0.9); break; }
+    case 'seed':{
+      lathe([[0.001,-0.11],[0.055,-0.09],[0.075,-0.02],[0.06,0.045],[0.001,0.07]],
+        M(0xa8763f,0.6),0,-0.02,0,24);
+      lathe([[0.001,0.02],[0.062,0.03],[0.07,0.065],[0.001,0.085]],M(0x6e4a26,0.85),0,0.01,0,24);
+      cyl(0.006,0.008,0.07,leafD,0,0.11,0,0,0,0.15);
+      ball(0.032,leafL,-0.035,0.15,0,1.5,0.45,0.85);
+      ball(0.032,leaf,0.04,0.16,0,1.5,0.45,0.85); break; }
+    case 'algae':{
+      droplet(0,0.01,0,1.1,PHYS(0x9fe8d8,0.5,0.03,{emissive:0x2e9a7a,emissiveIntensity:0.35}));
+      [[-0.03,-0.05],[0.0,-0.02],[0.035,-0.06]].forEach(function(p,i){
+        tube([[p[0],p[1],0.01],[p[0]+0.02,p[1]+0.07,0.02],[p[0]-0.015,p[1]+0.14,0.01]],
+          0.009,M(i%2?0x2e9a5a:0x4ac88a,0.7));
+      });
+      ripple(0,-0.125,0,0.95); break; }
+    case 'rock': case 'ore': case 'coal':{
+      var col=name==='Coal'||name==='Charcoal'?0x35353c:name==='Iron Ore'?0x9a6a52:0x9aa0a2;
+      rockChunk(col,0.115,0,-0.02,0,0.85);
+      rockChunk(shade(col,0.82),0.07,0.09,-0.075,0.04,0.8);
+      rockChunk(lighten(col,0.15),0.055,-0.095,-0.085,-0.02,0.8);
+      if(name==='Iron Ore')[[0.03,0.05,-0.09],[-0.05,0.0,-0.1],[0.08,-0.04,-0.06]].forEach(function(p){
+        ball(0.02,M(0xe87a30,0.5,0.4),p[0],p[1],p[2],1,0.7,0.5);
+      });
+      if(name==='Charcoal')box(0.16,0.05,0.06,M(0x2a2a30,0.95),0.02,-0.12,0.05,0,0.5,0.1);
+      break; }
+    case 'ingot': ingot(C); break;
+    case 'ibeam':{
+      var rust=M(0xa85a30,0.85,0.35);
+      box(0.3,0.045,0.11,rust,0,0.075,0);
+      box(0.3,0.045,0.11,rust,0,-0.075,0);
+      box(0.3,0.11,0.035,M(0x8a4826,0.9,0.3),0,0,0);
+      [[-0.1,0.1],[0.06,0.1],[0.12,-0.1]].forEach(function(p){
+        ball(0.018,M(0xc87a42,0.95),p[0],p[1],0.03,1.3,0.5,1);
+      }); break; }
+    case 'sandstone':{
+      var cols4=[0xd8b078,0xc89a5e,0xe0bc88,0xb88850];
+      cols4.forEach(function(c,i){
+        var slab=box(0.24-i*0.012,0.055,0.16,M(c,0.95),0,-0.085+i*0.057,0,0,(i-1.5)*0.05,0);
+      }); break; }
+    case 'ark': boat(0,-0.05,0,1.35); waterDisc(0.16,0x2e9be6,0,-0.14,0); break;
+    case 'swatch': swirlDisc(C); break;
+    case 'deer': quadruped(0xf4f8fa,{}); break;
+    case 'dolphin': seaCreature(C,0xffffff,{}); break;
+    case 'bird': birdFigure(C,shade(C,0.75),{legs:true}); break;
+    case 'man': figure(C,{}); break;
+    case 'wall':{
+      for(var i=0;i<5;i++)
+        cyl(0.026,0.026,0.3,wood,0,-0.11+i*0.05,0,0,0,Math.PI/2,12);
+      var rf2=cone(0.24,0.13,M(0x6e4a26,0.9),0,0.17,0,0,Math.PI/4,0,4);
+      rf2.scale.set(1.35,1,1); break; }
+    default:{
+      /* faceted gem in the element's own colour — never a flat picture */
+      var gem=add(new THREE.OctahedronGeometry(0.13,0),
+        PHYS(C,0.85,0.12,{emissive:shade(C,0.55),emissiveIntensity:0.5,flatShading:true}),
+        0,0,0,0.3,0.6,0,0.82,1.15,0.82);
+      var ring2=torus(0.145,0.008,M(lighten(C,0.35),0.35,0.4,{emissive:C,emissiveIntensity:0.6}),
+        0,0,0,1.15,0.3,0);
+      tag(ring2,'spinZ',0.5); break; }
+  }
+}
+
+/* ---------- break out of the orb: every element, in 3D ----------
    Every element stays an orb — until, while holding a sword or
    lightsaber, you press A (right) / X (left): it breaks out of the
    sphere into an item in your hand to wield (swing whoosh, saber
@@ -3184,6 +4497,14 @@ function buildWieldItem(orb){
   var g=new THREE.Group();
   var saber=isSaber(orb.name);
   var spirit=orb.name==='Sword of the Spirit';
+  orb.animParts=[];
+  if(!saber&&orb.name!=='Sword'&&!spirit){
+    buildElementModel(orb,g);
+    g.visible=false;
+    orb.spin.add(g);
+    orb.wieldGroup=g;
+    return g;
+  }
   function part(geo,material,x,y,z){
     var m=new THREE.Mesh(geo,material);
     m.position.set(x||0,y||0,z||0);m.castShadow=true;g.add(m);return m;
@@ -3291,40 +4612,58 @@ function setWielded(orb,on){
   orb.wielded=!!on;
   orb.core.visible=!on;orb.icon.visible=!on;
   if(orb.iconBack)orb.iconBack.visible=!on;
-  orb.glow.visible=!on;orb.label.visible=!on;orb.ring.visible=!on;
+  orb.glow.visible=!on;orb.ring.visible=!on;
+  orb.label.visible=true;   // the (smaller) name stays with the 3D object
   if(orb.wieldGroup)orb.wieldGroup.visible=!!on;
+}
+function isHandleItem(name){
+  return isSwingElement(name)||name==='Baseball Bat'||name==='Hammer'||
+    name==='Torch'||name==='Lit Torch';
 }
 function toggleWield(ctrl){
   var orb=ctrl.userData.grabbed;
   if(!orb)return;
-  if(!isSwingElement(orb.name)){
-    setMessage(orb.name+' stays an orb — swords and lightsabers break out to wield. Release it to open the menu.');
-    sndThud();
+  var otherC=otherController(ctrl);
+  if(otherC&&otherC.userData.resizing&&otherC.userData.resizing.orb===orb){
+    setMessage('Finish resizing / breaking first, then press A/X to break out.');
     return;
   }
+  var key=ctrl.userData.handedness==='left'?'X':'A';
   if(!orb.wielded){
+    /* Break out at ANY grab distance: the 3D object comes to your hand.
+       It then STAYS broken out when you let go — only gripping it again
+       and pressing A/X puts it back in the orb. */
     ctrl.userData.preWieldGrabDist=ctrl.userData.grabDist;
-    ctrl.userData.grabDist=0.1;    // bring it into the hand
+    ctrl.userData.grabDist=isHandleItem(orb.name)?0.03:0.17;
     setWielded(orb,true);
-    orb.snapOrb=null;
-    /* blade aligned to the hand from this moment */
-    orb.quaternion.copy(controllerQuat(ctrl).multiply(WIELD_ALIGN));
+    orb.snapOrb=null;orb.flying=false;orb.fadeOut=0;
+    if(isHandleItem(orb.name)){
+      /* handle aligned through the fist from this moment */
+      orb.quaternion.copy(controllerQuat(ctrl).multiply(WIELD_ALIGN));
+    }else{
+      /* face you flat, like a fresh grab */
+      var cam=new THREE.Vector3();camera.getWorldPosition(cam);
+      orb.quaternion.setFromEuler(new THREE.Euler(0,
+        Math.atan2(cam.x-orb.basePos.x,cam.z-orb.basePos.z),0));
+    }
     ctrl.userData.grabQuat={ctrlInv:controllerQuat(ctrl).invert(),
       orb:orb.quaternion.clone()};
-    tone(196,0.3,'sawtooth',0.05);tone(392,0.35,'triangle',0.06,0.05);
-    if(isSaber(orb.name))tone(82,0.5,'sawtooth',0.05,0.02);
-    buzz(ctrl,0.6,90);
-    setMessage(orb.name+' breaks out of the orb — swing it! Press '+
-      (ctrl.userData.handedness==='left'?'X':'A')+' again, or release, to return it to an orb.');
+    burst(orb.basePos.clone(),ELEMENTS[orb.name].color);
+    burst(orb.basePos.clone(),0xffffff);
+    if(isSaber(orb.name))sndIgnite();else sndBreakout();
+    buzz(ctrl,0.65,95);
+    setTimeout(function(){buzz(ctrl,0.35,50);},105);
+    setMessage(orb.name+' breaks out of its orb into 3D — it comes to your hand '+
+      'and stays 3D when you let go. Grip it and press '+key+' again to put it back.');
   }else{
     setWielded(orb,false);
     if(ctrl.userData.preWieldGrabDist)
-      ctrl.userData.grabDist=ctrl.userData.preWieldGrabDist;
-    /* keep current orientation, no snap back */
+      ctrl.userData.grabDist=Math.max(ctrl.userData.preWieldGrabDist,0.22);
     ctrl.userData.grabQuat={ctrlInv:controllerQuat(ctrl).invert(),
       orb:orb.quaternion.clone()};
-    tone(392,0.2,'triangle',0.05);tone(196,0.25,'sine',0.05,0.05);
-    buzz(ctrl,0.4,60);
+    burst(orb.basePos.clone(),ELEMENTS[orb.name].color);
+    if(isSaber(orb.name))sndRetract();else sndErase();
+    buzz(ctrl,0.45,65);
     setMessage(orb.name+' back in its orb.');
   }
 }
@@ -3412,6 +4751,7 @@ function copyOrb(orb){
   if(pos.x>ROOM.maxX)pos.x=orb.basePos.x-0.34*orb.size-0.08;
   var copy=spawnPlayOrb(orb.name,clampToRoom(pos),orb.size);
   if(orb.quaternion)copy.quaternion.copy(orb.quaternion);
+  if(orb.wielded)setWielded(copy,true);
   burst(copy.basePos.clone(),ELEMENTS[orb.name].color);
   sndCopy();setMessage('Copied '+orb.name+'.');
   return copy;
@@ -3426,8 +4766,231 @@ function eraseOrb(orb){
     : 'It is still in your collection.'));
 }
 
+/* ---------- throw physics, landing shadow, echo bounce ----------
+   A gentle release places an element where it is (as always). A real
+   throw — hand moving fast at release — gives it gravity, spin, wall
+   and floor bounces, and it lands and stays where it lands: bench top,
+   shelf, stool, crate or floor. A soft blob shadow under held and
+   flying elements shows where they will come down. Echo is special:
+   thrown, it bounces off walls/floor three or four times, pinging
+   softer each time, then fades out. */
+var SUPPORTS=[
+  {minX:-1.17,maxX:1.17,minZ:-2.01,maxZ:-0.89,y:0.97},          // bench top
+  {minX:-3.7,maxX:-1.8,minZ:-3.85,maxZ:-3.3,y:1.11},            // back shelves
+  {minX:1.8,maxX:3.7,minZ:-3.85,maxZ:-3.3,y:1.11},
+  {minX:-3.7,maxX:-1.8,minZ:-3.85,maxZ:-3.3,y:0.58},
+  {minX:1.8,maxX:3.7,minZ:-3.85,maxZ:-3.3,y:0.58},
+  {minX:1.38,maxX:1.86,minZ:-1.16,maxZ:-0.68,y:0.61},           // stool
+  {minX:-3.99,maxX:-3.37,minZ:0.3,maxZ:0.8,y:0.42},             // crates
+  {minX:3.37,maxX:3.99,minZ:0.3,maxZ:0.8,y:0.42}
+];
+function supportYAt(x,z,belowY){
+  var best=0;
+  SUPPORTS.forEach(function(s){
+    if(x>=s.minX&&x<=s.maxX&&z>=s.minZ&&z<=s.maxZ&&s.y<=belowY+0.02&&s.y>best)
+      best=s.y;
+  });
+  return best;
+}
+function orbRadius(orb){return 0.115*orb.size;}
+function makeBlobShadow(){
+  var c=document.createElement('canvas');c.width=c.height=128;
+  var g=c.getContext('2d');
+  var gr=g.createRadialGradient(64,64,4,64,64,62);
+  gr.addColorStop(0,'rgba(20,35,20,0.85)');
+  gr.addColorStop(0.6,'rgba(20,35,20,0.45)');
+  gr.addColorStop(1,'rgba(20,35,20,0)');
+  g.fillStyle=gr;g.fillRect(0,0,128,128);
+  var tex=new THREE.CanvasTexture(c);
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+    new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0,
+      depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.renderOrder=1;m.visible=false;scene.add(m);
+  return m;
+}
+function startThrow(orb,vel,angVel){
+  orb.vel=vel.clone();
+  orb.angVel=angVel||new THREE.Vector3();
+  orb.flying=true;orb.resting=false;
+  orb.bounces=0;orb.fadeOut=0;
+  orb.snapOrb=null;
+}
+function landOrb(orb,supportY,impact){
+  orb.basePos.y=supportY+orbRadius(orb)*0.92;
+  orb.flying=false;orb.resting=true;
+  orb.vel.set(0,0,0);orb.angVel.multiplyScalar(0.15);
+  if(impact>0.7){
+    sndLand(Math.min(1,impact/3.2));
+    burst(orb.basePos.clone().add(new THREE.Vector3(0,-orbRadius(orb)*0.6,0)),
+      ELEMENTS[orb.name].color);
+    /* a landing thud you can feel, scaled by the drop */
+    buzzBoth(Math.min(0.55,0.18+impact*0.1),45);
+  }
+}
+function updatePhysics(dt){
+  playOrbs.slice().forEach(function(orb){
+    /* blob shadow: under anything held or flying, on the surface below */
+    if(orb.shadow){
+      var active=!!orb.grabbedBy||orb.flying;
+      if(active){
+        var sy=supportYAt(orb.basePos.x,orb.basePos.z,orb.basePos.y);
+        var h=Math.max(orb.basePos.y-sy,0.05);
+        orb.shadow.visible=true;
+        orb.shadow.position.set(orb.basePos.x,sy+0.012,orb.basePos.z);
+        var sc=orbRadius(orb)*2.6*(1+Math.min(h,2)*0.35);
+        orb.shadow.scale.set(sc,sc,1);
+        orb.shadow.material.opacity=THREE.MathUtils.clamp(0.62-h*0.2,0.12,0.62);
+      }else orb.shadow.visible=false;
+    }
+    if(orb.fadeOut>0){
+      orb.fadeOut-=dt;
+      var f=Math.max(orb.fadeOut/0.85,0.001);
+      orb.group.scale.setScalar(Math.max(0.01,orb.size*f));
+      if(orb.fadeOut<=0){
+        burst(orb.basePos.clone(),0x4ae0c8);
+        removeOrb(orb);
+      }
+      return;
+    }
+    if(orb.resting&&!orb.grabbedBy){
+      var rs=supportYAt(orb.basePos.x,orb.basePos.z,orb.basePos.y+0.3);
+      orb.basePos.y=rs+orbRadius(orb)*0.92;
+    }
+    if(!orb.flying||orb.grabbedBy)return;
+    var vel=orb.vel,r=orbRadius(orb);
+    vel.y-=5.6*dt;                       // a touch gentler than Earth: readable arcs
+    vel.multiplyScalar(Math.max(0,1-0.12*dt));
+    orb.basePos.addScaledVector(vel,dt);
+    if(orb.angVel.lengthSq()>0.0001){
+      var axis=orb.angVel.clone().normalize();
+      var dq=new THREE.Quaternion().setFromAxisAngle(axis,orb.angVel.length()*dt);
+      orb.quaternion.premultiply(dq).normalize();
+    }
+    var isEcho=orb.name==='Echo';
+    var rest=isEcho?0.84:0.42;
+    function bounce(axisName,impact){
+      orb.bounces++;
+      if(isEcho){
+        sndEchoBounce(orb.bounces);
+        burst(orb.basePos.clone(),0x4ae0c8);
+        if(orb.bounces>=4){
+          orb.flying=false;orb.fadeOut=0.85;
+          setMessage('Echo fades away after its bounces.');
+        }
+      }else if(impact>1.1){
+        sndLand(Math.min(0.7,impact/4));
+      }
+    }
+    /* walls of the (expanded) greenhouse */
+    if(orb.basePos.x<ROOM.minX+r){orb.basePos.x=ROOM.minX+r;
+      if(vel.x<0){var ix=-vel.x;vel.x=ix*rest;bounce('x',ix);}}
+    if(orb.basePos.x>ROOM.maxX-r){orb.basePos.x=ROOM.maxX-r;
+      if(vel.x>0){var ix2=vel.x;vel.x=-ix2*rest;bounce('x',ix2);}}
+    if(orb.basePos.z<ROOM.minZ+r){orb.basePos.z=ROOM.minZ+r;
+      if(vel.z<0){var iz=-vel.z;vel.z=iz*rest;bounce('z',iz);}}
+    if(orb.basePos.z>ROOM.maxZ-r){orb.basePos.z=ROOM.maxZ-r;
+      if(vel.z>0){var iz2=vel.z;vel.z=-iz2*rest;bounce('z',iz2);}}
+    if(orb.basePos.y>2.75-r){orb.basePos.y=2.75-r;
+      if(vel.y>0){var iy=vel.y;vel.y=-iy*rest;bounce('y',iy);}}
+    if(orb.fadeOut>0)return;
+    /* floor / bench / shelf landing */
+    var support=supportYAt(orb.basePos.x,orb.basePos.z,orb.basePos.y);
+    var floorY=support+r*0.92;
+    if(orb.basePos.y<=floorY&&vel.y<=0){
+      var impact=-vel.y;
+      orb.basePos.y=floorY;
+      if(isEcho&&orb.bounces<4&&impact>0.55){
+        vel.y=impact*rest;
+        vel.x*=0.92;vel.z*=0.92;
+        bounce('floor',impact);
+      }else if(impact>1.35&&!isEcho){
+        vel.y=impact*rest;
+        vel.x*=0.78;vel.z*=0.78;
+        orb.angVel.multiplyScalar(0.7);
+        bounce('floor',impact);
+      }else{
+        /* settle: friction kills the slide, it stays where it landed */
+        vel.y=0;
+        vel.x*=Math.max(0,1-9*dt);vel.z*=Math.max(0,1-9*dt);
+        orb.angVel.multiplyScalar(Math.max(0,1-7*dt));
+        if(Math.hypot(vel.x,vel.z)<0.14){
+          landOrb(orb,support,impact);
+          /* landed touching a partner? combine, same as placing */
+          var other=nearestTouchingOrb(orb);
+          if(other&&canCombine(orb.name,other.name)&&!other.grabbedBy)
+            combineOrbs(orb,other);
+        }
+      }
+    }
+  });
+}
+/* intrinsic model motion: flames, rings, spinning funnels, sway */
+function updateModelAnims(t){
+  playOrbs.forEach(function(orb){
+    if(!orb.wielded||!orb.animParts||!orb.animParts.length)return;
+    orb.animParts.forEach(function(m){
+      var type=m.userData.anim,amt=m.userData.animAmt,bs=m.userData.baseScale,
+          bp=m.userData.basePos,br=m.userData.baseRot;
+      if(type==='flicker'){
+        var f=1+Math.sin(t*11+orb.phase+amt*3)*0.09*amt+
+              Math.sin(t*23+amt*7)*0.045*amt;
+        m.scale.set(bs.x*(2-f)*0.96+bs.x*0.04,bs.y*f,bs.z*(2-f)*0.96+bs.z*0.04);
+        m.rotation.z=br.z+Math.sin(t*7+amt*5)*0.06*amt;
+      }else if(type==='bob'){
+        m.position.y=bp.y+Math.sin(t*2.1+orb.phase)*0.008*amt;
+      }else if(type==='ripple'){
+        var p=((t*0.55+amt*0.33)%1);
+        m.scale.set(bs.x*(0.75+p*0.55),bs.y*(0.75+p*0.55),bs.z);
+        if(m.material)m.material.opacity=0.8*(1-p)+0.12;
+      }else if(type==='echoRing'){
+        var p2=((t*0.8+amt*0.3)%1);
+        m.scale.setScalar(0.82+p2*0.42);
+        if(m.material&&m.material.transparent)
+          m.material.opacity=(0.92-amt*0.16)*(1-p2*0.75);
+      }else if(type==='spinY'){
+        m.rotation.y=br.y+t*2.6*amt;
+      }else if(type==='spinZ'){
+        m.rotation.z=br.z+t*1.4*amt;
+      }else if(type==='sway'){
+        m.rotation.z=br.z+Math.sin(t*1.6+amt*1.3+orb.phase)*0.07*amt;
+        m.position.x=bp.x+Math.sin(t*1.1+amt)*0.006;
+      }else if(type==='flap'){
+        m.rotation.x=br.x+Math.sin(t*7+orb.phase)*0.38*amt;
+      }else if(type==='pulse'){
+        var pf=1+Math.sin(t*3.4+amt*2.1+orb.phase)*0.13;
+        m.scale.set(bs.x*pf,bs.y*pf,bs.z*pf);
+      }else if(type==='rise'){
+        var rp=((t*0.32+amt*0.34)%1);
+        m.position.y=bp.y+rp*0.05;
+        m.scale.setScalar(Math.max(0.2,1-rp*0.45));
+      }else if(type==='fall'){
+        var fp=((t*0.9+amt*0.27)%1);
+        m.position.y=bp.y-fp*0.055;
+      }else if(type==='fallSheet'){
+        m.position.y=bp.y+Math.sin(t*9)*0.004;
+        if(m.material)m.material.opacity=0.68+Math.sin(t*13)*0.12;
+      }
+    });
+  });
+}
+
 /* ---------- raycasting helpers ---------- */
 var raycaster=new THREE.Raycaster();
+/* Physical grab: if your hand is inside (or right against) an
+   element's sphere, that element is the one you grab — even if the
+   ray is pointing somewhere else. This is checked before ray picking. */
+function pickOrbByHand(ctrl){
+  var handPos=controllerPos(ctrl);
+  var best=null,bestD=1e9;
+  orbs.forEach(function(o){
+    if(!o.visible||!o.group.visible)return;
+    var wp=new THREE.Vector3();o.group.getWorldPosition(wp);
+    var d=handPos.distanceTo(wp);
+    var reach=(o.kind==='play'?0.115*o.size:0.115*(o.baseScale||1))+0.085;
+    if(d<=reach&&d<bestD){bestD=d;best=o;}
+  });
+  return best;
+}
 function pickOrbFromRay(){
   var cores=orbs.filter(function(o){return o.visible&&o.group.visible;})
     .map(function(o){return o.core;});
@@ -3550,9 +5113,9 @@ function anchoredDragTarget(ctrl,drag){
   var ray=controllerRay(ctrl);
   var target=drag.startPos.clone().add(drag.pushPullOnly?new THREE.Vector3():delta)
     .addScaledVector(ray.direction,drag.dist-drag.startDist);
-  target.x=THREE.MathUtils.clamp(target.x,-3.05,3.05);
-  target.y=THREE.MathUtils.clamp(target.y,0.45,2.5);
-  target.z=THREE.MathUtils.clamp(target.z,-2.95,2.95);
+  target.x=THREE.MathUtils.clamp(target.x,-3.6,3.6);
+  target.y=THREE.MathUtils.clamp(target.y,0.45,2.65);
+  target.z=THREE.MathUtils.clamp(target.z,-3.45,3.45);
   return target;
 }
 function updateAnchoredRotation(ctrl,drag){
@@ -3636,7 +5199,7 @@ function grabWith(ctrl,mode){
     var hit=pickPanelHitFromRay();
     if(hit&&isPanelHeader(hit)&&startPanelDrag(ctrl,hit))return;
   }
-  var orb=pickOrbFromRay();
+  var orb=pickOrbByHand(ctrl)||pickOrbFromRay();
   if(!orb){
     if(pickPanelFromRay()==='list'){
       ctrl.userData.scrollDrag={startY:controllerPos(ctrl).y,startOffset:scrollOffset,
@@ -3659,11 +5222,21 @@ function grabWith(ctrl,mode){
     play=orb;
   }
   play.grabbedBy=ctrl;play.netTarget=null;
+  play.flying=false;play.fadeOut=0;play.resting=false;
+  if(play.vel)play.vel.set(0,0,0);
   ctrl.userData.grabbed=play;
-  /* Full hand rotation: remember the hand's orientation and the
-     element's orientation at grab time; every frame the element is
-     turned by exactly the hand's turn since then — rotate, spin or
-     tilt any way, with no snap on pickup. */
+  /* At the moment of first grab the picture turns to face you flat,
+     whatever angle you grabbed it from (the label always faced you;
+     now the picture does too). From there it keeps whatever direction
+     your hand last turned it — no further snapping. Handle items
+     align through the fist instead. */
+  if(play.wielded&&isHandleItem(play.name)){
+    play.quaternion.copy(controllerQuat(ctrl).multiply(WIELD_ALIGN));
+  }else{
+    var camPos=new THREE.Vector3();camera.getWorldPosition(camPos);
+    play.quaternion.setFromEuler(new THREE.Euler(0,
+      Math.atan2(camPos.x-play.basePos.x,camPos.z-play.basePos.z),0));
+  }
   ctrl.userData.grabQuat={ctrlInv:controllerQuat(ctrl).invert(),
     orb:play.quaternion.clone()};
   ctrl.userData.grabMode=mode;
@@ -3671,23 +5244,28 @@ function grabWith(ctrl,mode){
   /* Min 0.15 (was 0.3): reaching right up to an element and gripping
      now keeps it nestled in the hand instead of pushing it away —
      with the gold tether + ring (updateGripLinks) held is obvious. */
-  ctrl.userData.grabDist=THREE.MathUtils.clamp(dist,0.15,3);
-  setSelected(play);sndPick();
+  ctrl.userData.grabDist=play.wielded
+    ?(isHandleItem(play.name)?0.03:Math.min(Math.max(dist,0.17),0.6))
+    :THREE.MathUtils.clamp(dist,0.15,3);
+  setSelected(play);sndPick();buzz(ctrl,0.3,40);
   /* On-screen hint every time an element lands in a hand: how to
      break it (or that a base element cannot break). The same hint
      also floats above the held element itself. */
   var pair=breakRecipeFor(play.name);
-  if(pair)
-    setMessage(play.name+(pulledOut?' pulled out':' in hand')+
-      ' — bring it into hand range, grip it with both hands and pull apart to break into '+
-      pair[0]+' + '+pair[1]+'.');
+  var ax=ctrl.userData.handedness==='left'?'X':'A';
+  if(play.wielded)
+    setMessage(play.name+' in hand, still broken out in 3D — press '+ax+
+      ' to put it back in its orb, or throw it and it lands where it falls.');
+  else if(pair)
+    setMessage(play.name+(pulledOut?' pulled out':' in hand')+' — press '+ax+
+      ' to break it out into 3D, thumbstick left/right turns it, throw it to toss it. '+
+      'Both hands on it, pull apart, breaks into '+pair[0]+' + '+pair[1]+'.');
   else
-    setMessage(play.name+(pulledOut?' pulled out':' in hand')+
-      ' — base element, it does not break. Other grip in mid-air resizes it; grip another element to hold two.');
+    setMessage(play.name+(pulledOut?' pulled out':' in hand')+' — press '+ax+
+      ' to break it out into 3D. Base element, it does not split; other grip in mid-air resizes it.');
 }
 function releaseGrab(ctrl){
   var orb=ctrl.userData.grabbed;
-  if(orb&&orb.wielded)setWielded(orb,false);   // releasing returns it to an orb
   ctrl.userData.grabbed=null;ctrl.userData.grabMode=null;
   if(ctrl.userData.resizing)ctrl.userData.resizing=null;
   var other=otherController(ctrl);
@@ -3701,6 +5279,22 @@ function releaseGrab(ctrl){
        it is, and must not accidentally combine on the way out. */
     orb.snapOrb=null;clampToRoom(orb.basePos);
     setMessage('Break cancelled — '+orb.name+' stays whole.');
+    return;
+  }
+  /* Throw: if the hand was moving fast at release, the element flies
+     with that velocity and spin, bounces, and lands where it lands.
+     A gentle release places it exactly as before (combine on touch). */
+  var vel=ctrl.userData.handVel||new THREE.Vector3();
+  var speed=vel.length();
+  var touching=nearestTouchingOrb(orb);
+  if(speed>0.85&&!(touching&&canCombine(orb.name,touching.name))){
+    var throwVel=vel.clone().multiplyScalar(1.08);
+    throwVel.y+=0.25;                    // a little arc, like a real toss
+    startThrow(orb,throwVel,ctrl.userData.handAngVel||new THREE.Vector3());
+    buzz(ctrl,0.35,45);
+    setMessage(orb.name==='Echo'
+      ?'Echo thrown — watch it bounce off the walls and fade.'
+      :orb.name+' thrown — it will land and stay where it falls.');
     return;
   }
   dropOrb(orb);
@@ -3751,7 +5345,7 @@ function onGripDown(ctrl){
     var panelHit=pickPanelHitFromRay();
     if(panelHit&&isPanelHeader(panelHit)&&startPanelDrag(ctrl,panelHit))return;
     controllerRay(ctrl);
-    var target=pickOrbFromRay();
+    var target=pickOrbByHand(ctrl)||pickOrbFromRay();
     var handPos=controllerPos(ctrl);
     var handToOrb=handPos.distanceTo(orb.basePos);
     /* hand range: the hand itself has to be right at the element,
@@ -3769,13 +5363,13 @@ function onGripDown(ctrl){
         return;
       }
     }
-    if(orb.wielded){
-      setMessage(orb.name+' is wielded — press A/X to return it to its orb before resizing or breaking.');
+    var pair=breakRecipeFor(orb.name);
+    if(orb.wielded&&pair&&handOnOrb){
+      setMessage(orb.name+' is broken out in 3D — grip it and press A/X to return it to its orb before splitting it in two. Resizing works as-is.');
       return;
     }
     var dist=handPos.distanceTo(controllerPos(other));
-    var pair=breakRecipeFor(orb.name);
-    var bothHandsOnOrb=!!pair&&handOnOrb;
+    var bothHandsOnOrb=!!pair&&handOnOrb&&!orb.wielded;
     var breakDist=0;
     if(bothHandsOnOrb){
       breakDist=THREE.MathUtils.clamp(dist+0.32,0.60,0.88);
@@ -3851,7 +5445,7 @@ var heldHintTex=new THREE.CanvasTexture(heldHintCanvas);
 heldHintTex.colorSpace=THREE.SRGBColorSpace;
 var heldHint=new THREE.Sprite(new THREE.SpriteMaterial({map:heldHintTex,
   transparent:true,depthTest:false,depthWrite:false}));
-heldHint.scale.set(0.78,0.195,1);heldHint.renderOrder=997;
+heldHint.scale.set(0.6,0.15,1);  // 25% smaller wordsheldHint.renderOrder=997;
 heldHint.visible=false;scene.add(heldHint);
 var heldHintKey='';
 function drawHeldHint(title,sub,progress){
@@ -3947,7 +5541,7 @@ function updateGripLinks(){
     if(!ctrl.userData.gripLink)ctrl.userData.gripLink=makeGripLink();
     var link=ctrl.userData.gripLink;
     var orb=null,breaking=false;
-    if(presenting&&ctrl.userData.grabbed&&!ctrl.userData.grabbed.wielded){
+    if(presenting&&ctrl.userData.grabbed){
       orb=ctrl.userData.grabbed;
       breaking=!!(brk&&brk.rz.orb===orb);
     }else if(presenting&&ctrl.userData.resizing&&ctrl.userData.resizing.breakPair){
@@ -4005,7 +5599,7 @@ function updateGripLinks(){
   /* floating hint above the held element */
   var held=null,held2=null;
   controllers.forEach(function(c){
-    if(c.userData.grabbed&&!c.userData.grabbed.wielded){
+    if(c.userData.grabbed){
       if(!held)held=c.userData.grabbed;
       else if(c.userData.grabbed!==held)held2=c.userData.grabbed;
     }
@@ -4038,14 +5632,17 @@ function updateGripLinks(){
     else
       drawHeldHint('Resizing '+held.name,
         'Apart = bigger · together = smaller',null);
+  }else if(held.wielded){
+    drawHeldHint(held.name+' — broken out in 3D',
+      'Let go: stays 3D · grip + A/X: back in orb · throw it!',null);
   }else{
     var pair3=breakRecipeFor(held.name);
     if(pair3)
-      drawHeldHint('In hand range: grip with both hands, pull apart to break',
+      drawHeldHint('A/X: break out into 3D · both hands pull: break',
         held.name+' becomes '+pair3[0]+' + '+pair3[1],null);
     else
-      drawHeldHint(held.name+' — base element',
-        'Does not break · other grip in air resizes',null);
+      drawHeldHint(held.name+' — A/X breaks it out into 3D',
+        'Base element: does not split · other grip resizes',null);
   }
 }
 /* Simple stylized cartoon hands at each controller (and at a hand-tracking
@@ -4056,14 +5653,14 @@ function updateGripLinks(){
    tone (matching the chosen avatar look), tapered fingers with knuckle
    shading and nails, fingers curling with the grip and the index
    pointing while the trigger is pressed. */
-var skinMat=new THREE.MeshStandardMaterial({color:0xf2c49b,roughness:0.52,metalness:0});
+var skinMat=new THREE.MeshPhysicalMaterial({color:0xf2c49b,roughness:0.48,metalness:0,clearcoat:0.18,clearcoatRoughness:0.6,sheen:0.4,sheenColor:0xffd9c0});
 var knuckleMat=new THREE.MeshStandardMaterial({color:0xdca87e,roughness:0.6,metalness:0});
 var nailMat=new THREE.MeshStandardMaterial({color:0xf6d9ce,roughness:0.35,metalness:0});
 var cuffMat=new THREE.MeshStandardMaterial({color:0x4a7a4a,roughness:0.9,metalness:0});
 var localHandMats={skin:skinMat,knuckle:knuckleMat,nail:nailMat,cuff:cuffMat};
 function makeHandMats(){
   return {
-    skin:new THREE.MeshStandardMaterial({color:0xf2c49b,roughness:0.52,metalness:0}),
+    skin:new THREE.MeshPhysicalMaterial({color:0xf2c49b,roughness:0.48,metalness:0,clearcoat:0.18,clearcoatRoughness:0.6,sheen:0.4,sheenColor:0xffd9c0}),
     knuckle:new THREE.MeshStandardMaterial({color:0xdca87e,roughness:0.6,metalness:0}),
     nail:new THREE.MeshStandardMaterial({color:0xf6d9ce,roughness:0.35,metalness:0}),
     cuff:new THREE.MeshStandardMaterial({color:0x4a7a4a,roughness:0.9,metalness:0})
@@ -4082,69 +5679,85 @@ function applyLookToHandMats(mats,look){
 function fingerSegment(len,r,mats){
   mats=mats||localHandMats;
   var g=new THREE.Group();
-  var seg=new THREE.Mesh(new THREE.CylinderGeometry(r*0.82,r,len,12),mats.skin);
+  var seg=new THREE.Mesh(new THREE.CylinderGeometry(r*0.8,r,len,14),mats.skin);
   seg.rotation.x=Math.PI/2;seg.position.z=-len/2;seg.castShadow=true;g.add(seg);
-  var knuckle=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,12,10),mats.knuckle);
-  knuckle.scale.set(1,0.88,1.08);g.add(knuckle);
+  var knuckle=new THREE.Mesh(new THREE.SphereGeometry(r*1.04,14,12),mats.knuckle);
+  knuckle.scale.set(1.02,0.86,1.1);g.add(knuckle);
   return g;
 }
 function addNail(parent,x,y,z,w){
-  var nail=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),parent.userData.nailMat||nailMat);
-  nail.scale.set(w,0.0028,w*1.45);nail.position.set(x,y,z);parent.add(nail);
+  var nail=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),parent.userData.nailMat||nailMat);
+  nail.scale.set(w,0.0032,w*1.5);nail.position.set(x,y,z);parent.add(nail);
   return nail;
 }
+/* A proper hand: shaped palm with thenar (thumb) mound and back-of-hand,
+   three tapered segments per finger with knuckles and nails, a two-
+   segment thumb that crosses the fingers, wrist and sleeve cuff. When
+   a handle item (saber / sword / bat / hammer / torch) is broken out,
+   the fingers wrap right around the handle in a real fist grip. */
 function buildHand(mats){
   mats=mats||localHandMats;
   var hand=new THREE.Group();
-  var palm=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),mats.skin);
-  palm.scale.set(0.044,0.022,0.058);palm.position.set(0,-0.016,0.012);
-  palm.castShadow=true;hand.add(palm);
-  var palmPad=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),mats.knuckle);
-  palmPad.scale.set(0.038,0.014,0.04);palmPad.position.set(0,-0.028,-0.012);
-  hand.add(palmPad);
-  var cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,0.06,16),mats.cuff);
-  cuff.rotation.x=Math.PI/2-0.35;cuff.position.set(0,-0.02,0.082);hand.add(cuff);
+  function blob(mat,x,y,z,sx,sy,sz){
+    var m=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),mat);
+    m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.castShadow=true;hand.add(m);return m;
+  }
+  blob(mats.skin,0,-0.014,0.014,0.043,0.021,0.057);          // palm
+  blob(mats.skin,0,-0.004,0.02,0.04,0.018,0.05);             // back of hand
+  blob(mats.knuckle,0.026,-0.026,-0.002,0.02,0.016,0.038);   // thenar mound
+  blob(mats.knuckle,-0.024,-0.026,0.004,0.017,0.014,0.034);  // hypothenar pad
+  blob(mats.knuckle,0,-0.03,-0.028,0.037,0.013,0.026);       // finger pads base
+  var wrist=new THREE.Mesh(new THREE.CylinderGeometry(0.026,0.031,0.055,16),mats.skin);
+  wrist.rotation.x=Math.PI/2-0.3;wrist.position.set(0,-0.016,0.07);
+  wrist.castShadow=true;hand.add(wrist);
+  var cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.034,0.04,0.065,16),mats.cuff);
+  cuff.rotation.x=Math.PI/2-0.3;cuff.position.set(0,-0.022,0.1);hand.add(cuff);
+  var cuffRim=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.006,10,24),mats.cuff);
+  cuffRim.position.set(0,-0.012,0.072);cuffRim.rotation.x=0.3;hand.add(cuffRim);
   var fingers=[];
-  var lengths=[0.05,0.058,0.052,0.04];        // index, middle, ring, pinky
-  var xs=[0.033,0.011,-0.011,-0.033];         // index nearest the thumb
+  var lengths=[0.046,0.054,0.05,0.038];        // index, middle, ring, pinky
+  var xs=[0.032,0.011,-0.011,-0.032];
   lengths.forEach(function(len,i){
     var pivot=new THREE.Group();
-    pivot.position.set(xs[i],-0.012,-0.04);
-    pivot.add(fingerSegment(len,0.0098,mats));
+    pivot.position.set(xs[i],-0.011,-0.038);
+    pivot.add(fingerSegment(len,0.0096,mats));
     var joint=new THREE.Group();joint.position.z=-len;
-    joint.add(fingerSegment(len*0.72,0.0086,mats));
-    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.0082,12,10),mats.skin);
-    tip.scale.set(0.92,0.9,1.15);tip.position.z=-len*0.72;joint.add(tip);
-    joint.userData.nailMat=mats.nail;
-    addNail(joint,0,0.0068,-len*0.72+0.005,0.0062);
-    pivot.add(joint);hand.add(pivot);
-    fingers.push({pivot:pivot,joint:joint,baseX:xs[i],isIndex:i===0});
+    joint.add(fingerSegment(len*0.68,0.0084,mats));
+    var tipJoint=new THREE.Group();tipJoint.position.z=-len*0.68;
+    tipJoint.add(fingerSegment(len*0.5,0.0072,mats));
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.0074,14,12),mats.skin);
+    tip.scale.set(0.92,0.88,1.2);tip.position.z=-len*0.5;tipJoint.add(tip);
+    tipJoint.userData.nailMat=mats.nail;
+    addNail(tipJoint,0,0.006,-len*0.5+0.006,0.0058);
+    joint.add(tipJoint);pivot.add(joint);hand.add(pivot);
+    fingers.push({pivot:pivot,joint:joint,tipJoint:tipJoint,baseX:xs[i],isIndex:i===0});
   });
   var thumbPivot=new THREE.Group();
-  thumbPivot.position.set(0.045,-0.014,-0.005);
-  thumbPivot.add(fingerSegment(0.042,0.0108,mats));
-  var thumbJoint=new THREE.Group();thumbJoint.position.z=-0.042;
-  thumbJoint.add(fingerSegment(0.034,0.0096,mats));
-  var thumbTip=new THREE.Mesh(new THREE.SphereGeometry(0.0092,12,10),mats.skin);
-  thumbTip.scale.set(0.95,0.9,1.15);thumbTip.position.z=-0.034;thumbJoint.add(thumbTip);
+  thumbPivot.position.set(0.042,-0.02,0.002);
+  thumbPivot.add(fingerSegment(0.04,0.0108,mats));
+  var thumbJoint=new THREE.Group();thumbJoint.position.z=-0.04;
+  thumbJoint.add(fingerSegment(0.032,0.0094,mats));
+  var thumbTip=new THREE.Mesh(new THREE.SphereGeometry(0.0088,14,12),mats.skin);
+  thumbTip.scale.set(0.95,0.88,1.18);thumbTip.position.z=-0.032;thumbJoint.add(thumbTip);
   thumbJoint.userData.nailMat=mats.nail;
-  addNail(thumbJoint,0,0.0076,-0.029,0.007);
+  addNail(thumbJoint,0,0.0072,-0.027,0.0066);
   thumbPivot.add(thumbJoint);hand.add(thumbPivot);
   hand.userData={fingers:fingers,thumb:{pivot:thumbPivot,joint:thumbJoint},
-    curl:0,indexCurl:0};
+    curl:0,indexCurl:0,gripPose:0,side:1};
   hand.visible=false;
   return hand;
 }
 function setHandSide(hand,handedness){
   // thumb on the medial side: left hand +x, right hand -x
   var s=handedness==='left'?1:-1;
+  hand.userData.side=s;
   hand.userData.fingers.forEach(function(f){f.pivot.position.x=s*f.baseX;});
-  hand.userData.thumb.pivot.position.x=s*0.045;
-  hand.userData.thumb.pivot.rotation.y=-s*0.52;
+  hand.userData.thumb.pivot.position.x=s*0.042;
+  hand.userData.thumb.pivot.rotation.y=-s*0.55;
   // Natural Quest grip: real hands sit VERTICAL around the controller
   // handle, thumb up — roll the palm from flat/horizontal to vertical
   // and settle it back over the grip, fingers angled slightly down.
-  hand.rotation.set(-0.28,0,s*1.22);
+  hand.rotation.set(-0.3,0,s*1.24);
   hand.position.set(-s*0.008,-0.035,0.045);
 }
 function updateHand(ctrl,dt){
@@ -4156,24 +5769,37 @@ function updateHand(ctrl,dt){
   if(ctrl.userData.inputSource&&ctrl.userData.inputSource.hand&&ctrl.userData.selectHeld){
     gripVal=Math.max(gripVal,0.85);           // pinch curls the fingers
   }
-  applyHandCurl(hand,gripVal,trigVal,dt);
+  var held=ctrl.userData.grabbed;
+  var grippingHandle=!!(held&&held.wielded&&isHandleItem(held.name));
+  applyHandCurl(hand,gripVal,trigVal,dt,grippingHandle);
 }
-function applyHandCurl(hand,gripVal,trigVal,dt){
+function applyHandCurl(hand,gripVal,trigVal,dt,grippingHandle){
   var u=hand.userData,k=Math.min(1,dt*14);
+  u.gripPose+=(((grippingHandle)?1:0)-u.gripPose)*Math.min(1,dt*10);
+  var gp2=u.gripPose;
   // grip curls the fingers; pressing the trigger points the index
-  // (index extends, the other fingers curl in) like a Bigscreen avatar
-  var pointing=trigVal>0.12;
+  // (index extends, the other fingers curl in) like a Bigscreen avatar.
+  // Holding a broken-out handle overrides both: a full fist wrap.
+  var pointing=trigVal>0.12&&gp2<0.4;
   var curlTarget=pointing?Math.max(gripVal,trigVal*0.92):gripVal;
+  curlTarget=Math.max(curlTarget,gp2*0.98);
   u.curl+=(curlTarget-u.curl)*k;
-  var indexTarget=pointing?0.04:u.curl*0.55;
+  var indexTarget=pointing?0.04:Math.max(u.curl*0.6,gp2*0.95);
   u.indexCurl+=(indexTarget-u.indexCurl)*k;
-  u.fingers.forEach(function(f){
+  u.fingers.forEach(function(f,i){
     var c=f.isIndex?u.indexCurl:u.curl;
-    f.pivot.rotation.x=-c*1.18;
-    f.joint.rotation.x=-c*1.38;
+    /* fist wrap: base knuckle folds ~75°, middle ~95°, tip tucks in,
+       fingers drawn together around the handle */
+    f.pivot.rotation.x=-(c*1.05+gp2*0.28);
+    f.joint.rotation.x=-(c*1.3+gp2*0.38);
+    if(f.tipJoint)f.tipJoint.rotation.x=-(c*0.85+gp2*0.45);
+    f.pivot.position.x=u.side*f.baseX*(1-gp2*0.16);
+    f.pivot.rotation.z=u.side*(i-1.5)*0.035*(1-c*0.7);
   });
-  u.thumb.pivot.rotation.x=-u.curl*0.55;
-  u.thumb.joint.rotation.x=-u.curl*0.9;
+  /* thumb crosses over the front of the fingers in a fist grip */
+  u.thumb.pivot.rotation.x=-(u.curl*0.5+gp2*0.35);
+  u.thumb.pivot.rotation.y=-u.side*(0.55+gp2*0.5);
+  u.thumb.joint.rotation.x=-(u.curl*0.85+gp2*0.4);
 }
 /* ---------- Bigscreen-style avatar figure (head / torso / arms / hands) ----------
    Used for the co-op partner and for your own look preview. Stylised
@@ -4400,7 +6026,7 @@ function updateAvatarPreview(t){
   fig.curlTargets=[{grip:0.25,trig:0},{grip:0.1,trig:(Math.sin(t*1.3)>0.55?1:0)}];
   fig.pose({pos:headPos,quat:quat},[null,null],0.016);
 }
-/* ---------- wall mirror on the left greenhouse wall ----------
+/* ---------- wall mirror beside the garden door ----------
    A true planar reflection (render-to-texture with an oblique
    clipping plane, Reflector-style), refreshed every other frame.
    Your own avatar figure — posed from your headset and controllers —
@@ -4408,10 +6034,12 @@ function updateAvatarPreview(t){
    even though you normally see only your hands. On phone/computer
    the figure stands by the bench. */
 var mirrorGroup=new THREE.Group();
-mirrorGroup.position.set(-3.5,1.55,-0.9);
-mirrorGroup.rotation.y=Math.PI/2;   // face into the room (+x)
+/* Behind you, on the front wall at the right side of the exit door
+   (your right as you face the door), facing back into the room. */
+mirrorGroup.position.set(-1.38,1.5,3.76);
+mirrorGroup.rotation.y=Math.PI;     // face into the room (-z)
 scene.add(mirrorGroup);
-var mirrorRT=new THREE.WebGLRenderTarget(448,672,{samples:2});
+var mirrorRT=new THREE.WebGLRenderTarget(640,960,{samples:2});
 mirrorRT.texture.colorSpace=THREE.SRGBColorSpace;
 var mirrorUniforms={
   tDiffuse:{value:mirrorRT.texture},
@@ -4507,7 +6135,7 @@ function poseMirrorFigure(){
 }
 function updateMirror(){
   if(mirrorBroken)return;
-  if((mirrorFrame++%3)!==0)return;   // every third frame is plenty
+  if((mirrorFrame++%2)!==0)return;   // every other frame keeps it smooth
   try{
     mirrorMesh.getWorldPosition(_mPos);
     _mNormal.set(0,0,1).applyQuaternion(
@@ -4531,7 +6159,13 @@ function updateMirror(){
     var vTarget=_mTarget.addScaledVector(_mNormal,-2*tDist);
     _mUp.set(0,1,0).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion()));
     var vUp=_mUp.addScaledVector(_mNormal,-2*_mUp.dot(_mNormal));
-    mirrorCam.fov=camera.fov;mirrorCam.aspect=camera.aspect;
+    /* Derive fov/aspect from the camera's actual projection matrix.
+       In VR the eye projection differs from camera.fov/aspect (which
+       keep their flat-screen values) — using those was what made the
+       reflection look zoomed-in and stretched. */
+    var pe=camera.projectionMatrix.elements;
+    mirrorCam.fov=2*Math.atan(1/pe[5])*180/Math.PI;
+    mirrorCam.aspect=pe[5]/pe[0];
     mirrorCam.near=camera.near;mirrorCam.far=camera.far;
     mirrorCam.position.copy(vPos);
     mirrorCam.up.copy(vUp);
@@ -4702,7 +6336,7 @@ for(var ci=0;ci<2;ci++){
    alone — it carries the local / local-floor eye-height offset. */
 var WALK_SPEED=1.2;                 // metres per second at full stick push
 var STICK_DEADZONE=0.18;
-var PLAYER_BOUNDS={minX:-2.9,maxX:2.9,minZ:-2.75,maxZ:2.9};  // inside the glass
+var PLAYER_BOUNDS={minX:-3.45,maxX:3.45,minZ:-3.25,maxZ:3.4};  // inside the glass
 function clampPlayer(){
   dolly.position.x=THREE.MathUtils.clamp(dolly.position.x,PLAYER_BOUNDS.minX,PLAYER_BOUNDS.maxX);
   dolly.position.z=THREE.MathUtils.clamp(dolly.position.z,PLAYER_BOUNDS.minZ,PLAYER_BOUNDS.maxZ);
@@ -4819,32 +6453,33 @@ function menuButtonDefs(){
     {id:'close',label:'Close menu'}]);
 }
 var MENU_CONTROLS=[
-  'A/X — menu (not holding); holding',
-  '   sword/saber: break out to wield,',
-  '   A/X again puts it back in orb',
+  'A/X — menu (not holding). Holding',
+  '   any element: A/X breaks it out',
+  '   into 3D, comes to your hand;',
+  '   stays 3D when released,',
+  '   grip + A/X puts it back in orb',
   'Left stick walk · right stick turn,',
   '   scroll My Elements',
-  'Grip column element — pull a copy;',
-  '   stays where you place it,',
-  '   turned however your hand turned',
-  'Holding: stick up/down push/pull.',
-  '   Combinable partners glow —',
+  'Grip element — it faces you flat',
+  '   at first grab, then follows',
+  '   your hand. Hand inside a',
+  '   sphere + grip grabs that one',
+  'Holding: stick up/down push/pull,',
+  '   stick left/right rotates it',
+  'Throw: swing hand + let go —',
+  '   bounces, lands, stays there.',
+  '   Echo pings off walls, fades',
+  'Combinable partners glow —',
   '   bring them touching, let go',
   'Gold tether + ring = in hand;',
   '   no tether = free / placed',
   'Grip another element with the',
   '   other hand — hold two at once',
   'Other grip in mid-air — resize',
-  'In hand range, grip with BOTH',
-  '   hands right on it, pull — break',
+  'Both hands right on it, pull',
+  '   apart — break into ingredients',
   'Grip+trigger copy · grip+B/Y erase',
-  'Point at My Elements + B/Y — ★',
-  'Grip panel header — move it;',
-  '   stick pushes/pulls while holding',
-  'Trigger panel header — open/close',
-  'Host a room — in this menu, from',
-  '   inside VR; code shows big,',
-  '   friend joins, no login.',
+  'Mirror beside the door behind you',
   'Free Play saves discoveries;',
   'Creative: all 154, saves none.'];
 function drawMenu(){
@@ -4880,8 +6515,8 @@ function drawMenu(){
     g.textAlign='center';g.font='28px Georgia, serif';g.fillStyle='#7a5a34';
     g.fillText('Page '+(recipesPage+1)+' of '+pages,320,880);
   }else if(menuView==='controls'){
-    g.fillStyle='#4a3018';g.textAlign='left';g.font='25px Georgia, serif';
-    MENU_CONTROLS.forEach(function(line,i){g.fillText(line,64,146+i*27);});
+    g.fillStyle='#4a3018';g.textAlign='left';g.font='24px Georgia, serif';
+    MENU_CONTROLS.forEach(function(line,i){g.fillText(line,64,142+i*25.5);});
   }else if(menuView==='together'){
     netDrawTogether(g);
   }else if(menuView==='avatar'){
@@ -5022,6 +6657,31 @@ function activateMenu(id){
 function pollControllers(dt){
   walkingNow=false;
   if(!renderer.xr.isPresenting)return;
+  /* hand velocity (for throws) + a tick when your hand enters an orb */
+  controllers.forEach(function(ctrl){
+    var pos=controllerPos(ctrl),quat=controllerQuat(ctrl);
+    if(ctrl.userData.lastHandPos&&dt>0){
+      var v=pos.clone().sub(ctrl.userData.lastHandPos).divideScalar(dt);
+      var prev=ctrl.userData.handVel||new THREE.Vector3();
+      ctrl.userData.handVel=prev.lerp(v,0.45);
+      var dq=quat.clone().multiply(ctrl.userData.lastHandQuat.clone().invert());
+      var angle=2*Math.acos(THREE.MathUtils.clamp(Math.abs(dq.w),0,1));
+      var sgn=dq.w<0?-1:1;
+      var axis=new THREE.Vector3(dq.x*sgn,dq.y*sgn,dq.z*sgn);
+      if(axis.lengthSq()>0.000001&&angle>0.001)
+        ctrl.userData.handAngVel=axis.normalize()
+          .multiplyScalar(Math.min(angle/dt,9)*0.55);
+      else ctrl.userData.handAngVel=new THREE.Vector3();
+    }
+    ctrl.userData.lastHandPos=pos;ctrl.userData.lastHandQuat=quat;
+    if(!ctrl.userData.grabbed&&!menuOpen){
+      var near=pickOrbByHand(ctrl);
+      if(near&&ctrl.userData.nearOrb!==near){
+        ctrl.userData.nearOrb=near;
+        buzz(ctrl,0.22,28);      // tick: your hand is in it, grip to take it
+      }else if(!near)ctrl.userData.nearOrb=null;
+    }
+  });
   controllers.forEach(function(ctrl){
     updateHand(ctrl,dt);
     var src=ctrl.userData.inputSource;
@@ -5071,13 +6731,22 @@ function pollControllers(dt){
     var axisY=gp.axes.length>3?gp.axes[3]:(gp.axes.length>1?gp.axes[1]:0);
     var hand=ctrl.userData.handedness||(ctrl.userData.index===0?'left':'right');
     if(ctrl.userData.grabbed){
-      // holding an element: this stick pushes it farther / pulls it closer
-      // along the controller ray, and does not walk, turn, or scroll.
-      // A wielded sword/saber stays in the hand instead.
-      if(Math.abs(axisY)>0.18&&!ctrl.userData.grabbed.wielded){
+      // holding an element: stick up/down pushes it farther / pulls it
+      // closer; stick LEFT/RIGHT rotates it (left turns it left).
+      // A broken-out handle item stays in the hand instead of push/pull.
+      var heldOrb=ctrl.userData.grabbed;
+      if(Math.abs(axisY)>0.18&&!(heldOrb.wielded&&isHandleItem(heldOrb.name))){
         var dist=ctrl.userData.grabDist||0.5;
         ctrl.userData.grabDist=THREE.MathUtils.clamp(
           dist-axisY*dt*(0.9+dist*0.6),0.15,3);
+      }
+      if(Math.abs(axisX)>0.18){
+        var yawQ=new THREE.Quaternion().setFromAxisAngle(
+          new THREE.Vector3(0,1,0),-axisX*dt*2.4);
+        heldOrb.quaternion.premultiply(yawQ).normalize();
+        /* re-anchor the hand-rotation tracking so the stick turn sticks */
+        ctrl.userData.grabQuat={ctrlInv:controllerQuat(ctrl).invert(),
+          orb:heldOrb.quaternion.clone()};
       }
     }else if(ctrl.userData.panelDrag||ctrl.userData.menuDrag||
              (ctrl.userData.scrollDrag&&ctrl.userData.scrollDrag.anchor)){
@@ -5132,7 +6801,7 @@ function pollControllers(dt){
     setHoverOrb(hov);
   }else setHoverOrb(null);
   // two-hand resize/break + held-orb following (position + full rotation)
-  var swingSpeed=0,swingSaber=false;
+  var swingSpeed=0,swingSaber=false,saberOut=false;
   controllers.forEach(function(ctrl){
     updatePanelDrag(ctrl);updateMenuDrag(ctrl);
     if(ctrl.userData.scrollDrag&&ctrl.userData.scrollDrag.anchor&&ctrl.userData.gripHeld){
@@ -5194,6 +6863,14 @@ function pollControllers(dt){
       }
       var ray=controllerRay(ctrl);
       var targetPos=ray.origin.clone().addScaledVector(ray.direction,ctrl.userData.grabDist||0.5);
+      if(orb.wielded&&isHandleItem(orb.name)){
+        /* the handle sits IN the fist: target the palm, not a point
+           floating down the ray */
+        var side=ctrl.userData.handedness==='left'?1:-1;
+        targetPos=controllerPos(ctrl).add(
+          new THREE.Vector3(-side*0.008,-0.038,0.028)
+            .applyQuaternion(controllerQuat(ctrl)));
+      }
       /* Both hands on it (break armed): the element stays ANCHORED
          where the second hand grabbed it — never auto-pulled to the
          hands or their midpoint. It only follows how far the hands'
@@ -5223,20 +6900,21 @@ function pollControllers(dt){
           }
         }else orb.snapOrb=null;
       }
-      orb.basePos.lerp(targetPos,breakingNow?0.65:0.55);
+      orb.basePos.lerp(targetPos,breakingNow?0.65:(orb.wielded&&isHandleItem(orb.name)?0.85:0.55));
       clampToRoom(orb.basePos);
+      if(isSaber(orb.name)&&orb.wielded)saberOut=true;
       if(isSwingElement(orb.name)&&dt>0){
         var lin=orb.basePos.distanceTo(prevPos)/dt;
         var ang=prevQuat.angleTo(orb.quaternion)/dt;
-        /* wielded: blade-tip speed; orb form: gentler whoosh */
-        var speed=lin+ang*(orb.wielded?0.8:0.28);
+        /* broken out: blade-tip speed; orb form: gentler whoosh */
+        var speed=lin+ang*(orb.wielded?0.85:0.28);
         if(speed>swingSpeed){
           swingSpeed=speed;swingSaber=isSaber(orb.name)&&orb.wielded;
         }
       }
     }
   });
-  updateSwingSound(swingSpeed,swingSaber);
+  updateSwingSound(swingSpeed,swingSaber,saberOut);
 }
 
 /* ---------- Play together: same-room peer-to-peer multiplayer ----------
@@ -6151,6 +7829,20 @@ canvas.addEventListener('wheel',function(e){
 },{passive:false});
 
 /* ---------- buttons ---------- */
+document.getElementById('breakoutBtn').addEventListener('click',function(){
+  if(selected&&selected.kind==='play'){
+    ensureAudio();
+    setWielded(selected,!selected.wielded);
+    burst(selected.basePos.clone(),ELEMENTS[selected.name].color);
+    if(selected.wielded&&isSaber(selected.name))sndIgnite();
+    else if(selected.wielded)sndBreakout();
+    else sndErase();
+    setMessage(selected.wielded
+      ?selected.name+' broken out into 3D — it stays that way until you put it back.'
+      :selected.name+' back in its orb.');
+    setSelected(selected);
+  }
+});
 document.getElementById('copyBtn').addEventListener('click',function(){
   if(selected&&selected.kind==='play'){ensureAudio();setSelected(copyOrb(selected));}
 });
@@ -6272,7 +7964,9 @@ function animate(){
     var dt=Math.min(clock.getDelta(),0.05);
     var t=clock.elapsedTime;
     pollControllers(dt);
-    if(!renderer.xr.isPresenting)updateSwingSound(0,false);
+    updatePhysics(dt);updateModelAnims(t);
+    if(streamWaterTex)streamWaterTex.offset.x-=dt*0.14;
+    if(!renderer.xr.isPresenting)updateSwingSound(0,false,false);
     netTick(dt);updateAvatarPreview(t);updateMirror();updateToast();updateCombinableGlow(dt);
     updateGripLinks();
     var vTarget=(renderer.xr.isPresenting&&walkingNow)?1:0;
@@ -6310,7 +8004,13 @@ function animate(){
         if(s>=target)orb.grow=0;
       }
       if(orb.kind==='play'){
-        var bob=orb.grabbedBy?0:Math.sin(t*1.5+orb.phase)*0.018;
+        var bob=(orb.grabbedBy||orb.flying||orb.resting)?0:Math.sin(t*1.5+orb.phase)*0.018;
+        /* label stays the same size whatever the element's size */
+        if(orb.labelBase&&orb.group.scale.x>0.02){
+          var ls=1/Math.max(orb.group.scale.x,0.3);
+          orb.label.scale.set(orb.labelBase.x*ls,orb.labelBase.y*ls,1);
+          orb.label.position.y=-(0.155*orb.size+0.055)/Math.max(orb.group.scale.x,0.02);
+        }
         var shakeX=orb.shake>0?Math.sin(t*55)*0.02*orb.shake:0;
         orb.group.position.set(orb.basePos.x+shakeX,orb.basePos.y+bob,orb.basePos.z);
         if(orb.spin&&orb.quaternion)orb.spin.quaternion.copy(orb.quaternion);
@@ -6383,8 +8083,8 @@ window.EdenElementVR={
   mirror:function(){return {broken:mirrorBroken,
     pos:mirrorGroup.position.toArray()};},
   mirrorView:function(){
-    azimuth=-1.12;polar=1.22;radius=3.2;
-    camTarget.set(-2.1,1.4,-0.9);placeCamera();
+    azimuth=2.75;polar=1.22;radius=3.2;
+    camTarget.set(-1.2,1.4,2.6);placeCamera();
     return 'mirror';
   },
   avatarPreview:function(){
@@ -6394,6 +8094,37 @@ window.EdenElementVR={
   favorites:function(){return favorites.slice();},
   wielded:function(){return playOrbs.filter(function(o){return o.wielded;})
     .map(function(o){return o.name;});},
+  breakOut:function(name){
+    var orb=spawnPlayOrb(name,new THREE.Vector3(0,1.25,-1.42),1);
+    setWielded(orb,true);setSelected(orb);
+    return {name:name,parts:orb.wieldGroup?orb.wieldGroup.children.length:0};
+  },
+  modelCheck:function(){
+    var errors=[],counts={};
+    Object.keys(ELEMENTS).forEach(function(name){
+      try{
+        var orb=makeOrb(name,'play');
+        orb.animParts=[];
+        buildWieldItem(orb);
+        var n=0;orb.wieldGroup.traverse(function(m){if(m.isMesh)n++;});
+        counts[name]=n;
+        if(n<2)errors.push(name+': only '+n+' meshes');
+        removeOrb(orb);
+      }catch(e){errors.push(name+': '+(e&&e.message?e.message:e));}
+    });
+    return {checked:Object.keys(counts).length,errors:errors,counts:counts};
+  },
+  throwCheck:function(name){
+    var orb=spawnPlayOrb(name||'Echo',new THREE.Vector3(0,1.4,-1.2),1);
+    if(name==='Echo'||!name)setWielded(orb,true);
+    startThrow(orb,new THREE.Vector3(2.6,1.6,-2.2),new THREE.Vector3(1,2,0));
+    return {name:orb.name,flying:orb.flying};
+  },
+  physics:function(){
+    return playOrbs.map(function(o){return {name:o.name,flying:!!o.flying,
+      resting:!!o.resting,bounces:o.bounces||0,wielded:!!o.wielded,
+      pos:o.basePos.toArray()};});
+  },
   combine:function(a,b){
     var oa=spawnPlayOrb(a,new THREE.Vector3(-0.3,1.2,-1.42),1);
     var ob=spawnPlayOrb(b,new THREE.Vector3(0.3,1.2,-1.42),1);
