@@ -115,8 +115,9 @@
   <p><strong>Hold &amp; turn:</strong> a held element follows your hand's rotation fully — rotate, spin or tilt it any way your hand moves, and it keeps that orientation where you place it. While holding one, everything on the bench that <strong>mixes with it glows</strong>, brighter as you bring them close. That hand's <strong>thumbstick up/down</strong> pushes it farther away or pulls it closer. Holding a <strong>Sword, Sword of the Spirit or a Lightsaber</strong>, press <strong>A</strong> (right) / <strong>X</strong> (left) and it <strong>breaks out of its orb</strong> into an item in your hand to wield — swing it and it whooshes with your swing speed (sabers hum as they swing; still means silent). Press A/X again, or release the grip, and it returns to orb form. While holding any element A/X does this instead of opening the menu; the menu opens as before when you are not holding anything.</p>
   <p><strong>Combine:</strong> bring a held element <strong>right up to touching</strong> a glowing partner — it settles against it with a little tick — then let go. They have to touch; there is no long-range magnetism. A successful combine buzzes the controllers. Made a mistake? <strong>Undo</strong> in the menu brings the last pair back (it also undoes a break).</p>
   <p><strong>In your hand vs free:</strong> a held element is unmistakable — a <strong>gold tether</strong> runs from your hand to it and a <strong>gold ring</strong> circles it, with a hint floating above it. No tether and no ring means it is free, just placed/floating where you left it.</p>
-  <p><strong>Bigger / smaller:</strong> while holding an element with one grip, squeeze the <strong>other grip in mid-air</strong> (that hand not on, or pointing at, the element) and pull your hands apart or push them together, like pinch zoom.</p>
-  <p><strong>Break:</strong> grip an element with <strong>both hands</strong> — bring your other hand right to the element, or point that hand at it, and squeeze. Gold tethers now connect <strong>both</strong> hands to it and it sits between them; <strong>pull your hands apart</strong> and it visibly stretches, then breaks into the two ingredients it was first discovered from after a short, reachable pull. While both hands are on it, pulling does <strong>not</strong> resize it; releasing either grip cancels and leaves it whole. Fire, Water, Earth and Wind are base elements and never break; breaking never un-discovers anything.</p>
+  <p><strong>Two at once:</strong> grip one element in each hand and move them independently — point the free hand at a <strong>different element</strong> and squeeze its grip, just like the triggers. Bring the two together and let go to combine.</p>
+  <p><strong>Bigger / smaller:</strong> while holding an element with one grip, squeeze the <strong>other grip in mid-air</strong> (that hand not right on the element, and not gripping a different one) and pull your hands apart or push them together, like pinch zoom. The element stays where it is and only changes size.</p>
+  <p><strong>Break:</strong> manually bring an element <strong>into hand range</strong>, grip it with <strong>both hands right on it</strong>, then <strong>pull your hands apart</strong>. It stays where you grabbed it — nothing auto-pulls it to your hands — and visibly stretches, then breaks into the two ingredients it was first discovered from after a short, reachable pull. Gold tethers connect both hands to it while you pull. Pointing at it from a distance and squeezing resizes instead; while both hands are on it, pulling does <strong>not</strong> resize it, and releasing either grip cancels and leaves it whole. Fire, Water, Earth and Wind are base elements and never break; breaking never un-discovers anything.</p>
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
   <p><strong>All 154 elements</strong> from Eden Element are here, with all 157 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up. <strong>Discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
   <p><strong>Play together:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap Play together on their page, type the code, Join, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Play together</strong>, tap <strong>Host a room</strong>, and send the invite message. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-letter code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room.</p>
@@ -1182,9 +1183,9 @@ var butterflies=[];
   ch.strokeStyle='rgba(255,255,255,0.5)';ch.lineWidth=3;ch.strokeRect(22,22,756,956);
   ch.fillStyle='#ffe9a8';ch.textAlign='center';ch.font='600 64px Georgia, serif';
   ch.fillText('In the greenhouse',400,110);
-  ch.fillStyle='#ffffff';ch.textAlign='left';ch.font='29px Georgia, serif';
-  var lines=['Left stick: walk around.','Right stick: turn / scroll.','Menu: left ☰ button,','   or A / X (always works).','   Height +/-, garden sounds','   are in the menu.','','Grip a column element,','pull out a copy. Elements','stay wherever you place','them, anywhere in the room.','Holding: stick up/down','pushes / pulls the element.','','Grip + bring two together','= combine. Gold tether +','ring = in your hand; none','means free / placed.','Grip element with BOTH','hands, pull apart = break.','Both grips in air = resize.','','Grip + trigger = copy.','Grip + B / Y = erase.','Grip any panel/menu to move','it. Wrist turn rotates','whatever you are holding.','Menu: Play together to','share with a friend.','Discoveries are saved','on this headset.'];
-  lines.forEach(function(l,i){ch.fillText(l,64,164+i*27);});
+  ch.fillStyle='#ffffff';ch.textAlign='left';ch.font='27px Georgia, serif';
+  var lines=['Left stick: walk around.','Right stick: turn / scroll.','Menu: left ☰ button,','   or A / X (always works).','   Height +/-, garden sounds','   are in the menu.','','Grip a column element,','pull out a copy. Elements','stay wherever you place','them, anywhere in the room.','Holding: stick up/down','pushes / pulls the element.','','Grip + bring two together','= combine. Gold tether +','ring = in your hand; none','means free / placed.','Grip a different element','with the other hand =','hold two independently.','In hand range, grip with','BOTH hands, pull = break.','Other grip in air = resize.','','Grip + trigger = copy.','Grip + B / Y = erase.','Grip any panel/menu to move','it. Wrist turn rotates','whatever you are holding.','Menu: Play together to','share with a friend.','Discoveries are saved','on this headset.'];
+  lines.forEach(function(l,i){ch.fillText(l,64,158+i*24.5);});
   var chTex=new THREE.CanvasTexture(chC);chTex.colorSpace=THREE.SRGBColorSpace;
   var board=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.3,0.05),
     [mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),
@@ -3432,11 +3433,11 @@ function grabWith(ctrl,mode){
   var pair=breakRecipeFor(play.name);
   if(pair)
     setMessage(play.name+(pulledOut?' pulled out':' in hand')+
-      ' — grip it with both hands, pull apart to break into '+
+      ' — bring it into hand range, grip it with both hands and pull apart to break into '+
       pair[0]+' + '+pair[1]+'.');
   else
     setMessage(play.name+(pulledOut?' pulled out':' in hand')+
-      ' — base element, it does not break. Both grips in air resize it.');
+      ' — base element, it does not break. Other grip in mid-air resizes it; grip another element to hold two.');
 }
 function releaseGrab(ctrl){
   var orb=ctrl.userData.grabbed;
@@ -3474,35 +3475,61 @@ function onGripDown(ctrl){
   ctrl.userData.gripHeld=true;
   ensureAudio();
   var other=otherController(ctrl);
-  // two-hand resize: other hand is holding an element, this grip joins in
+  /* Other hand already holding something. This grip has THREE jobs,
+     told apart by what THIS hand is actually doing — in this order:
+     1. Pointing at a DIFFERENT element (or a panel/menu header):
+        grab that one, independently, one element per hand — exactly
+        like both triggers already could. The other hand's hold is
+        untouched. (This used to be impossible: every second grip was
+        captured by resize/break, so the second element never grabbed.)
+     2. Hand brought physically right to the held element — the player
+        manually brought it into hand range and grabbed it with this
+        hand too: BOTH HANDS ON IT. Pulling apart breaks it; size is
+        locked so resize can never swallow the break, and the element
+        is anchored where it was grabbed (see pollControllers) — it is
+        never auto-pulled to the hands or their midpoint. Pointing at
+        it from a distance does NOT arm a break any more; that is what
+        made a resize grip yank the element toward the hands.
+     3. Squeezed in mid-air (not on a different element, not right on
+        the held one — pointing at the held one from afar counts as
+        mid-air): resize, pinch-zoom bigger/smaller, position untouched.
+     Break lands after a short, seated-reachable pull: about +0.32 m
+     of hand separation, capped at 0.88 m. Base elements never break;
+     both hands on a base element simply resize it. */
   if(!ctrl.userData.grabbed&&other&&other.userData.grabbed&&!other.userData.resizing){
     var orb=other.userData.grabbed;
+    /* menu / panel header first: gripping those moves them, whatever
+       the other hand is holding */
+    if(typeof menuOpen!=='undefined'&&menuOpen&&startMenuDrag(ctrl))return;
+    controllerRay(ctrl);
+    var panelHit=pickPanelHitFromRay();
+    if(panelHit&&isPanelHeader(panelHit)&&startPanelDrag(ctrl,panelHit))return;
+    controllerRay(ctrl);
+    var target=pickOrbFromRay();
+    var handPos=controllerPos(ctrl);
+    var handToOrb=handPos.distanceTo(orb.basePos);
+    /* hand range: the hand itself has to be right at the element,
+       scaled a little with its size — not merely pointing at it */
+    var handRange=0.34+0.12*orb.size;
+    var handOnOrb=handToOrb<=handRange;
+    if(target&&target!==orb&&
+       !(typeof menuOpen!=='undefined'&&menuOpen)){
+      var tp=new THREE.Vector3();target.group.getWorldPosition(tp);
+      var handToTarget=handPos.distanceTo(tp);
+      /* …unless this hand is clearly ON the held element and the ray
+         only clipped a neighbour behind it — then it is a break grip */
+      if(!(handOnOrb&&handToOrb<handToTarget-0.05)){
+        grabWith(ctrl,'grip');   // independent second hold
+        return;
+      }
+    }
     if(orb.wielded){
       setMessage(orb.name+' is wielded — press A/X to return it to its orb before resizing or breaking.');
       return;
     }
-    var dist=controllerPos(ctrl).distanceTo(controllerPos(other));
-    /* Two grips, two different options — told apart by WHERE the
-       second hand grips:
-       • On the element itself (hand brought right to it, generously
-         0.66 m, OR that hand pointing at it — the same way the first
-         hand grabbed it): BOTH HANDS ON IT. Pulling apart breaks it,
-         and resize is fully disengaged so it can never swallow the
-         break. The element sits between the hands, gold tethers to
-         both, and stretches as you pull.
-       • Squeezed in mid-air, not on/pointing at the element: resize,
-         exactly as before (pinch-zoom bigger/smaller).
-       The old break needed the hand within ~0.46 m and then a pull to
-       0.85 m+ (often 1 m+) while resizing the whole way — that is why
-       it felt like nothing was connected and nothing broke. Now the
-       break lands after a short, seated-reachable pull: about +0.32 m
-       of hand separation, capped at 0.88 m. Base elements never break. */
+    var dist=handPos.distanceTo(controllerPos(other));
     var pair=breakRecipeFor(orb.name);
-    var handAtOrb=controllerPos(ctrl).distanceTo(orb.basePos)<=
-      0.66+0.10*orb.size;
-    controllerRay(ctrl);
-    var pointingAtOrb=pickOrbFromRay()===orb;
-    var bothHandsOnOrb=!!pair&&(handAtOrb||pointingAtOrb);
+    var bothHandsOnOrb=!!pair&&handOnOrb;
     var breakDist=0;
     if(bothHandsOnOrb){
       breakDist=THREE.MathUtils.clamp(dist+0.32,0.60,0.88);
@@ -3511,15 +3538,20 @@ function onGripDown(ctrl){
     ctrl.userData.resizing={orb:orb,startDist:Math.max(dist,0.05),
       startSize:orb.size,other:other,
       breakPair:bothHandsOnOrb?pair:null,
-      breakDist:breakDist,breakProgress:0,breakWarned:false};
+      breakDist:breakDist,breakProgress:0,breakWarned:false,
+      /* anchor: where the element was when the second hand grabbed it,
+         and where the hands' midpoint was then. While breaking, the
+         element only follows how far that midpoint has MOVED — it
+         starts exactly where it was, never pulled to the hands. */
+      anchorPos:orb.basePos.clone(),
+      anchorMid:handPos.clone().add(controllerPos(other)).multiplyScalar(0.5)};
     if(bothHandsOnOrb){
       buzz(ctrl,0.55,70);buzz(other,0.55,70);
       setMessage('Both hands on '+orb.name+' — pull apart to break into '+
         pair[0]+' + '+pair[1]+'. Release a grip to cancel.');
     }else if(pair)
-      setMessage('Resizing '+orb.name+' — that hand is not on it. To break: '+
-        'release, bring that hand right to '+orb.name+
-        ' (or point at it), grip, then pull apart.');
+      setMessage('Resizing '+orb.name+' — pull apart for bigger, push together for smaller. '+
+        'To break it: bring it into hand range, grip it right on it with this hand, then pull apart.');
     else
       setMessage('Resizing '+orb.name+' — pull apart for bigger, push together for smaller.'+
         (STARTERS.indexOf(orb.name)!==-1?' '+orb.name+' is a base element, so it does not break.':''));
@@ -3705,7 +3737,9 @@ function updateGripLinks(){
     var handDist=Math.max(axis.length(),0.001);axis.normalize();
     var prog=THREE.MathUtils.clamp(rz.breakProgress||0,0,1);
     breakStretch.visible=true;
-    breakStretch.position.copy(pA).add(pB).multiplyScalar(0.5);
+    /* centred on the element itself (which stays anchored where it was
+       grabbed), stretched along the hand-to-hand axis */
+    breakStretch.position.copy(orb2.basePos);
     breakStretch.quaternion.setFromUnitVectors(_glX,axis);
     var baseR=0.125*orb2.size;
     var stretchLen=baseR+(handDist*0.42-baseR)*prog;
@@ -3723,14 +3757,27 @@ function updateGripLinks(){
     });
   }else breakStretch.visible=false;
   /* floating hint above the held element */
-  var held=null;
+  var held=null,held2=null;
   controllers.forEach(function(c){
-    if(!held&&c.userData.grabbed&&!c.userData.grabbed.wielded)held=c.userData.grabbed;
+    if(c.userData.grabbed&&!c.userData.grabbed.wielded){
+      if(!held)held=c.userData.grabbed;
+      else if(c.userData.grabbed!==held)held2=c.userData.grabbed;
+    }
   });
   if(!presenting||!held||(typeof menuOpen!=='undefined'&&menuOpen)){
     heldHint.visible=false;return;
   }
   heldHint.visible=true;
+  if(held2&&!brk&&!rsz){
+    /* one element in each hand, held independently */
+    heldHint.position.set(
+      (held.basePos.x+held2.basePos.x)/2,
+      Math.max(held.basePos.y,held2.basePos.y)+0.34,
+      (held.basePos.z+held2.basePos.z)/2);
+    drawHeldHint(held.name+' + '+held2.name+' — one in each hand',
+      'Bring them together and let go to combine',null);
+    return;
+  }
   heldHint.position.set(held.basePos.x,
     held.basePos.y+0.30*held.size+0.13,held.basePos.z);
   if(brk&&brk.rz.orb===held){
@@ -3741,18 +3788,18 @@ function updateGripLinks(){
     var pair2=breakRecipeFor(held.name);
     if(pair2)
       drawHeldHint('Resizing '+held.name,
-        'To break: grip it with both hands',null);
+        'To break: grip it right on it, pull apart',null);
     else
       drawHeldHint('Resizing '+held.name,
         'Apart = bigger · together = smaller',null);
   }else{
     var pair3=breakRecipeFor(held.name);
     if(pair3)
-      drawHeldHint('Grip with both hands, pull apart to break',
+      drawHeldHint('In hand range: grip with both hands, pull apart to break',
         held.name+' becomes '+pair3[0]+' + '+pair3[1],null);
     else
       drawHeldHint(held.name+' — base element',
-        'Does not break · both grips resize',null);
+        'Does not break · other grip in air resizes',null);
   }
 }
 /* Simple stylized cartoon hands at each controller (and at a hand-tracking
@@ -4345,9 +4392,11 @@ var MENU_CONTROLS=[
   '   bring them touching, let go',
   'Gold tether + ring = in hand;',
   '   no tether = free / placed',
-  'Both grips in air — resize.',
-  '   Grip element with BOTH',
-  '   hands, pull apart — break',
+  'Grip another element with the',
+  '   other hand — hold two at once',
+  'Other grip in mid-air — resize',
+  'In hand range, grip with BOTH',
+  '   hands right on it, pull — break',
   'Grip+trigger copy · grip+B/Y erase',
   'Point at My Elements + B/Y — ★',
   'Grip panel header — move it;',
@@ -4667,7 +4716,14 @@ function pollControllers(dt){
         if(dist>=rz.breakDist){
           /* reachable pull-apart reached: it breaks, ingredients land
              in each hand at the size it was when grabbed */
-          var posA=controllerPos(rz.other),posB=controllerPos(ctrl);
+          var midB=rz.orb.basePos.clone();
+          function towardHand(handP){
+            var v=handP.clone().sub(midB),l=v.length();
+            if(l>0.42)v.multiplyScalar(0.42/l);
+            return midB.clone().add(v);
+          }
+          var posA=towardHand(controllerPos(rz.other)),
+              posB=towardHand(controllerPos(ctrl));
           var breaking=rz.orb,startSize=rz.startSize;
           ctrl.userData.resizing=null;
           breakOrb(breaking,posA,posB,startSize);
@@ -4691,16 +4747,23 @@ function pollControllers(dt){
       }
       var ray=controllerRay(ctrl);
       var targetPos=ray.origin.clone().addScaledVector(ray.direction,ctrl.userData.grabDist||0.5);
-      /* Both hands on it (break armed): the element sits BETWEEN the
-         hands, attached to both — not trailing the first hand's ray.
-         No combine-snap while breaking. */
+      /* Both hands on it (break armed): the element stays ANCHORED
+         where the second hand grabbed it — never auto-pulled to the
+         hands or their midpoint. It only follows how far the hands'
+         midpoint has moved since that grab, so moving both hands
+         together carries it and pulling them apart stretches it in
+         place. No combine-snap while breaking. */
       var otherCtrl=otherController(ctrl);
-      var breakingNow=!!(otherCtrl&&otherCtrl.userData.resizing&&
+      var breakRz=(otherCtrl&&otherCtrl.userData.resizing&&
         otherCtrl.userData.resizing.breakPair&&
-        otherCtrl.userData.resizing.orb===orb);
+        otherCtrl.userData.resizing.orb===orb)
+        ?otherCtrl.userData.resizing:null;
+      var breakingNow=!!breakRz;
       if(breakingNow){
-        targetPos=controllerPos(ctrl).add(controllerPos(otherCtrl))
+        var midNow=controllerPos(ctrl).add(controllerPos(otherCtrl))
           .multiplyScalar(0.5);
+        targetPos=breakRz.anchorPos.clone()
+          .add(midNow.sub(breakRz.anchorMid));
         orb.snapOrb=null;
       }else{
         var snap=orb.wielded?null:snapTargetFor(orb,targetPos);
@@ -4713,7 +4776,7 @@ function pollControllers(dt){
           }
         }else orb.snapOrb=null;
       }
-      orb.basePos.lerp(targetPos,breakingNow?0.7:0.55);
+      orb.basePos.lerp(targetPos,breakingNow?0.65:0.55);
       clampToRoom(orb.basePos);
       if(isSwingElement(orb.name)&&dt>0){
         var lin=orb.basePos.distanceTo(prevPos)/dt;
