@@ -39,8 +39,18 @@
   #help h2{margin:0 0 6px;font-size:16px}
   #help p{margin:5px 0}
   #help .close{float:right;padding:2px 10px;min-height:36px}
+  #together{position:fixed;z-index:7;right:12px;top:96px;width:min(92vw,360px);background:rgba(28,58,36,.95);border:1px solid rgba(220,245,205,.45);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45;backdrop-filter:blur(8px);display:none}
+  #together h2{margin:0 0 6px;font-size:18px}
+  #together p{margin:6px 0}
+  #together .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  #together input{font-family:inherit;font-size:16px;border-radius:999px;border:1px solid rgba(220,245,205,.6);background:rgba(255,255,255,.94);color:#24351f;padding:9px 14px;min-height:44px;min-width:0}
+  #together #nameInput{flex:1 1 150px}
+  #together #roomInput{flex:1 1 110px;text-transform:uppercase;letter-spacing:.18em;text-align:center;font-weight:700}
+  #together .code{font-size:30px;font-weight:700;letter-spacing:.28em;text-align:center;background:rgba(255,240,200,.14);border:1px dashed rgba(255,233,168,.7);border-radius:12px;padding:6px 4px 6px 12px;margin:8px 0}
+  #togetherStatus{font-style:italic;opacity:.96}
   #error{position:fixed;z-index:20;inset:auto 12px 130px 12px;background:#7a1f1f;color:#fff;border-radius:12px;padding:12px;display:none;font-family:monospace;font-size:13px;white-space:pre-wrap}
   @media (max-width:640px){
+    #together{top:150px;left:10px;right:10px;width:auto}
     #top{padding:10px;flex-direction:column;gap:6px}
     #top h1{font-size:24px;white-space:nowrap}
     #top p{display:none}
@@ -69,6 +79,7 @@
     <button id="gardenBtn" type="button" aria-pressed="true">Garden on</button>
     <button id="undoBtn" type="button">Undo combine</button>
     <button id="resetBtn" type="button">Reset bench</button>
+    <button id="togetherBtn" type="button">Play together</button>
     <button id="helpBtn" type="button">How to play</button>
   </div>
 </header>
@@ -91,13 +102,15 @@
   <h2>Playing in the greenhouse</h2>
   <p><strong>On Meta Quest:</strong> open this page in the Meta Quest Browser, then tap <strong>Enter VR</strong>.</p>
   <p><strong>Move around:</strong> push the <strong>left thumbstick</strong> to walk forward, back, or sideways in the direction you're facing (a very soft vignette fades in while you walk). Flick the <strong>right thumbstick</strong> left or right to snap-turn 30°. You can wander the whole greenhouse. Your hands are shown at the controllers in a natural grip, fingers curling as you squeeze. Sitting down? The menu's <strong>Height + / −</strong> raises your viewpoint so it feels like standing, and it is remembered.</p>
-  <p><strong>Menu:</strong> press the left controller's <strong>menu (☰) button</strong> if Quest passes it through, or <strong>A</strong> (right) / <strong>X</strong> (left) — those always work. The solid floating menu has Exit VR, reset or clear, undo, sound, music and garden sounds, height, My Elements sorting, your discovered recipes, and the controls. Point and tap the trigger to choose.</p>
+  <p><strong>Menu:</strong> press the left controller's <strong>menu (☰) button</strong> if Quest passes it through, or <strong>A</strong> (right) / <strong>X</strong> (left) — those always work. The solid floating menu has Exit VR, Play together (room code / host / join), reset or clear, undo, sound, music and garden sounds, height, My Elements sorting, your discovered recipes, and the controls. Grip-drag its header to move it anywhere. Point and tap the trigger to choose.</p>
   <p><strong>Pull out a copy:</strong> squeeze the <strong>grip</strong> button on an element in the left starter column — or in <strong>My Elements</strong> — and pull it out. The original stays in the column, just like the phone. <strong>Elements stay wherever you place them</strong>, anywhere in the room — on the bench, on a shelf, floating by the window.</p>
   <p><strong>My Elements:</strong> your discoveries sit in a wall of orbs grouped by family — point at one and it grows with its name. Scroll with the <strong>right thumbstick</strong> up/down or grip-drag the body, sort by family or A–Z from the menu, and point at the header chevron + trigger to collapse it to a slim bar (same again to reopen). <strong>Grip the header and drag</strong> to move the whole wall anywhere; it stays there and is remembered. The small <strong>recipe guide</strong> panel works the same way: it shows “Next: make …” with the ingredients, tap its header with the trigger to expand your chain, grip-drag its header to move it.</p>
   <p><strong>Combine:</strong> grip an element on the bench, bring it onto another, and let go. While holding an element, that hand's <strong>thumbstick up/down</strong> pushes it farther away or pulls it closer. Made a mistake? <strong>Undo</strong> in the menu brings the last pair back.</p>
   <p><strong>Bigger / smaller:</strong> while holding an element with one grip, hold the <strong>other grip</strong> too and pull your hands apart or push them together, like pinch zoom.</p>
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
   <p><strong>All 144 elements</strong> from Eden Element are here, with all 147 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up. <strong>Discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
+  <p><strong>Play together:</strong> tap <strong>Play together</strong> (or menu → Play together in VR). One person hosts and gets a 6-letter room code; the other joins with that code or the invite link (<em>?room=CODE</em>), then both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room.</p>
+  <p><strong>Movable panels:</strong> grip-drag the <strong>header/frame of the menu</strong> (or My Elements / the recipe guide) to move it anywhere; while holding it, that hand's <strong>thumbstick up/down pushes it farther or pulls it closer</strong>. It stays where you leave it, turns to face you, and is remembered. Walking while holding a panel no longer drags it along with you.</p>
   <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it. Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
 
@@ -105,6 +118,27 @@
   <div id="trayLabel">Elements — tap to add a copy to the potting bench</div>
   <div id="tray"></div>
 </footer>
+
+<section id="together" aria-label="Play together">
+  <h2>Play together in one greenhouse</h2>
+  <p>One of you hosts a room, the other joins with the code or invite link. You will see each other's avatar — head, torso, arms and natural hands — and share the bench and discoveries.</p>
+  <div class="row"><input id="nameInput" type="text" maxlength="16" placeholder="Your name (Ben / Tim)" aria-label="Your name"></div>
+  <div class="row">
+    <button id="hostBtn" type="button">Host a room</button>
+    <input id="roomInput" type="text" maxlength="6" placeholder="CODE" aria-label="Room code">
+    <button id="joinBtn" type="button">Join</button>
+  </div>
+  <div class="code" id="roomCode" style="display:none"></div>
+  <p id="togetherStatus">Not in a room — single-player works as always.</p>
+  <div class="row">
+    <button id="copyInviteBtn" type="button" style="display:none">Copy invite link</button>
+    <button id="leaveBtn" type="button" style="display:none">Leave room</button>
+  </div>
+  <h2 style="margin-top:12px">My avatar look</h2>
+  <p>Bigscreen-style choices — tap to cycle. Remembered here and shown to your partner.</p>
+  <div class="row" id="avatarControls"></div>
+  <p style="font-size:13px;opacity:.9">Connection is peer-to-peer (PeerJS public broker for introductions only). Most home networks connect directly; strict NAT/firewalls without TURN may block some pairs — try the same Wi-Fi or a phone hotspot if joining stalls.</p>
+</section>
 
 <div id="error" role="alert"></div>
 
@@ -455,6 +489,34 @@ var baseEyeY=0;         // dolly y from the reference space (0 floor / 1.55 loca
 var gardenOn=true;      // birds / water / breeze ambience
 var savedListPos=null;  // remembered My Elements wall position
 var savedGuidePos=null; // remembered recipe-guide position
+var savedMenuPos=null;  // remembered in-VR menu position
+var savedStarterPos=null; // remembered Starters panel position
+/* Bigscreen Avatar 2.0-style look: wide skin tones, hairstyles, outfits,
+   facial features/hair and accessories. Remembered locally, synced to
+   the co-op partner so they see your avatar as you chose it. */
+var SKIN_TONES=[['Porcelain','#ffe0bd'],['Light','#f2c49b'],['Warm tan','#e0ac7e'],
+  ['Golden brown','#c6864a'],['Rich brown','#8d5524'],['Deep','#5c3a21']];
+var HAIR_STYLES=['Short crop','Buzz cut','Long hair + bangs','Single braid','Short afro','Bald'];
+var HAIR_COLORS=[['Black','#241a14'],['Brown','#5a3a22'],['Blond','#e8c87a'],
+  ['Red','#b84a26'],['Grey','#b8b8b8'],['Teal','#2e8a9a']];
+var OUTFIT_STYLES=['Garden tee','Hoodie','Button shirt','Explorer vest'];
+var OUTFIT_COLORS=[['Leaf green','#4a7a4a'],['Sky blue','#4a7ab8'],['Berry red','#b84a5a'],
+  ['Mustard','#d8a838'],['Plum','#7a4a8a'],['Cream','#e8dcc0']];
+var FACIAL_HAIR=['No facial hair','Goatee','Full beard','Moustache'];
+var GLASSES_STYLES=['No glasses','Round glasses','Square glasses'];
+var avatarLook={skin:1,hairStyle:0,hairColor:1,outfitStyle:0,outfitColor:0,facialHair:0,glasses:0};
+function cleanAvatarLook(raw){
+  var out={skin:1,hairStyle:0,hairColor:1,outfitStyle:0,outfitColor:0,facialHair:0,glasses:0};
+  if(!raw||typeof raw!=='object')return out;
+  var max={skin:SKIN_TONES.length,hairStyle:HAIR_STYLES.length,hairColor:HAIR_COLORS.length,
+    outfitStyle:OUTFIT_STYLES.length,outfitColor:OUTFIT_COLORS.length,
+    facialHair:FACIAL_HAIR.length,glasses:GLASSES_STYLES.length};
+  Object.keys(out).forEach(function(k){
+    var v=Math.floor(Number(raw[k]));
+    if(isFinite(v))out[k]=Math.min(max[k]-1,Math.max(0,v));
+  });
+  return out;
+}
 var audioCtx=null;
 
 /* Discoveries + settings persist in localStorage. This page runs on a
@@ -492,6 +554,9 @@ function loadSave(){
   if(typeof save.gardenOn==='boolean')gardenOn=save.gardenOn;
   if(save.listPos&&typeof save.listPos.x==='number')savedListPos=save.listPos;
   if(save.guidePos&&typeof save.guidePos.x==='number')savedGuidePos=save.guidePos;
+  if(save.menuPos&&typeof save.menuPos.x==='number')savedMenuPos=save.menuPos;
+  if(save.starterPos&&typeof save.starterPos.x==='number')savedStarterPos=save.starterPos;
+  if(save.avatarLook)avatarLook=cleanAvatarLook(save.avatarLook);
 }
 function saveGame(){
   try{
@@ -511,11 +576,18 @@ function saveGame(){
     var guidePos=(typeof guidePanel!=='undefined'&&guidePanel)
       ?{x:guidePanel.position.x,y:guidePanel.position.y,z:guidePanel.position.z,ry:guidePanel.rotation.y}
       :(prev.guidePos||null);
+    var menuPos=(typeof menuGroup!=='undefined'&&menuGroup&&savedMenuPos)
+      ?{x:menuGroup.position.x,y:menuGroup.position.y,z:menuGroup.position.z,ry:menuGroup.rotation.y}
+      :(prev.menuPos||null);
+    var starterPos=(typeof starterPanel!=='undefined'&&starterPanel&&savedStarterPos)
+      ?{x:starterPanel.position.x,y:starterPanel.position.y,z:starterPanel.position.z,ry:starterPanel.rotation.y}
+      :(prev.starterPos||null);
     window.localStorage.setItem(SAVE_KEY,JSON.stringify({
       discovered:merged,soundOn:soundOn,musicOn:musicOn,
       musicVolume:musicVolume,sortMode:sortMode,familySectionsV2:true,
       heightOffset:heightOffset,gardenOn:gardenOn,
-      listPos:listPos,guidePos:guidePos
+      listPos:listPos,guidePos:guidePos,menuPos:menuPos,starterPos:starterPos,
+      avatarLook:avatarLook
     }));
   }catch(e){/* storage unavailable (private mode etc.): play on without saving */}
 }
@@ -1014,31 +1086,31 @@ var butterflies=[];
   sgn.font='italic 40px Georgia, serif';sgn.fillStyle='#f2dcb4';
   sgn.fillText('discover creation, discover its Creator',512,192);
   var signTex=new THREE.CanvasTexture(signC);signTex.colorSpace=THREE.SRGBColorSpace;
-  var sign=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.45,0.06),
+  var sign=new THREE.Mesh(new THREE.BoxGeometry(2.05,0.51,0.06),
     [mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),
      new THREE.MeshStandardMaterial({map:signTex,roughness:0.85}),mat(0x6e4a26)]);
-  sign.position.set(0,3.18,BACK+0.12);scene.add(sign);
-  [-0.68,0.68].forEach(function(cx){
+  sign.position.set(-0.28,3.18,BACK+0.12);scene.add(sign);
+  [-1.05,0.49].forEach(function(cx){
     cyl(0.012,0.012,0.34,0x3a3a3a,cx,3.56,BACK+0.12,scene,6);
   });
 
   /* chalkboard with the VR controls, hanging on the back glass */
-  var chC=document.createElement('canvas');chC.width=640;chC.height=800;
+  var chC=document.createElement('canvas');chC.width=800;chC.height=1000;
   var ch=chC.getContext('2d');
-  ch.fillStyle='#2e4038';ch.fillRect(0,0,640,800);
-  ch.strokeStyle='rgba(255,255,255,0.5)';ch.lineWidth=3;ch.strokeRect(18,18,604,764);
-  ch.fillStyle='#ffe9a8';ch.textAlign='center';ch.font='600 52px Georgia, serif';
-  ch.fillText('In the greenhouse',320,92);
-  ch.fillStyle='#ffffff';ch.textAlign='left';ch.font='26px Georgia, serif';
-  var lines=['Left stick: walk around.','Right stick: turn / scroll.','Menu: left ☰ button,','   or A / X (always works).','   Height +/-, garden sounds','   are in the menu.','','Grip a column element,','pull out a copy. Elements','stay wherever you place','them, anywhere in the room.','Holding: stick up/down','pushes / pulls the element.','','Grip + bring two together','= combine. Both grips,','pull apart = bigger.','','Grip + trigger = copy.','Grip + B / Y = erase.','Grip a panel header to','move My Elements / guide.','Discoveries are saved','on this headset.'];
-  lines.forEach(function(l,i){ch.fillText(l,52,140+i*27);});
+  ch.fillStyle='#2e4038';ch.fillRect(0,0,800,1000);
+  ch.strokeStyle='rgba(255,255,255,0.5)';ch.lineWidth=3;ch.strokeRect(22,22,756,956);
+  ch.fillStyle='#ffe9a8';ch.textAlign='center';ch.font='600 64px Georgia, serif';
+  ch.fillText('In the greenhouse',400,110);
+  ch.fillStyle='#ffffff';ch.textAlign='left';ch.font='31px Georgia, serif';
+  var lines=['Left stick: walk around.','Right stick: turn / scroll.','Menu: left ☰ button,','   or A / X (always works).','   Height +/-, garden sounds','   are in the menu.','','Grip a column element,','pull out a copy. Elements','stay wherever you place','them, anywhere in the room.','Holding: stick up/down','pushes / pulls the element.','','Grip + bring two together','= combine. Both grips,','pull apart = bigger.','','Grip + trigger = copy.','Grip + B / Y = erase.','Grip any panel/menu to move','it. Wrist turn rotates','whatever you are holding.','Menu: Play together to','share with a friend.','Discoveries are saved','on this headset.'];
+  lines.forEach(function(l,i){ch.fillText(l,64,168+i*30);});
   var chTex=new THREE.CanvasTexture(chC);chTex.colorSpace=THREE.SRGBColorSpace;
-  var board=new THREE.Mesh(new THREE.BoxGeometry(0.82,1.03,0.05),
+  var board=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.3,0.05),
     [mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),mat(0x6e4a26),
      new THREE.MeshStandardMaterial({map:chTex,roughness:0.9}),mat(0x6e4a26)]);
-  board.position.set(2.58,2.06,BACK+0.1);scene.add(board);
-  box(0.94,0.07,0.09,0x6e4a26,2.58,2.61,BACK+0.1);
-  box(0.94,0.07,0.09,0x6e4a26,2.58,1.51,BACK+0.1);
+  board.position.set(2.22,2.08,BACK+0.1);scene.add(board);
+  box(1.16,0.08,0.09,0x6e4a26,2.22,2.77,BACK+0.1);
+  box(1.16,0.08,0.09,0x6e4a26,2.22,1.39,BACK+0.1);
 
   /* the wooden potting bench: play area (same place and size as before) */
   var bench=new THREE.Group();scene.add(bench);
@@ -1793,10 +1865,11 @@ function makeOrb(name,kind){
   ring.rotation.x=Math.PI/2.4;group.add(ring);
   var orb={name:name,kind:kind,group:group,core:core,glow:glow,icon:icon,label:label,ring:ring,
     size:1,baseScale:1,inList:false,basePos:new THREE.Vector3(),phase:Math.random()*Math.PI*2,
-    grabbedBy:null,shake:0,grow:0,visible:true};
+    grabbedBy:null,shake:0,grow:0,visible:true,yaw:0,netTarget:null};
   core.userData.orb=orb;orbs.push(orb);return orb;
 }
 function removeOrb(orb){
+  if(orb.kind==='play'&&orb.netId&&typeof netBroadcastRemove==='function')netBroadcastRemove(orb);
   if(orb.group.parent)orb.group.parent.remove(orb.group);
   var i=orbs.indexOf(orb);if(i>=0)orbs.splice(i,1);
   i=playOrbs.indexOf(orb);if(i>=0)playOrbs.splice(i,1);
@@ -1813,13 +1886,18 @@ function clampToRoom(p){
   return p;
 }
 function clampToBench(p){return clampToRoom(p);}
-function spawnPlayOrb(name,pos,size){
+var netOrbCounter=0;
+function spawnPlayOrb(name,pos,size,netId){
   var orb=makeOrb(name,'play');
+  orb.netId=netId||((typeof netClientId!=='undefined'?netClientId:'local')+'-'+(++netOrbCounter)+'-'+Date.now().toString(36));
+  orb.remoteHeld=false;orb.lastNetPos=null;orb.lastNetSize=0;
   orb.size=size||1;
   orb.basePos.copy(pos.clone());   // may start at a column; stays wherever dropped
   orb.group.position.copy(orb.basePos);
   orb.group.scale.setScalar(0.01);orb.grow=1;
-  scene.add(orb.group);playOrbs.push(orb);return orb;
+  scene.add(orb.group);playOrbs.push(orb);
+  if(typeof netBroadcastAdd==='function')netBroadcastAdd(orb);
+  return orb;
 }
 function freeBenchSpot(){
   var spots=[];
@@ -2446,6 +2524,7 @@ var celebrations=[];
 function celebrateAurora(){
   // Auto-unlock: all eight colour lightsabers discovered.
   discovered.push('Aurora Lightsaber');addToList('Aurora Lightsaber');
+  if(typeof netBroadcastDiscover==='function')netBroadcastDiscover('Aurora Lightsaber');
   var orb=spawnPlayOrb('Aurora Lightsaber',new THREE.Vector3(0,1.42,-1.45),2.3);
   orb.group.scale.setScalar(0.6);orb.grow=1;
   celebrations.push({orb:orb,t:2.1});
@@ -2533,6 +2612,7 @@ function combineOrbs(a,b){
   var isNew=STARTERS.indexOf(result)===-1&&discovered.indexOf(result)===-1;
   if(isNew){
     discovered.push(result);addToList(result);sndDiscover();
+    if(typeof netBroadcastDiscover==='function')netBroadcastDiscover(result);
     // first-discovery celebration: extra bursts in family colours
     burst(mid.clone().add(new THREE.Vector3(0,0.16,0)),ELEMENTS[result].color);
     burst(mid,0xffe14a);burst(mid,0xffffff);
@@ -2619,6 +2699,28 @@ function controllerRay(ctrl){
 function controllerPos(ctrl){
   return new THREE.Vector3().setFromMatrixPosition(ctrl.matrixWorld);
 }
+/* Wrist roll: signed twist of the controller around its pointing axis.
+   Turning the wrist right (clockwise, as you look along the ray) gives a
+   negative delta, which yaws the held thing right/clockwise from above;
+   turning left yaws it left. Anything grabbable follows this. */
+function controllerRoll(ctrl){
+  var m=new THREE.Matrix4().extractRotation(ctrl.matrixWorld);
+  var right=new THREE.Vector3(1,0,0).applyMatrix4(m);
+  var fwd=new THREE.Vector3(0,0,-1).applyMatrix4(m);
+  var refRight=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0));
+  if(refRight.lengthSq()<0.0001)return 0;
+  refRight.normalize();
+  var refUp=new THREE.Vector3().crossVectors(refRight,fwd);
+  return Math.atan2(right.dot(refUp),right.dot(refRight));
+}
+function rollDelta(ctrl,holder){
+  var roll=controllerRoll(ctrl);
+  var d=roll-holder.lastRoll;
+  while(d>Math.PI)d-=Math.PI*2;
+  while(d<-Math.PI)d+=Math.PI*2;
+  holder.lastRoll=roll;
+  return d;
+}
 
 /* ---------- VR controllers: grip, trigger, B/Y, thumbstick, two-hand resize ---------- */
 var controllers=[];
@@ -2631,48 +2733,117 @@ function otherController(ctrl){
 function panelGroupFor(panel){
   if(panel==='list'||panel==='listbar')return listPanel;
   if(panel==='guide'||panel==='guidebar')return guidePanel;
+  if(panel==='starters')return starterPanel;
   return null;
 }
 function isPanelHeader(hit){
   if(!hit||!hit.uv)return false;
   if(hit.panel==='list')return hit.uv.y>0.86;
   if(hit.panel==='guide')return hit.uv.y>0.88;
+  if(hit.panel==='starters')return hit.uv.y>0.89;
   return hit.panel==='listbar'||hit.panel==='guidebar';
+}
+/* Anchored panel dragging (menu, My Elements, guide, Starters — every
+   grabbable panel behaves the same): the panel is anchored in the WORLD,
+   so walking while holding it does not drag it along or make it race
+   ahead; only moving your hand relative to your body moves it. That
+   hand's thumbstick up/down pushes it farther / pulls it closer,
+   quickly, exactly like a held element. */
+function beginAnchoredDrag(ctrl,group){
+  dolly.updateMatrixWorld(true);
+  var dist=THREE.MathUtils.clamp(controllerPos(ctrl).distanceTo(group.position),0.35,3.2);
+  return {group:group,startPos:group.position.clone(),
+    startCtrlLocal:dolly.worldToLocal(controllerPos(ctrl)),
+    startDist:dist,dist:dist,lastRoll:controllerRoll(ctrl),yawDelta:0};
+}
+function anchoredDragTarget(ctrl,drag){
+  dolly.updateMatrixWorld(true);
+  var ctrlLocal=dolly.worldToLocal(controllerPos(ctrl));
+  var delta=ctrlLocal.sub(drag.startCtrlLocal);
+  var q=new THREE.Quaternion();dolly.getWorldQuaternion(q);
+  delta.applyQuaternion(q);
+  var ray=controllerRay(ctrl);
+  var target=drag.startPos.clone().add(drag.pushPullOnly?new THREE.Vector3():delta)
+    .addScaledVector(ray.direction,drag.dist-drag.startDist);
+  target.x=THREE.MathUtils.clamp(target.x,-3.05,3.05);
+  target.y=THREE.MathUtils.clamp(target.y,0.45,2.5);
+  target.z=THREE.MathUtils.clamp(target.z,-2.95,2.95);
+  return target;
+}
+function updateAnchoredRotation(ctrl,drag){
+  var d=rollDelta(ctrl,drag);
+  drag.yawDelta+=d;
+  drag.group.rotation.y+=d;   // wrist roll yaws the panel; it stays there
+}
+function finishAnchoredDrag(ctrl,drag){
+  if(drag.pushPullOnly&&Math.abs(drag.yawDelta||0)<0.06&&
+     Math.abs(drag.dist-drag.startDist)<0.001)return; // plain scroll: panel untouched
+  drag.group.position.copy(anchoredDragTarget(ctrl,drag));
+  if(Math.abs(drag.yawDelta||0)<0.06){
+    // no deliberate wrist turn: settle facing the player, as before.
+    // With a wrist turn, the panel stays at exactly that angle.
+    var cam=new THREE.Vector3();camera.getWorldPosition(cam);
+    drag.group.rotation.set(0,
+      Math.atan2(cam.x-drag.group.position.x,cam.z-drag.group.position.z),0);
+  }
 }
 function startPanelDrag(ctrl,hit){
   var group=panelGroupFor(hit.panel);
   if(!group)return false;
-  ctrl.userData.panelDrag={group:group,
-    offset:group.position.clone().sub(controllerPos(ctrl))};
-  setMessage(group===listPanel
-    ?'Moving My Elements — release the grip to leave it there.'
-    :'Moving the recipe guide — release the grip to leave it there.');
+  ctrl.userData.panelDrag=beginAnchoredDrag(ctrl,group);
+  setMessage((group===listPanel?'Moving My Elements'
+    :group===guidePanel?'Moving the recipe guide':'Moving the Starters panel')+
+    ' — thumbstick pushes/pulls it, release the grip to leave it there.');
   sndPick();return true;
 }
 function updatePanelDrag(ctrl){
   var drag=ctrl.userData.panelDrag;
   if(!drag||!ctrl.userData.gripHeld)return;
-  var target=controllerPos(ctrl).add(drag.offset);
-  target.x=THREE.MathUtils.clamp(target.x,-3.0,3.0);
-  target.y=THREE.MathUtils.clamp(target.y,0.55,2.35);
-  target.z=THREE.MathUtils.clamp(target.z,-2.95,2.95);
-  drag.group.position.lerp(target,0.5);
+  updateAnchoredRotation(ctrl,drag);
+  drag.group.position.lerp(anchoredDragTarget(ctrl,drag),0.45);
 }
 function endPanelDrag(ctrl){
   var drag=ctrl.userData.panelDrag;
   if(!drag)return;
   ctrl.userData.panelDrag=null;
-  var target=controllerPos(ctrl).add(drag.offset);
-  target.x=THREE.MathUtils.clamp(target.x,-3.0,3.0);
-  target.y=THREE.MathUtils.clamp(target.y,0.55,2.35);
-  target.z=THREE.MathUtils.clamp(target.z,-2.95,2.95);
-  drag.group.position.copy(target);
-  var cam=new THREE.Vector3();camera.getWorldPosition(cam);
-  drag.group.rotation.set(0,
-    Math.atan2(cam.x-drag.group.position.x,cam.z-drag.group.position.z),0);
+  finishAnchoredDrag(ctrl,drag);
+  if(drag.group===starterPanel)savedStarterPos={x:drag.group.position.x,y:drag.group.position.y,z:drag.group.position.z,ry:drag.group.rotation.y};
   saveGame();
 }
+/* The main menu is grabbable too: grip anywhere on it (header/frame
+   included) and drag it anywhere in the room; thumbstick push/pull
+   while holding; it stays where placed, faces you on release, and
+   its spot is remembered. */
+function startMenuDrag(ctrl){
+  if(typeof menuGroup==='undefined'||!menuGroup||!menuOpen)return false;
+  controllerRay(ctrl);
+  var hits=raycaster.intersectObject(menuMesh,false);
+  if(!hits.length)return false;
+  ctrl.userData.menuDrag=beginAnchoredDrag(ctrl,menuGroup);
+  setMessage('Moving the menu — thumbstick pushes/pulls it, release the grip to leave it there.');
+  sndPick();return true;
+}
+function updateMenuDrag(ctrl){
+  var drag=ctrl.userData.menuDrag;
+  if(!drag||!ctrl.userData.gripHeld)return;
+  updateAnchoredRotation(ctrl,drag);
+  drag.group.position.lerp(anchoredDragTarget(ctrl,drag),0.45);
+}
+function endMenuDrag(ctrl){
+  var drag=ctrl.userData.menuDrag;
+  if(!drag)return;
+  ctrl.userData.menuDrag=null;
+  finishAnchoredDrag(ctrl,drag);
+  savedMenuPos={x:drag.group.position.x,y:drag.group.position.y,
+    z:drag.group.position.z,ry:drag.group.rotation.y};
+  saveGame();
+  setMessage('Menu left here — it will reopen in this spot.');
+}
 function grabWith(ctrl,mode){
+  if(mode==='grip'&&typeof menuOpen!=='undefined'&&menuOpen){
+    startMenuDrag(ctrl);
+    return;
+  }
   controllerRay(ctrl);
   // grip on a panel header moves the panel — checked before orb
   // picking so orbs near the frame never steal the grab
@@ -2683,7 +2854,8 @@ function grabWith(ctrl,mode){
   var orb=pickOrbFromRay();
   if(!orb){
     if(pickPanelFromRay()==='list'){
-      ctrl.userData.scrollDrag={startY:controllerPos(ctrl).y,startOffset:scrollOffset};
+      ctrl.userData.scrollDrag={startY:controllerPos(ctrl).y,startOffset:scrollOffset,
+        anchor:Object.assign(beginAnchoredDrag(ctrl,listPanel),{pushPullOnly:true})};
     }
     return;
   }
@@ -2695,10 +2867,15 @@ function grabWith(ctrl,mode){
     setMessage(orb.name+' pulled out — place it anywhere in the room. The original stays in the column.');
   }else{
     if(orb.grabbedBy&&orb.grabbedBy!==ctrl)return;
+    if(orb.remoteHeld){
+      setMessage((typeof netRemoteName!=='undefined'&&netRemoteName?netRemoteName:'Your partner')+' is holding '+orb.name+' — let them place it first.');
+      return;
+    }
     play=orb;
   }
-  play.grabbedBy=ctrl;
+  play.grabbedBy=ctrl;play.netTarget=null;
   ctrl.userData.grabbed=play;
+  ctrl.userData.grabRoll={lastRoll:controllerRoll(ctrl)};
   ctrl.userData.grabMode=mode;
   var dist=controllerPos(ctrl).distanceTo(play.basePos);
   ctrl.userData.grabDist=THREE.MathUtils.clamp(dist,0.3,3);
@@ -2743,7 +2920,10 @@ function onGripDown(ctrl){
 function onGripUp(ctrl){
   if(!ctrl.userData.gripHeld)return;
   ctrl.userData.gripHeld=false;
-  endPanelDrag(ctrl);
+  endPanelDrag(ctrl);endMenuDrag(ctrl);
+  if(ctrl.userData.scrollDrag&&ctrl.userData.scrollDrag.anchor){
+    finishAnchoredDrag(ctrl,ctrl.userData.scrollDrag.anchor);saveGame();
+  }
   ctrl.userData.scrollDrag=null;
   if(ctrl.userData.resizing){ctrl.userData.resizing=null;return;}
   if(ctrl.userData.grabbed&&ctrl.userData.grabMode==='grip')releaseGrab(ctrl);
@@ -2752,22 +2932,57 @@ function onGripUp(ctrl){
    input if one ever appears — its pose rides the same controller object).
    Fingers curl with the grip squeeze; the index stays extended for
    pointing and curls with the trigger. The ray stays, but subtle. */
-var skinMat=new THREE.MeshStandardMaterial({color:0xf2c49b,roughness:0.65,metalness:0,side:THREE.DoubleSide});
-var cuffMat=new THREE.MeshStandardMaterial({color:0x5d7a52,roughness:0.9,metalness:0});
-function fingerSegment(len,r){
+/* Smooth stylised avatar hands in the Bigscreen spirit: natural skin
+   tone (matching the chosen avatar look), tapered fingers with knuckle
+   shading and nails, fingers curling with the grip and the index
+   pointing while the trigger is pressed. */
+var skinMat=new THREE.MeshStandardMaterial({color:0xf2c49b,roughness:0.52,metalness:0});
+var knuckleMat=new THREE.MeshStandardMaterial({color:0xdca87e,roughness:0.6,metalness:0});
+var nailMat=new THREE.MeshStandardMaterial({color:0xf6d9ce,roughness:0.35,metalness:0});
+var cuffMat=new THREE.MeshStandardMaterial({color:0x4a7a4a,roughness:0.9,metalness:0});
+var localHandMats={skin:skinMat,knuckle:knuckleMat,nail:nailMat,cuff:cuffMat};
+function makeHandMats(){
+  return {
+    skin:new THREE.MeshStandardMaterial({color:0xf2c49b,roughness:0.52,metalness:0}),
+    knuckle:new THREE.MeshStandardMaterial({color:0xdca87e,roughness:0.6,metalness:0}),
+    nail:new THREE.MeshStandardMaterial({color:0xf6d9ce,roughness:0.35,metalness:0}),
+    cuff:new THREE.MeshStandardMaterial({color:0x4a7a4a,roughness:0.9,metalness:0})
+  };
+}
+function shadeHex(hex,f){
+  var c=new THREE.Color(hex);c.multiplyScalar(f);return c;
+}
+function applyLookToHandMats(mats,look){
+  mats.skin.color.set(SKIN_TONES[look.skin][1]);
+  mats.knuckle.color.copy(shadeHex(SKIN_TONES[look.skin][1],0.88));
+  mats.nail.color.copy(shadeHex(SKIN_TONES[look.skin][1],1.0))
+    .lerp(new THREE.Color('#f8e3da'),0.72);
+  mats.cuff.color.set(OUTFIT_COLORS[look.outfitColor][1]);
+}
+function fingerSegment(len,r,mats){
+  mats=mats||localHandMats;
   var g=new THREE.Group();
-  var seg=new THREE.Mesh(new THREE.CylinderGeometry(r*0.88,r,len,10),skinMat);
+  var seg=new THREE.Mesh(new THREE.CylinderGeometry(r*0.82,r,len,12),mats.skin);
   seg.rotation.x=Math.PI/2;seg.position.z=-len/2;seg.castShadow=true;g.add(seg);
-  var knuckle=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),skinMat);
-  g.add(knuckle);
+  var knuckle=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,12,10),mats.knuckle);
+  knuckle.scale.set(1,0.88,1.08);g.add(knuckle);
   return g;
 }
-function buildHand(){
+function addNail(parent,x,y,z,w){
+  var nail=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),parent.userData.nailMat||nailMat);
+  nail.scale.set(w,0.0028,w*1.45);nail.position.set(x,y,z);parent.add(nail);
+  return nail;
+}
+function buildHand(mats){
+  mats=mats||localHandMats;
   var hand=new THREE.Group();
-  var palm=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),skinMat);
-  palm.scale.set(0.043,0.021,0.056);palm.position.set(0,-0.016,0.012);
+  var palm=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),mats.skin);
+  palm.scale.set(0.044,0.022,0.058);palm.position.set(0,-0.016,0.012);
   palm.castShadow=true;hand.add(palm);
-  var cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.034,0.038,0.055,14),cuffMat);
+  var palmPad=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),mats.knuckle);
+  palmPad.scale.set(0.038,0.014,0.04);palmPad.position.set(0,-0.028,-0.012);
+  hand.add(palmPad);
+  var cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,0.06,16),mats.cuff);
   cuff.rotation.x=Math.PI/2-0.35;cuff.position.set(0,-0.02,0.082);hand.add(cuff);
   var fingers=[];
   var lengths=[0.05,0.058,0.052,0.04];        // index, middle, ring, pinky
@@ -2775,21 +2990,25 @@ function buildHand(){
   lengths.forEach(function(len,i){
     var pivot=new THREE.Group();
     pivot.position.set(xs[i],-0.012,-0.04);
-    pivot.add(fingerSegment(len,0.0095));
+    pivot.add(fingerSegment(len,0.0098,mats));
     var joint=new THREE.Group();joint.position.z=-len;
-    joint.add(fingerSegment(len*0.72,0.0085));
-    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.0085,10,8),skinMat);
-    tip.position.z=-len*0.72;joint.add(tip);
+    joint.add(fingerSegment(len*0.72,0.0086,mats));
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.0082,12,10),mats.skin);
+    tip.scale.set(0.92,0.9,1.15);tip.position.z=-len*0.72;joint.add(tip);
+    joint.userData.nailMat=mats.nail;
+    addNail(joint,0,0.0068,-len*0.72+0.005,0.0062);
     pivot.add(joint);hand.add(pivot);
     fingers.push({pivot:pivot,joint:joint,baseX:xs[i],isIndex:i===0});
   });
   var thumbPivot=new THREE.Group();
   thumbPivot.position.set(0.045,-0.014,-0.005);
-  thumbPivot.add(fingerSegment(0.042,0.0105));
+  thumbPivot.add(fingerSegment(0.042,0.0108,mats));
   var thumbJoint=new THREE.Group();thumbJoint.position.z=-0.042;
-  thumbJoint.add(fingerSegment(0.034,0.0095));
-  var thumbTip=new THREE.Mesh(new THREE.SphereGeometry(0.0095,10,8),skinMat);
-  thumbTip.position.z=-0.034;thumbJoint.add(thumbTip);
+  thumbJoint.add(fingerSegment(0.034,0.0096,mats));
+  var thumbTip=new THREE.Mesh(new THREE.SphereGeometry(0.0092,12,10),mats.skin);
+  thumbTip.scale.set(0.95,0.9,1.15);thumbTip.position.z=-0.034;thumbJoint.add(thumbTip);
+  thumbJoint.userData.nailMat=mats.nail;
+  addNail(thumbJoint,0,0.0076,-0.029,0.007);
   thumbPivot.add(thumbJoint);hand.add(thumbPivot);
   hand.userData={fingers:fingers,thumb:{pivot:thumbPivot,joint:thumbJoint},
     curl:0,indexCurl:0};
@@ -2817,18 +3036,293 @@ function updateHand(ctrl,dt){
   if(ctrl.userData.inputSource&&ctrl.userData.inputSource.hand&&ctrl.userData.selectHeld){
     gripVal=Math.max(gripVal,0.85);           // pinch curls the fingers
   }
+  applyHandCurl(hand,gripVal,trigVal,dt);
+}
+function applyHandCurl(hand,gripVal,trigVal,dt){
   var u=hand.userData,k=Math.min(1,dt*14);
-  u.curl+=(gripVal-u.curl)*k;
-  var indexTarget=Math.max(trigVal,u.curl*0.55);
+  // grip curls the fingers; pressing the trigger points the index
+  // (index extends, the other fingers curl in) like a Bigscreen avatar
+  var pointing=trigVal>0.12;
+  var curlTarget=pointing?Math.max(gripVal,trigVal*0.92):gripVal;
+  u.curl+=(curlTarget-u.curl)*k;
+  var indexTarget=pointing?0.04:u.curl*0.55;
   u.indexCurl+=(indexTarget-u.indexCurl)*k;
   u.fingers.forEach(function(f){
     var c=f.isIndex?u.indexCurl:u.curl;
-    f.pivot.rotation.x=-c*1.15;
-    f.joint.rotation.x=-c*1.35;
+    f.pivot.rotation.x=-c*1.18;
+    f.joint.rotation.x=-c*1.38;
   });
   u.thumb.pivot.rotation.x=-u.curl*0.55;
   u.thumb.joint.rotation.x=-u.curl*0.9;
 }
+/* ---------- Bigscreen-style avatar figure (head / torso / arms / hands) ----------
+   Used for the co-op partner and for your own look preview. Stylised
+   smooth head with eyes/brows/nose/mouth, hairstyles, facial hair,
+   glasses, outfit torso with estimated arms reaching to the hands. */
+function buildAvatarFigure(){
+  var mats=makeHandMats();
+  var hairMat=new THREE.MeshStandardMaterial({color:0x5a3a22,roughness:0.72,metalness:0});
+  var outfitMat=new THREE.MeshStandardMaterial({color:0x4a7a4a,roughness:0.85,metalness:0});
+  var outfitDark=new THREE.MeshStandardMaterial({color:0x365a36,roughness:0.9,metalness:0});
+  var group=new THREE.Group();group.visible=false;scene.add(group);
+  function part(parent,geo,material,x,y,z,sx,sy,sz){
+    var m=new THREE.Mesh(geo,material);
+    m.position.set(x||0,y||0,z||0);
+    if(sx)m.scale.set(sx,sy||sx,sz||sx);
+    m.castShadow=true;parent.add(m);return m;
+  }
+  var head=new THREE.Group();group.add(head);
+  part(head,new THREE.SphereGeometry(0.115,28,22),mats.skin,0,0,0,0.92,1.14,0.98);
+  part(head,new THREE.SphereGeometry(0.045,16,12),mats.skin,0,-0.085,-0.045,1,0.8,1); // jaw/chin
+  [-1,1].forEach(function(side){
+    part(head,new THREE.SphereGeometry(0.026,12,10),mats.skin,side*0.104,-0.01,0.005,0.55,1,0.8); // ear
+    var eyeW=part(head,new THREE.SphereGeometry(0.017,14,12),
+      new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.3}),side*0.04,0.012,-0.1,1,1.15,0.55);
+    eyeW.castShadow=false;
+    part(head,new THREE.SphereGeometry(0.0085,10,8),
+      new THREE.MeshStandardMaterial({color:0x4a2e1a,roughness:0.25}),side*0.04,0.012,-0.112,1,1.15,0.5);
+    var brow=part(head,new THREE.BoxGeometry(0.038,0.008,0.008),hairMat,side*0.041,0.05,-0.104);
+    brow.rotation.z=-side*0.12;
+  });
+  part(head,new THREE.SphereGeometry(0.016,12,10),mats.knuckle,0,-0.022,-0.112,0.8,1.25,0.9); // nose
+  part(head,new THREE.SphereGeometry(0.02,12,10),
+    new THREE.MeshStandardMaterial({color:0xa85a4a,roughness:0.6}),0,-0.062,-0.098,1.25,0.42,0.5); // mouth
+  /* hairstyles */
+  var hairGroups=HAIR_STYLES.map(function(){var g=new THREE.Group();head.add(g);return g;});
+  part(hairGroups[0],new THREE.SphereGeometry(0.122,24,18),hairMat,0,0.042,0.02,0.96,0.84,1.02);
+  part(hairGroups[1],new THREE.SphereGeometry(0.118,24,18),hairMat,0,0.018,0.01,0.95,1.02,1.0);
+  (function(){var g=hairGroups[2];
+    part(g,new THREE.SphereGeometry(0.124,24,18),hairMat,0,0.04,0.022,0.98,0.88,1.04);
+    part(g,new THREE.BoxGeometry(0.17,0.045,0.03),hairMat,0,0.075,-0.098);       // bangs
+    [-1,1].forEach(function(sd){
+      part(g,new THREE.CylinderGeometry(0.035,0.045,0.34,10),hairMat,sd*0.105,-0.13,0.01);
+    });
+    part(g,new THREE.BoxGeometry(0.19,0.36,0.045),hairMat,0,-0.12,0.105);        // back fall
+  })();
+  (function(){var g=hairGroups[3];
+    part(g,new THREE.SphereGeometry(0.122,24,18),hairMat,0,0.04,0.02,0.96,0.86,1.02);
+    for(var i=0;i<6;i++)
+      part(g,new THREE.SphereGeometry(0.032-i*0.002,12,10),hairMat,
+        0.085+(i%2?0.016:-0.016),-0.05-i*0.055,0.09);
+  })();
+  (function(){var g=hairGroups[4];
+    part(g,new THREE.SphereGeometry(0.125,20,16),hairMat,0,0.075,0.01,1.02,0.92,1.02);
+    [[-0.07,0.1,0],[0.07,0.1,0],[0,0.14,-0.03],[-0.05,0.12,0.06],[0.05,0.12,0.06]].forEach(function(p){
+      part(g,new THREE.SphereGeometry(0.062,14,12),hairMat,p[0],p[1],p[2]);
+    });
+  })();
+  /* facial hair */
+  var facialGroups=FACIAL_HAIR.map(function(){var g=new THREE.Group();head.add(g);return g;});
+  (function(){var g=facialGroups[1]; // goatee
+    part(g,new THREE.SphereGeometry(0.04,14,12),hairMat,0,-0.105,-0.07,0.95,1.35,0.8);
+    [-1,1].forEach(function(sd){
+      part(g,new THREE.SphereGeometry(0.02,10,8),hairMat,sd*0.02,-0.048,-0.1,1.3,0.45,0.6);
+    });
+  })();
+  (function(){var g=facialGroups[2]; // full beard
+    part(g,new THREE.SphereGeometry(0.105,22,16),hairMat,0,-0.075,-0.018,0.98,0.92,0.95);
+    part(g,new THREE.SphereGeometry(0.045,14,12),hairMat,0,-0.045,-0.085,1.15,0.55,0.7);
+  })();
+  [-1,1].forEach(function(sd){ // moustache
+    part(facialGroups[3],new THREE.SphereGeometry(0.022,10,8),hairMat,sd*0.023,-0.047,-0.102,1.45,0.45,0.6);
+  });
+  /* glasses */
+  var glassesGroups=GLASSES_STYLES.map(function(){var g=new THREE.Group();head.add(g);return g;});
+  [1,2].forEach(function(style){
+    var g=glassesGroups[style];
+    var frameMat=new THREE.MeshStandardMaterial({color:0x2e2a26,roughness:0.4,metalness:0.3});
+    [-1,1].forEach(function(sd){
+      var lens=part(g,new THREE.TorusGeometry(0.033,0.0042,8,28),frameMat,sd*0.041,0.012,-0.11);
+      if(style===2)lens.scale.set(1.28,0.82,1);
+      var temple=part(g,new THREE.CylinderGeometry(0.0035,0.0035,0.11,6),frameMat,sd*0.082,0.03,-0.055);
+      temple.rotation.x=Math.PI/2;
+    });
+    var bridge=part(g,new THREE.CylinderGeometry(0.0035,0.0035,0.03,6),frameMat,0,0.028,-0.11);
+    bridge.rotation.z=Math.PI/2;
+  });
+  /* torso + outfits */
+  var torso=new THREE.Group();group.add(torso);
+  part(torso,new THREE.CylinderGeometry(0.052,0.06,0.11,14),mats.skin,0,0.31,0); // neck
+  part(torso,new THREE.CylinderGeometry(0.155,0.195,0.52,22),outfitMat,0,0,0,1,1,0.74);
+  part(torso,new THREE.SphereGeometry(0.16,22,16),outfitMat,0,0.24,0,1.28,0.62,0.78); // shoulders
+  var outfitGroups=OUTFIT_STYLES.map(function(){var g=new THREE.Group();torso.add(g);return g;});
+  part(outfitGroups[0],new THREE.TorusGeometry(0.062,0.016,8,22),outfitDark,0,0.285,-0.01)
+    .rotation.x=Math.PI/2.3;                                                            // tee collar
+  (function(){var g=outfitGroups[1]; // hoodie
+    var hood=part(g,new THREE.TorusGeometry(0.105,0.045,10,22),outfitDark,0,0.3,0.055);
+    hood.rotation.x=Math.PI/2.6;
+    part(g,new THREE.BoxGeometry(0.17,0.1,0.03),outfitDark,0,-0.16,-0.135);            // pocket
+    [-1,1].forEach(function(sd){
+      var string=part(g,new THREE.CylinderGeometry(0.006,0.006,0.13,6),
+        new THREE.MeshStandardMaterial({color:0xf2ead8,roughness:0.8}),sd*0.035,0.16,-0.14);
+      string.rotation.z=sd*0.12;
+    });
+  })();
+  (function(){var g=outfitGroups[2]; // button shirt
+    part(g,new THREE.BoxGeometry(0.035,0.46,0.014),outfitDark,0,0.02,-0.142);
+    for(var i=0;i<4;i++)
+      part(g,new THREE.SphereGeometry(0.011,10,8),
+        new THREE.MeshStandardMaterial({color:0xf6f0e0,roughness:0.4}),0,0.17-i*0.11,-0.152);
+    [-1,1].forEach(function(sd){
+      var collar=part(g,new THREE.BoxGeometry(0.07,0.025,0.02),outfitDark,sd*0.045,0.29,-0.1);
+      collar.rotation.z=-sd*0.5;collar.rotation.y=sd*0.4;
+    });
+  })();
+  (function(){var g=outfitGroups[3]; // explorer vest over a tee
+    [-1,1].forEach(function(sd){
+      part(g,new THREE.BoxGeometry(0.11,0.44,0.025),outfitDark,sd*0.085,0.01,-0.125);
+      part(g,new THREE.BoxGeometry(0.075,0.07,0.02),outfitMat,sd*0.085,-0.1,-0.14);
+    });
+  })();
+  /* estimated arms + natural hands */
+  var armSegs=[],handWraps=[],hands=[];
+  for(var ai=0;ai<2;ai++){
+    var upper=new THREE.Mesh(new THREE.CylinderGeometry(0.052,0.045,1,14),outfitMat);
+    upper.castShadow=true;group.add(upper);
+    var fore=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.034,1,14),mats.skin);
+    fore.castShadow=true;group.add(fore);
+    armSegs.push({upper:upper,fore:fore});
+    var wrap=new THREE.Group();group.add(wrap);
+    var hand=buildHand(mats);hand.visible=true;
+    setHandSide(hand,ai===0?'left':'right');
+    wrap.add(hand);handWraps.push(wrap);hands.push(hand);
+  }
+  var label=null;
+  var fig={group:group,head:head,torso:torso,hands:hands,handWraps:handWraps,
+    label:null,look:cleanAvatarLook(null),curlTargets:[{grip:0,trig:0},{grip:0,trig:0}]};
+  fig.applyLook=function(look){
+    fig.look=cleanAvatarLook(look);
+    applyLookToHandMats(mats,fig.look);
+    hairMat.color.set(HAIR_COLORS[fig.look.hairColor][1]);
+    outfitMat.color.set(OUTFIT_COLORS[fig.look.outfitColor][1]);
+    outfitDark.color.copy(shadeHex(OUTFIT_COLORS[fig.look.outfitColor][1],0.72));
+    hairGroups.forEach(function(g,i){g.visible=i===fig.look.hairStyle;});
+    facialGroups.forEach(function(g,i){g.visible=i===fig.look.facialHair;});
+    glassesGroups.forEach(function(g,i){g.visible=i===fig.look.glasses;});
+    outfitGroups.forEach(function(g,i){g.visible=i===fig.look.outfitStyle;});
+  };
+  fig.setName=function(name){
+    if(fig.label)head.remove(fig.label);
+    fig.label=labelSprite(name||'Player 2');
+    fig.label.position.y=0.34;fig.label.scale.multiplyScalar(1.45);
+    head.add(fig.label);
+  };
+  function placeSeg(mesh,a,b){
+    var dir=b.clone().sub(a),len=Math.max(dir.length(),0.001);
+    mesh.position.copy(a).addScaledVector(dir,0.5);
+    mesh.scale.set(1,len,1);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+  }
+  /* headPose {pos,quat}; handPoses [{pos,quat}|null,null] — missing
+     hands rest at the avatar's sides, Bigscreen estimated-arm style. */
+  fig.pose=function(headPose,handPoses,dt){
+    if(!headPose)return;
+    head.position.copy(headPose.pos);
+    head.quaternion.copy(headPose.quat);
+    var e=new THREE.Euler().setFromQuaternion(headPose.quat,'YXZ');
+    var yaw=e.y;
+    var fwd=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+    var right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+    torso.position.copy(headPose.pos).add(new THREE.Vector3(0,-0.47,0))
+      .addScaledVector(fwd,-0.02);
+    torso.rotation.set(0,yaw,0);
+    for(var i=0;i<2;i++){
+      var side=i===0?-1:1;
+      var shoulder=torso.position.clone().addScaledVector(right,side*0.21)
+        .add(new THREE.Vector3(0,0.24,0));
+      var hp=handPoses&&handPoses[i];
+      var handPos=hp?hp.pos.clone()
+        :torso.position.clone().addScaledVector(right,side*0.3)
+          .add(new THREE.Vector3(0,-0.08,0)).addScaledVector(fwd,0.16);
+      var elbow=shoulder.clone().add(handPos).multiplyScalar(0.5)
+        .add(new THREE.Vector3(0,-0.13,0)).addScaledVector(right,side*0.05);
+      placeSeg(armSegs[i].upper,shoulder,elbow);
+      placeSeg(armSegs[i].fore,elbow,handPos);
+      handWraps[i].position.copy(handPos);
+      if(hp&&hp.quat)handWraps[i].quaternion.copy(hp.quat);
+      else handWraps[i].quaternion.setFromEuler(new THREE.Euler(0,yaw,0));
+      var ct=fig.curlTargets[i];
+      applyHandCurl(hands[i],ct.grip,ct.trig,dt||0.016);
+    }
+  };
+  fig.applyLook(fig.look);
+  return fig;
+}
+/* your own look preview (menu avatar view + Play-together panel) */
+var avatarPreview=null,avatarPreviewPhone=false;
+function ensureAvatarPreview(){
+  if(!avatarPreview){avatarPreview=buildAvatarFigure();}
+  avatarPreview.applyLook(avatarLook);
+  return avatarPreview;
+}
+function updateAvatarPreview(t){
+  var inMenu=typeof menuOpen!=='undefined'&&menuOpen&&menuView==='avatar';
+  if(!inMenu&&!avatarPreviewPhone){
+    if(avatarPreview)avatarPreview.group.visible=false;
+    return;
+  }
+  var fig=ensureAvatarPreview();
+  fig.group.visible=true;
+  var headPos,yaw;
+  if(inMenu){
+    var right=new THREE.Vector3(Math.cos(menuGroup.rotation.y),0,-Math.sin(menuGroup.rotation.y));
+    headPos=menuGroup.position.clone().addScaledVector(right,0.62);
+    headPos.y=menuGroup.position.y+0.42;
+    yaw=menuGroup.rotation.y+Math.PI;   // face the player, like the menu
+  }else{
+    headPos=new THREE.Vector3(1.02,1.66,-1.5);yaw=Math.PI;
+  }
+  var quat=new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(0,yaw+Math.sin(t*0.7)*0.14,0));
+  fig.curlTargets=[{grip:0.25,trig:0},{grip:0.1,trig:(Math.sin(t*1.3)>0.55?1:0)}];
+  fig.pose({pos:headPos,quat:quat},[null,null],0.016);
+}
+var AVATAR_FIELDS=[
+  ['skin','Skin tone',function(v){return SKIN_TONES[v][0];},SKIN_TONES.length],
+  ['hairStyle','Hair',function(v){return HAIR_STYLES[v];},HAIR_STYLES.length],
+  ['hairColor','Hair colour',function(v){return HAIR_COLORS[v][0];},HAIR_COLORS.length],
+  ['outfitStyle','Outfit',function(v){return OUTFIT_STYLES[v];},OUTFIT_STYLES.length],
+  ['outfitColor','Outfit colour',function(v){return OUTFIT_COLORS[v][0];},OUTFIT_COLORS.length],
+  ['facialHair','Facial hair',function(v){return FACIAL_HAIR[v];},FACIAL_HAIR.length],
+  ['glasses','Glasses',function(v){return GLASSES_STYLES[v];},GLASSES_STYLES.length]
+];
+function avatarFieldLabel(field){
+  for(var i=0;i<AVATAR_FIELDS.length;i++)
+    if(AVATAR_FIELDS[i][0]===field)
+      return AVATAR_FIELDS[i][1]+': '+AVATAR_FIELDS[i][2](avatarLook[field]);
+  return field;
+}
+function refreshAvatarControls(){
+  var host=document.getElementById('avatarControls');
+  if(!host)return;
+  host.innerHTML='';
+  AVATAR_FIELDS.forEach(function(f){
+    var b=document.createElement('button');b.type='button';
+    b.textContent=avatarFieldLabel(f[0]);
+    b.addEventListener('click',function(){ensureAudio();avatarCycle(f[0]);});
+    host.appendChild(b);
+  });
+}
+function applyAvatarLook(announce){
+  applyLookToHandMats(localHandMats,avatarLook);
+  if(avatarPreview)avatarPreview.applyLook(avatarLook);
+  refreshAvatarControls();
+  if(typeof netConnected!=='undefined'&&netConnected)
+    netSend({t:'look',look:avatarLook,name:netMyName()});
+  if(typeof menuOpen!=='undefined'&&menuOpen)drawMenu();
+  if(announce)setMessage('Avatar look saved — your partner sees you this way.');
+}
+function avatarCycle(field){
+  for(var i=0;i<AVATAR_FIELDS.length;i++){
+    if(AVATAR_FIELDS[i][0]===field){
+      avatarLook[field]=(avatarLook[field]+1)%AVATAR_FIELDS[i][3];
+      break;
+    }
+  }
+  saveGame();applyAvatarLook(false);
+  setMessage(avatarFieldLabel(field)+' — tap again for the next.');
+}
+
 for(var ci=0;ci<2;ci++){
   (function(){
     var ctrl=renderer.xr.getController(ci);
@@ -2840,7 +3334,7 @@ for(var ci=0;ci<2;ci++){
     var hand=buildHand();ctrl.add(hand);ctrl.userData.hand=hand;
     ctrl.userData.selectHeld=false;
     ctrl.userData.grabbed=null;ctrl.userData.grabMode=null;ctrl.userData.gripHeld=false;
-    ctrl.userData.resizing=null;ctrl.userData.scrollDrag=null;ctrl.userData.panelDrag=null;ctrl.userData.prevButtons=[];
+    ctrl.userData.resizing=null;ctrl.userData.scrollDrag=null;ctrl.userData.panelDrag=null;ctrl.userData.menuDrag=null;ctrl.userData.prevButtons=[];
     ctrl.userData.inputSource=null;ctrl.userData.handedness=null;
     ctrl.userData.index=ci;ctrl.userData.snapArmed=true;
     dolly.add(ctrl);controllers.push(ctrl);
@@ -2853,7 +3347,7 @@ for(var ci=0;ci<2;ci++){
     });
     ctrl.addEventListener('disconnected',function(){
       line.visible=false;hand.visible=false;ctrl.userData.inputSource=null;
-      endPanelDrag(ctrl);
+      endPanelDrag(ctrl);endMenuDrag(ctrl);
       if(ctrl.userData.grabbed)releaseGrab(ctrl);
       ctrl.userData.gripHeld=false;ctrl.userData.resizing=null;ctrl.userData.snapArmed=true;
     });
@@ -2904,7 +3398,9 @@ function clampPlayer(){
   dolly.position.z=THREE.MathUtils.clamp(dolly.position.z,PLAYER_BOUNDS.minZ,PLAYER_BOUNDS.maxZ);
 }
 function resetPlayerXZ(){
-  dolly.position.x=0;dolly.position.z=0;dolly.rotation.y=0;
+  dolly.position.x=(typeof netConnected!=='undefined'&&netConnected)
+    ?(netRole==='host'?-0.55:0.55):0;
+  dolly.position.z=0;dolly.rotation.y=0;
 }
 /* Height adjustment: raises/lowers the whole rig so sitting feels
    like standing. Remembered across visits. */
@@ -2976,8 +3472,14 @@ function menuButtonDefs(){
     {id:'prev',label:'◀  Previous page'},{id:'next',label:'Next page  ▶'},
     {id:'back',label:'Back'}];
   if(menuView==='controls')return [{id:'back',label:'Back'}];
+  if(menuView==='together')return netTogetherButtons();
+  if(menuView==='avatar')return AVATAR_FIELDS.map(function(f){
+    return {id:'av_'+f[0],label:avatarFieldLabel(f[0])};
+  }).concat([{id:'back',label:'Back'}]);
   return [
     {id:'exit',label:'Exit VR'},
+    {id:'together',label:netMenuLabel()},
+    {id:'avatar',label:'My avatar look'},
     {id:'reset',label:'Reset bench'},
     {id:'clear',label:'Clear bench'},
     {id:'undo',label:'Undo last combine'},
@@ -3009,21 +3511,27 @@ var MENU_CONTROLS=[
   '   push together — smaller',
   'Grip + tap trigger — make a copy',
   'Grip + B / Y — erase',
-  'Grip a panel header — move',
-  '   My Elements / recipe guide',
+  'Grip a panel header — move it:',
+  '   menu, My Elements, guide,',
+  '   Starters. While holding',
+  '   ANYTHING, that thumbstick',
+  '   pushes it away / pulls closer',
   'Trigger on a panel header —',
   '   expand / collapse it',
+  'Play together — host a room,',
+  '   share the code, join, and',
+  '   share bench + discoveries',
   'Discoveries save on this headset.'];
 function drawMenu(){
   var g=menuCanvas.getContext('2d');
   drawPanelShell(g,640,1120);
   g.fillStyle='#4a3018';g.textAlign='center';g.font='600 54px Georgia, serif';
-  g.fillText(menuView==='recipes'?'Recipes':menuView==='controls'?'Controls':'Eden Element',320,88);
+  g.fillText(menuView==='recipes'?'Recipes':menuView==='controls'?'Controls':menuView==='together'?'Play Together':menuView==='avatar'?'My Avatar':'Eden Element',320,88);
   g.strokeStyle='#c8a86a';g.lineWidth=4;
   g.beginPath();g.moveTo(70,112);g.lineTo(570,112);g.stroke();
   menuButtons=[];
   var defs=menuButtonDefs();
-  var startY=menuView==='main'?132:918;
+  var startY=menuView==='main'?124:menuView==='together'?748:menuView==='avatar'?318:918;
   if(menuView==='recipes'){
     var recipes=discoveredRecipes(),perPage=11;
     var pages=Math.max(1,Math.ceil(recipes.length/perPage));
@@ -3042,19 +3550,37 @@ function drawMenu(){
     g.textAlign='center';g.font='28px Georgia, serif';g.fillStyle='#7a5a34';
     g.fillText('Page '+(recipesPage+1)+' of '+pages,320,880);
   }else if(menuView==='controls'){
-    g.fillStyle='#4a3018';g.textAlign='left';g.font='30px Georgia, serif';
-    MENU_CONTROLS.forEach(function(line,i){g.fillText(line,64,168+i*36);});
+    g.fillStyle='#4a3018';g.textAlign='left';g.font='27px Georgia, serif';
+    MENU_CONTROLS.forEach(function(line,i){g.fillText(line,64,162+i*32);});
+  }else if(menuView==='together'){
+    netDrawTogether(g);
+  }else if(menuView==='avatar'){
+    g.fillStyle='#4a3018';g.textAlign='center';g.font='italic 29px Georgia, serif';
+    g.fillText('Tap to cycle each choice.',320,168);
+    g.fillText('Your partner sees you this way —',320,208);
+    g.fillText('look beside the menu for a preview.',320,248);
+    [[SKIN_TONES[avatarLook.skin][1],'Skin'],[HAIR_COLORS[avatarLook.hairColor][1],'Hair'],
+     [OUTFIT_COLORS[avatarLook.outfitColor][1],'Outfit']].forEach(function(sw,i){
+      g.fillStyle=sw[0];g.beginPath();g.arc(220+i*100,288,17,0,Math.PI*2);g.fill();
+      g.strokeStyle='#a8875a';g.lineWidth=3;g.stroke();
+    });
+  }
+  if(menuView==='main'){
+    // drag handle in the header: grip-drag the menu anywhere
+    g.fillStyle='#a8875a';
+    for(var hd=-1;hd<=1;hd++){g.beginPath();g.arc(320+hd*26,116,6,0,Math.PI*2);g.fill();}
   }
   defs.forEach(function(def,i){
-    var x=70,y=startY+i*68,w=500,h=56;
+    var step=menuView==='main'?60:68;
+    var x=70,y=startY+i*step,w=500,h=menuView==='main'?50:56;
     menuButtons.push({id:def.id,x:x,y:y,w:w,h:h});
     g.fillStyle=menuHover===def.id?'#e8a33d':'#5d7a52';
     g.beginPath();
     if(g.roundRect)g.roundRect(x,y,w,h,28);else g.rect(x,y,w,h);
     g.fill();
     g.fillStyle=menuHover===def.id?'#3a2405':'#ffffff';
-    g.textAlign='center';g.font='600 32px Georgia, serif';
-    g.fillText(def.label,320,y+38);
+    g.textAlign='center';g.font='600 '+(menuView==='main'?29:32)+'px Georgia, serif';
+    g.fillText(def.label,320,y+(menuView==='main'?34:38));
   });
   menuTex.needsUpdate=true;
 }
@@ -3077,9 +3603,16 @@ function toggleMenu(force){
     var pos=new THREE.Vector3();camera.getWorldPosition(pos);
     var dir=new THREE.Vector3();camera.getWorldDirection(dir);
     dir.y=0;if(dir.lengthSq()<0.001)dir.set(0,0,-1);dir.normalize();
-    menuGroup.position.copy(pos).addScaledVector(dir,1.15);
-    menuGroup.position.y=THREE.MathUtils.clamp(pos.y-0.08,1.0,1.8);
-    menuGroup.lookAt(pos.x,menuGroup.position.y,pos.z);
+    var savedSpot=savedMenuPos?new THREE.Vector3(savedMenuPos.x,savedMenuPos.y,savedMenuPos.z):null;
+    if(savedSpot&&savedSpot.distanceTo(pos)<2.7){
+      // reopen where Ben left it (grip-dragged spot, remembered)
+      menuGroup.position.copy(savedSpot);
+      menuGroup.rotation.set(0,savedMenuPos.ry||0,0);
+    }else{
+      menuGroup.position.copy(pos).addScaledVector(dir,1.15);
+      menuGroup.position.y=THREE.MathUtils.clamp(pos.y-0.08,1.0,1.8);
+      menuGroup.lookAt(pos.x,menuGroup.position.y,pos.z);
+    }
     drawMenu();
   }
   menuGroup.visible=menuOpen;
@@ -3120,6 +3653,12 @@ function activateMenu(id){
     setMessage('My Elements now sorted '+(sortMode==='family'?'by family.':'A–Z.'));
     return;
   }
+  if(id==='together'){menuView='together';drawMenu();return;}
+  if(id==='avatar'){menuView='avatar';ensureAvatarPreview();drawMenu();return;}
+  if(id.indexOf('av_')===0){avatarCycle(id.slice(3));drawMenu();return;}
+  if(id==='hostRoom'){netHostRoom();drawMenu();return;}
+  if(id==='joinRoom'){netJoinRoom();drawMenu();return;}
+  if(id==='leaveRoom'){netLeaveRoom();drawMenu();return;}
   if(id==='recipes'){menuView='recipes';recipesPage=0;drawMenu();return;}
   if(id==='controls'){menuView='controls';drawMenu();return;}
   if(id==='back'){menuView='main';drawMenu();return;}
@@ -3176,8 +3715,15 @@ function pollControllers(dt){
         ctrl.userData.grabDist=THREE.MathUtils.clamp(
           dist-axisY*dt*(0.9+dist*0.6),0.3,3);
       }
-    }else if(ctrl.userData.resizing||ctrl.userData.scrollDrag||ctrl.userData.panelDrag){
-      // stick rests while resizing with both grips or scroll-dragging
+    }else if(ctrl.userData.panelDrag||ctrl.userData.menuDrag||
+             (ctrl.userData.scrollDrag&&ctrl.userData.scrollDrag.anchor)){
+      var dragObj=ctrl.userData.panelDrag||ctrl.userData.menuDrag||
+        ctrl.userData.scrollDrag.anchor;
+      if(Math.abs(axisY)>0.18){
+        dragObj.dist=THREE.MathUtils.clamp(
+          dragObj.dist-axisY*dt*(1.15+dragObj.dist*0.95),0.35,3.2);
+      }
+    }else if(ctrl.userData.resizing){
     }else if(hand==='left'){
       walkWithStick(axisX,axisY,dt);
     }else{
@@ -3223,7 +3769,13 @@ function pollControllers(dt){
   }else setHoverOrb(null);
   // two-hand resize + held-orb following
   controllers.forEach(function(ctrl){
-    updatePanelDrag(ctrl);
+    updatePanelDrag(ctrl);updateMenuDrag(ctrl);
+    if(ctrl.userData.scrollDrag&&ctrl.userData.scrollDrag.anchor&&ctrl.userData.gripHeld){
+      var anch=ctrl.userData.scrollDrag.anchor;
+      updateAnchoredRotation(ctrl,anch);
+      if(Math.abs(anch.dist-anch.startDist)>0.001)
+        anch.group.position.lerp(anchoredDragTarget(ctrl,anch),0.45);
+    }
     var rz=ctrl.userData.resizing;
     if(rz&&ctrl.userData.gripHeld){
       var dist=controllerPos(ctrl).distanceTo(controllerPos(rz.other));
@@ -3232,12 +3784,505 @@ function pollControllers(dt){
     }
     var orb=ctrl.userData.grabbed;
     if(orb){
+      if(ctrl.userData.grabRoll)orb.yaw=(orb.yaw||0)+rollDelta(ctrl,ctrl.userData.grabRoll);
       var ray=controllerRay(ctrl);
       var targetPos=ray.origin.clone().addScaledVector(ray.direction,ctrl.userData.grabDist||0.5);
       orb.basePos.lerp(targetPos,0.55);
     }
   });
 }
+
+/* ---------- Play together: same-room peer-to-peer multiplayer ----------
+   Two headsets (or phones/computers) share one greenhouse. There is no
+   game server: PeerJS's free public broker only introduces the two
+   browsers, then everything travels over a direct WebRTC data channel.
+   The host claims the well-known peer id for the room code; the guest
+   connects to it. ?room=CODE in the link joins that room, &host=1
+   re-hosts it. Single-player is completely untouched when not in a
+   room. Honest limit: with no TURN relay, strict NAT/firewalls can
+   block some pairs — same Wi-Fi or a hotspot usually connects. */
+var netClientId='p'+Math.random().toString(36).slice(2,9);
+var netPeer=null,netConn=null,netRole=null,netRoomCode='',netConnected=false;
+var netRemoteName='',netApplying=0,netStatusText='Not in a room.';
+var netPresenceTimer=0,netMoveTimer=0,netLastPresenceAt=0,netJoinTimer=null;
+var netParams={};
+try{new URLSearchParams(window.location.search).forEach(function(v,k){netParams[k]=v;});}catch(e){}
+function netCleanCode(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);}
+function netGenCode(){
+  var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',out='';
+  for(var i=0;i<6;i++)out+=abc[Math.floor(Math.random()*abc.length)];
+  return out;
+}
+function netPeerId(code){return 'eden-element-vr-'+code.toLowerCase()+'-host';}
+function netMyName(){
+  var el=document.getElementById('nameInput');
+  var n=(el&&el.value.trim())||netParams.name||'';
+  n=String(n).slice(0,16).trim();
+  return n||(netRole==='guest'?'Player 2':'Player 1');
+}
+function netInviteLink(){
+  return 'https://benriemer707-hub.github.io/eden-element-vr.html?room='+netRoomCode;
+}
+function netSetStatus(text,announce){
+  netStatusText=text;
+  var st=document.getElementById('togetherStatus');if(st)st.textContent=text;
+  var codeEl=document.getElementById('roomCode');
+  if(codeEl){codeEl.style.display=netRoomCode?'block':'none';codeEl.textContent=netRoomCode;}
+  var cp=document.getElementById('copyInviteBtn');if(cp)cp.style.display=netRoomCode?'':'none';
+  var lv=document.getElementById('leaveBtn');if(lv)lv.style.display=(netPeer||netConn)?'':'none';
+  var inp=document.getElementById('roomInput');
+  if(inp&&netRoomCode&&document.activeElement!==inp)inp.value=netRoomCode;
+  if(announce)setMessage(text);
+  if(typeof menuOpen!=='undefined'&&menuOpen)drawMenu();
+}
+function netMenuLabel(){
+  if(netConnected)return 'Play together: '+(netRemoteName||'friend')+' here ✓';
+  if(netRoomCode)return 'Play together: room '+netRoomCode;
+  return 'Play together (host / join)';
+}
+function netTogetherButtons(){
+  var btns=[];
+  if(netConnected||netPeer)btns.push({id:'leaveRoom',label:'Leave room'});
+  if(!netConnected){
+    btns.push({id:'hostRoom',label:netRoomCode?'Host room '+netRoomCode:'Host a new room'});
+    var joinCode=netRoomCode||netCleanCode((document.getElementById('roomInput')||{}).value);
+    if(joinCode&&netRole!=='host')btns.push({id:'joinRoom',label:'Join room '+joinCode});
+  }
+  btns.push({id:'back',label:'Back'});
+  return btns;
+}
+function netWrap(g,text,x,y,maxW,lineH){
+  var words=String(text).split(' '),line='';
+  words.forEach(function(w){
+    if(g.measureText(line+' '+w).width>maxW&&line){g.fillText(line,x,y);y+=lineH;line=w;}
+    else line=(line+' '+w).trim();
+  });
+  if(line){g.fillText(line,x,y);y+=lineH;}
+  return y;
+}
+function netDrawTogether(g){
+  g.textAlign='center';g.fillStyle='#4a3018';
+  if(netRoomCode){
+    g.font='600 30px Georgia, serif';g.fillText('Room code',320,168);
+    g.font='700 76px Georgia, serif';g.fillStyle='#2e5a34';
+    g.fillText(netRoomCode.split('').join(' '),320,248);
+  }else{
+    g.font='italic 31px Georgia, serif';
+    g.fillText('Host a room, then share',320,190);
+    g.fillText('the code with your friend.',320,232);
+  }
+  g.fillStyle='#4a3018';g.font='29px Georgia, serif';g.textAlign='left';
+  var y=netWrap(g,netStatusText,72,netRoomCode?312:292,496,38);
+  g.font='italic 26px Georgia, serif';g.fillStyle='#7a5a34';
+  y=netWrap(g,'Your friend joins with this code or the invite link (?room='+ (netRoomCode||'CODE') +'), then you both Enter VR. Bench, discoveries, heads and hands are shared.',72,y+14,496,34);
+  y=netWrap(g,'Peer-to-peer: most home networks connect directly. Strict NAT/firewalls may block some pairs (no TURN relay) — same Wi-Fi or a hotspot usually fixes it.',72,y+10,496,34);
+}
+var netLibCallbacks=null;
+function netEnsurePeerLib(cb){
+  if(typeof Peer!=='undefined'){cb(true);return;}
+  if(netLibCallbacks){netLibCallbacks.push(cb);return;}
+  netLibCallbacks=[cb];
+  var urls=['https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js',
+    'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'];
+  (function tryUrl(i){
+    if(typeof Peer!=='undefined'||i>=urls.length){
+      var cbs=netLibCallbacks;netLibCallbacks=null;
+      cbs.forEach(function(f){f(typeof Peer!=='undefined');});
+      return;
+    }
+    var sc=document.createElement('script');sc.src=urls[i];
+    sc.onload=function(){tryUrl(i+1);};
+    sc.onerror=function(){tryUrl(i+1);};
+    document.head.appendChild(sc);
+  })(0);
+}
+function netSend(obj){
+  if(netConn&&netConn.open){try{netConn.send(obj);}catch(e){}}
+}
+function netOrbSpec(orb){
+  return {id:orb.netId,name:orb.name,x:orb.basePos.x,y:orb.basePos.y,z:orb.basePos.z,
+    size:orb.size,yaw:orb.yaw||0};
+}
+function netBroadcastAdd(orb){
+  if(!netConnected||netApplying>0)return;
+  orb.lastNetPos=orb.basePos.clone();orb.lastNetSize=orb.size;orb.lastNetYaw=orb.yaw||0;
+  netSend({t:'add',orb:netOrbSpec(orb)});
+}
+function netBroadcastRemove(orb){
+  if(!netConnected||netApplying>0)return;
+  netSend({t:'remove',id:orb.netId});
+}
+function netBroadcastDiscover(name){
+  if(!netConnected||netApplying>0)return;
+  netSend({t:'discover',name:name,from:netMyName()});
+}
+function netFindOrb(id){
+  for(var i=0;i<playOrbs.length;i++)if(playOrbs[i].netId===id)return playOrbs[i];
+  return null;
+}
+function netValidSpec(sp){
+  return sp&&typeof sp.id==='string'&&sp.id.length<80&&ELEMENTS[sp.name]&&
+    isFinite(sp.x)&&isFinite(sp.y)&&isFinite(sp.z);
+}
+function netApplyAdd(sp){
+  if(!netValidSpec(sp))return;
+  var pos=clampToRoom(new THREE.Vector3(sp.x,sp.y,sp.z));
+  var size=THREE.MathUtils.clamp(sp.size||1,0.5,2.5);
+  var existing=netFindOrb(sp.id);
+  if(existing){
+    existing.netTarget=pos;existing.size=size;existing.yaw=sp.yaw||0;
+    existing.lastNetPos=existing.basePos.clone();existing.lastNetSize=size;
+    return;
+  }
+  netApplying++;
+  var orb=spawnPlayOrb(sp.name,pos,size,sp.id);
+  orb.yaw=sp.yaw||0;orb.grow=1;
+  orb.lastNetPos=pos.clone();orb.lastNetSize=size;orb.lastNetYaw=orb.yaw;
+  netApplying--;
+  burst(pos,ELEMENTS[sp.name].color);
+}
+function netApplyRemove(id){
+  var orb=netFindOrb(id);if(!orb)return;
+  netApplying++;removeOrb(orb);netApplying--;
+}
+function netApplyMove(sp){
+  if(!netValidSpec(sp))return;
+  var orb=netFindOrb(sp.id);if(!orb||orb.grabbedBy)return;
+  orb.netTarget=clampToRoom(new THREE.Vector3(sp.x,sp.y,sp.z));
+  orb.size=THREE.MathUtils.clamp(sp.size||orb.size,0.5,2.5);
+  orb.group.scale.setScalar(Math.max(0.01,orb.size));
+  orb.yaw=sp.yaw||0;
+  orb.lastNetPos=orb.basePos.clone();orb.lastNetSize=orb.size;orb.lastNetYaw=orb.yaw;
+}
+var netAuroraTimer=null;
+function netMergeDiscoveries(list,fromName,announce){
+  if(!Array.isArray(list))return;
+  var fresh=[];
+  list.forEach(function(name){
+    if(validDiscovery(name)&&discovered.indexOf(name)===-1){
+      discovered.push(name);addToList(name);fresh.push(name);
+    }
+  });
+  if(!fresh.length)return;
+  updateCounter();renderTray();saveGame();
+  if(announce){
+    sndDiscover();
+    setMessage((fromName||'Your partner')+' discovered '+fresh.join(', ')+' — shared with you!');
+  }
+  // If the union completes the eight sabers, only the host celebrates
+  // (and broadcasts it), so the Aurora never spawns twice.
+  if(netRole==='host'&&discovered.indexOf('Aurora Lightsaber')===-1&&
+     COLOR_SABERS.every(function(n){return discovered.indexOf(n)!==-1;})){
+    clearTimeout(netAuroraTimer);
+    netAuroraTimer=setTimeout(function(){maybeAuroraUnlock();},900);
+  }
+}
+function netApplySnapshot(data){
+  netMergeDiscoveries(data.discovered,data.from,false);
+  if(!Array.isArray(data.orbs))return;
+  netApplying++;
+  playOrbs.slice().forEach(removeOrb);
+  data.orbs.forEach(function(sp){
+    if(!netValidSpec(sp)||netFindOrb(sp.id))return;
+    var orb=spawnPlayOrb(sp.name,
+      clampToRoom(new THREE.Vector3(sp.x,sp.y,sp.z)),
+      THREE.MathUtils.clamp(sp.size||1,0.5,2.5),sp.id);
+    orb.yaw=sp.yaw||0;orb.grow=1;
+    orb.lastNetPos=orb.basePos.clone();orb.lastNetSize=orb.size;orb.lastNetYaw=orb.yaw;
+  });
+  netApplying--;
+  setSelected(null);
+}
+/* --- remote presence: Bigscreen-style avatar head/torso/arms/hands --- */
+var netAvatar=null,netAvatarTargets=null,netAvatarNameShown='',netRemoteLook=null,netAvatarSmooth=null;
+function netBuildAvatar(){
+  netAvatar=buildAvatarFigure();
+  if(netRemoteLook)netAvatar.applyLook(netRemoteLook);
+  return netAvatar;
+}
+function netApplyRemoteLook(look){
+  if(!look)return;
+  netRemoteLook=cleanAvatarLook(look);
+  if(!netAvatar)netBuildAvatar();
+  netAvatar.applyLook(netRemoteLook);
+}
+function netSetAvatarName(name){
+  if(!netAvatar)netBuildAvatar();
+  if(netAvatarNameShown===name)return;
+  netAvatarNameShown=name;
+  netAvatar.setName(name||'Player 2');
+}
+function netApplyPresence(data){
+  if(!netAvatar)netBuildAvatar();
+  netLastPresenceAt=Date.now();
+  netAvatar.group.visible=true;
+  netSetAvatarName(data.name||netRemoteName||'Player 2');
+  if(data.look)netApplyRemoteLook(data.look);
+  var held={};
+  netAvatarTargets={head:null,hands:[null,null]};
+  if(data.head&&isFinite(data.head.x)){
+    netAvatarTargets.head={pos:new THREE.Vector3(data.head.x,data.head.y,data.head.z),
+      quat:new THREE.Quaternion(data.head.qx,data.head.qy,data.head.qz,data.head.qw)};
+  }
+  (data.hands||[]).forEach(function(h,i){
+    if(i>1||!h)return;
+    if(h.heldId)held[h.heldId]=true;
+    netAvatar.curlTargets[i]={grip:Math.min(1,Math.max(0,h.grip||0)),
+      trig:Math.min(1,Math.max(0,h.trig||0))};
+    if(h.visible&&isFinite(h.x)){
+      netAvatarTargets.hands[i]={pos:new THREE.Vector3(h.x,h.y,h.z),
+        quat:new THREE.Quaternion(h.qx,h.qy,h.qz,h.qw)};
+    }
+  });
+  playOrbs.forEach(function(o){o.remoteHeld=!!held[o.netId];});
+}
+function netHideAvatar(){
+  if(netAvatar)netAvatar.group.visible=false;
+  playOrbs.forEach(function(o){o.remoteHeld=false;});
+}
+function netPoseOf(obj){
+  var pos=new THREE.Vector3(),quat=new THREE.Quaternion(),sc=new THREE.Vector3();
+  obj.matrixWorld.decompose(pos,quat,sc);
+  return {x:pos.x,y:pos.y,z:pos.z,qx:quat.x,qy:quat.y,qz:quat.z,qw:quat.w};
+}
+function netSendPresence(){
+  var presenting=renderer.xr.isPresenting;
+  var head;
+  if(presenting){dolly.updateMatrixWorld(true);head=netPoseOf(camera);}
+  else{
+    var q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,Math.PI,0));
+    head={x:dolly.position.x,y:1.62,z:dolly.position.z+0.25,qx:q.x,qy:q.y,qz:q.z,qw:q.w};
+  }
+  var hands=controllers.map(function(ctrl){
+    if(!presenting||!ctrl.userData.inputSource)return {visible:false};
+    var p=netPoseOf(ctrl);p.visible=true;
+    p.heldId=ctrl.userData.grabbed?ctrl.userData.grabbed.netId:null;
+    var gp=ctrl.userData.inputSource.gamepad;
+    p.grip=gp&&gp.buttons[1]?gp.buttons[1].value:(ctrl.userData.gripHeld?1:0);
+    p.trig=gp&&gp.buttons[0]?gp.buttons[0].value:0;
+    return p;
+  });
+  netSend({t:'presence',name:netMyName(),look:avatarLook,head:head,hands:hands});
+}
+function netHandleData(data){
+  if(!data||typeof data.t!=='string')return;
+  if(data.t==='hello'){
+    netRemoteName=String(data.name||'').slice(0,16)||netRemoteName;
+    if(data.look)netApplyRemoteLook(data.look);
+    netMergeDiscoveries(data.discovered,netRemoteName,false);
+    netSetStatus('Connected with '+netRemoteName+' in room '+netRoomCode+
+      ' — one shared greenhouse. Enter VR and look beside you!',true);
+    sndCopy();
+    if(netRole==='host'){
+      netSend({t:'snapshot',from:netMyName(),discovered:discovered.slice(),
+        orbs:playOrbs.map(netOrbSpec)});
+    }
+  }
+  else if(data.t==='snapshot'){netApplySnapshot(data);
+    setMessage('Shared bench synced with '+(netRemoteName||'your partner')+'.');}
+  else if(data.t==='add')netApplyAdd(data.orb);
+  else if(data.t==='remove')netApplyRemove(data.id);
+  else if(data.t==='move')netApplyMove(data.orb);
+  else if(data.t==='discover')netMergeDiscoveries([data.name],data.from||netRemoteName,true);
+  else if(data.t==='presence')netApplyPresence(data);
+  else if(data.t==='look'){if(data.look)netApplyRemoteLook(data.look);
+    if(data.name)netRemoteName=String(data.name).slice(0,16);}
+  else if(data.t==='bye')netOnPeerGone((netRemoteName||'Your partner')+' left the room.');
+  else if(data.t==='full')netSetStatus('That room already has two gardeners in it.',true);
+}
+function netOnPeerGone(text){
+  netConnected=false;netConn=null;netHideAvatar();
+  netSetStatus(text+(netRole==='host'&&netPeer?
+    ' Still hosting room '+netRoomCode+' — they can rejoin with the same code.':''),true);
+}
+function netSetupConn(conn,role){
+  netConn=conn;netRole=role;
+  conn.on('open',function(){
+    clearTimeout(netJoinTimer);
+    netConnected=true;
+    // stand side by side at the bench instead of inside each other
+    dolly.position.x=role==='host'?-0.55:0.55;clampPlayer();
+    netSend({t:'hello',name:netMyName(),look:avatarLook,discovered:discovered.slice()});
+    netSendPresence();
+    netSetStatus('Connected! Sharing the greenhouse in room '+netRoomCode+'.',true);
+  });
+  conn.on('data',netHandleData);
+  conn.on('close',function(){if(netConn===conn)netOnPeerGone('Connection closed.');});
+  conn.on('error',function(err){
+    netSetStatus('Connection hiccup: '+(err&&err.message?err.message:err)+
+      ' — single-player still works; try joining again.',true);
+  });
+}
+function netPeerError(err){
+  var type=err&&err.type?err.type:'';
+  if(type==='unavailable-id'){
+    netSetStatus('Room '+netRoomCode+' is already being hosted — tap Join to enter it instead.',true);
+    if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
+  }else if(type==='peer-unavailable'){
+    netSetStatus('No one is hosting room '+netRoomCode+' yet. Check the code, or host it yourself.',true);
+  }else if(type==='network'||type==='server-error'||type==='socket-error'||type==='socket-closed'){
+    netSetStatus('Could not reach the PeerJS introduction broker ('+type+
+      '). Check the internet connection — single-player still works meanwhile.',true);
+  }else{
+    netSetStatus('Play-together error: '+(err&&err.message?err.message:type||err),true);
+  }
+}
+function netUpdateUrl(){
+  try{
+    var q=netRoomCode?('?room='+netRoomCode+(netRole==='host'?'&host=1':'')):'';
+    window.history.replaceState(null,'',window.location.pathname+q);
+  }catch(e){}
+}
+function netTeardown(silent){
+  clearTimeout(netJoinTimer);
+  if(netConn){try{netConn.close();}catch(e){}netConn=null;}
+  if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
+  netConnected=false;netRole=null;netHideAvatar();
+  if(!silent)netSetStatus('Left the room — single-player as always.',true);
+}
+function netHostRoom(codeOpt){
+  var code=netCleanCode(codeOpt)||netGenCode();
+  netTeardown(true);
+  netRoomCode=code;netRole='host';netUpdateUrl();
+  netSetStatus('Opening room '+code+'…',true);
+  netEnsurePeerLib(function(ok){
+    if(!ok){netSetStatus('PeerJS could not load (CDN blocked?) — play-together is unavailable here, single-player is fine.',true);return;}
+    if(netRoomCode!==code||netRole!=='host')return;
+    netPeer=new Peer(netPeerId(code),{debug:0});
+    netPeer.on('open',function(){
+      netSetStatus('Hosting room '+code+' — share the code or invite link, then Enter VR. Waiting for your friend…',true);
+    });
+    netPeer.on('connection',function(conn){
+      if(netConn&&netConn.open){
+        conn.on('open',function(){try{conn.send({t:'full'});conn.close();}catch(e){}});
+        return;
+      }
+      netSetStatus('Your friend is joining room '+code+'…',true);
+      netSetupConn(conn,'host');
+    });
+    netPeer.on('error',netPeerError);
+    netPeer.on('disconnected',function(){try{netPeer.reconnect();}catch(e){}});
+  });
+}
+function netJoinRoom(codeOpt){
+  var inp=document.getElementById('roomInput');
+  var code=netCleanCode(codeOpt||(inp&&inp.value)||netRoomCode||netParams.room);
+  if(code.length<4){
+    netSetStatus('Type the 6-letter room code first (or open the invite link), then Join.',true);
+    return;
+  }
+  netTeardown(true);
+  netRoomCode=code;netRole='guest';netUpdateUrl();
+  netSetStatus('Joining room '+code+'…',true);
+  netEnsurePeerLib(function(ok){
+    if(!ok){netSetStatus('PeerJS could not load (CDN blocked?) — play-together is unavailable here, single-player is fine.',true);return;}
+    if(netRoomCode!==code||netRole!=='guest')return;
+    netPeer=new Peer({debug:0});
+    netPeer.on('open',function(){
+      var conn=netPeer.connect(netPeerId(code),{reliable:true,metadata:{name:netMyName()}});
+      netSetupConn(conn,'guest');
+      clearTimeout(netJoinTimer);
+      netJoinTimer=setTimeout(function(){
+        if(!netConnected)netSetStatus('Still trying to reach room '+code+
+          '… If it never connects, a strict NAT/firewall may be blocking the direct link (no TURN relay). Same Wi-Fi or a phone hotspot usually works; also make sure the host has the page open.',true);
+      },15000);
+    });
+    netPeer.on('error',netPeerError);
+    netPeer.on('disconnected',function(){try{netPeer.reconnect();}catch(e){}});
+  });
+}
+function netLeaveRoom(){
+  netSend({t:'bye'});
+  netTeardown(false);
+  netRoomCode='';netRemoteName='';netUpdateUrl();netSetStatus(netStatusText,false);
+}
+function netTick(dt){
+  // smooth remote orb movement toward the last synced spot
+  playOrbs.forEach(function(o){
+    if(o.netTarget&&!o.grabbedBy){
+      o.basePos.lerp(o.netTarget,Math.min(1,dt*14));
+      if(o.basePos.distanceTo(o.netTarget)<0.002)o.netTarget=null;
+      o.lastNetPos=o.basePos.clone();
+    }
+  });
+  if(netAvatar&&netAvatar.group.visible){
+    if(Date.now()-netLastPresenceAt>3000)netHideAvatar();
+    else if(netAvatarTargets&&netAvatarTargets.head){
+      var k=Math.min(1,dt*16);
+      if(!netAvatarSmooth)netAvatarSmooth={head:null,hands:[null,null]};
+      if(!netAvatarSmooth.head)
+        netAvatarSmooth.head={pos:netAvatarTargets.head.pos.clone(),
+          quat:netAvatarTargets.head.quat.clone()};
+      netAvatarSmooth.head.pos.lerp(netAvatarTargets.head.pos,k);
+      netAvatarSmooth.head.quat.slerp(netAvatarTargets.head.quat,k);
+      netAvatarTargets.hands.forEach(function(h,i){
+        if(!h){netAvatarSmooth.hands[i]=null;return;}
+        if(!netAvatarSmooth.hands[i])
+          netAvatarSmooth.hands[i]={pos:h.pos.clone(),quat:h.quat.clone()};
+        netAvatarSmooth.hands[i].pos.lerp(h.pos,k);
+        netAvatarSmooth.hands[i].quat.slerp(h.quat,k);
+      });
+      netAvatar.pose(netAvatarSmooth.head,netAvatarSmooth.hands,dt);
+    }
+  }
+  if(!netConnected)return;
+  netPresenceTimer-=dt;netMoveTimer-=dt;
+  if(netPresenceTimer<=0){netPresenceTimer=0.1;netSendPresence();}
+  if(netMoveTimer<=0){
+    netMoveTimer=0.08;
+    playOrbs.forEach(function(o){
+      if(o.remoteHeld||o.netTarget)return;
+      var moved=!o.lastNetPos||o.basePos.distanceTo(o.lastNetPos)>0.003||
+        Math.abs(o.size-(o.lastNetSize||0))>0.01||
+        Math.abs((o.yaw||0)-(o.lastNetYaw||0))>0.01;
+      if(moved){
+        o.lastNetPos=o.basePos.clone();o.lastNetSize=o.size;o.lastNetYaw=o.yaw||0;
+        netSend({t:'move',orb:netOrbSpec(o)});
+      }
+    });
+  }
+}
+/* 2D Play-together panel wiring + invite-link auto join/host */
+(function netWireUi(){
+  var panel=document.getElementById('together');
+  var nameEl=document.getElementById('nameInput');
+  if(nameEl&&netParams.name)nameEl.value=String(netParams.name).slice(0,16);
+  document.getElementById('togetherBtn').addEventListener('click',function(){
+    panel.style.display=panel.style.display==='block'?'none':'block';
+    avatarPreviewPhone=panel.style.display==='block';
+  });
+  document.getElementById('hostBtn').addEventListener('click',function(){
+    ensureAudio();netHostRoom();
+  });
+  document.getElementById('joinBtn').addEventListener('click',function(){
+    ensureAudio();netJoinRoom();
+  });
+  document.getElementById('roomInput').addEventListener('keydown',function(e){
+    if(e.key==='Enter')netJoinRoom();
+  });
+  document.getElementById('leaveBtn').addEventListener('click',function(){netLeaveRoom();});
+  document.getElementById('copyInviteBtn').addEventListener('click',function(){
+    var link=netInviteLink();
+    function done(){netSetStatus('Invite link copied: '+link,true);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done,function(){
+        netSetStatus('Invite link: '+link,true);
+      });
+    }else netSetStatus('Invite link: '+link,true);
+  });
+  var roomParam=netCleanCode(netParams.room);
+  if(roomParam){
+    netRoomCode=roomParam;
+    panel.style.display='block';
+    netSetStatus(netParams.host?'Re-hosting room '+roomParam+'…'
+      :'Invite link for room '+roomParam+' — joining…',false);
+    setTimeout(function(){
+      if(netParams.host)netHostRoom(roomParam);
+      else netJoinRoom(roomParam);
+    },700);
+  }
+})();
 
 /* ---------- Enter VR ---------- */
 var vrBtn=document.getElementById('enterVr');
@@ -3373,7 +4418,9 @@ canvas.addEventListener('pointerdown',function(e){
     downAt=Date.now();downPos={x:e.clientX,y:e.clientY};dragMoved=false;
     setRayFromClient(e.clientX,e.clientY);
     var orb=pickOrbFromRay();
-    if(orb&&orb.kind==='play'){
+    if(orb&&orb.kind==='play'&&orb.remoteHeld){
+      setMessage((typeof netRemoteName!=='undefined'&&netRemoteName?netRemoteName:'Your partner')+' is holding '+orb.name+'.');
+    }else if(orb&&orb.kind==='play'){
       dragOrb=orb;
       var n=new THREE.Vector3();camera.getWorldDirection(n);
       dragPlane=new THREE.Plane().setFromNormalAndCoplanarPoint(n,orb.basePos);
@@ -3504,8 +4551,8 @@ function resetBench(){
   clearPlayOrbs();
   combineHistory=[];
   scrollOffset=0;layoutList();updateCounter();renderTray();
-  spawnPlayOrb('Fire',new THREE.Vector3(-0.34,1.2,-1.42),1);
-  spawnPlayOrb('Water',new THREE.Vector3(0.34,1.2,-1.42),1);
+  spawnPlayOrb('Fire',new THREE.Vector3(-0.34,1.2,-1.42),1,'shared-bench-fire');
+  spawnPlayOrb('Water',new THREE.Vector3(0.34,1.2,-1.42),1,'shared-bench-water');
   setMessage('A fresh bench — discoveries kept. Pull elements from the columns, or bring Fire and Water together.');
 }
 function initGreenhouse(){
@@ -3518,6 +4565,10 @@ function initGreenhouse(){
     guidePanel.position.set(savedGuidePos.x,savedGuidePos.y,savedGuidePos.z);
     guidePanel.rotation.y=savedGuidePos.ry||0;
   }
+  if(savedStarterPos){
+    starterPanel.position.set(savedStarterPos.x,savedStarterPos.y,savedStarterPos.z);
+    starterPanel.rotation.y=savedStarterPos.ry||0;
+  }
   drawGuide();
   // a save with all eight colour lightsabers always carries the Aurora too
   if(discovered.indexOf('Aurora Lightsaber')===-1&&
@@ -3526,13 +4577,14 @@ function initGreenhouse(){
   }
   discovered.forEach(function(name){addToList(name);});
   scrollOffset=0;layoutList();updateCounter();renderTray();
-  spawnPlayOrb('Fire',new THREE.Vector3(-0.34,1.2,-1.42),1);
-  spawnPlayOrb('Water',new THREE.Vector3(0.34,1.2,-1.42),1);
+  spawnPlayOrb('Fire',new THREE.Vector3(-0.34,1.2,-1.42),1,'shared-bench-fire');
+  spawnPlayOrb('Water',new THREE.Vector3(0.34,1.2,-1.42),1,'shared-bench-water');
   if(discovered.length){
     setMessage('Welcome back — '+discovered.length+' discoveries restored. '+
       'Pull elements from the columns onto the bench.');
   }
   syncSoundButton();syncMusicButton();syncGardenButton();
+  applyAvatarLook(false);
 }
 document.getElementById('resetBtn').addEventListener('click',function(){ensureAudio();resetBench();});
 document.getElementById('undoBtn').addEventListener('click',function(){ensureAudio();undoCombine();});
@@ -3587,6 +4639,7 @@ function animate(){
     var dt=Math.min(clock.getDelta(),0.05);
     var t=clock.elapsedTime;
     pollControllers(dt);
+    netTick(dt);updateAvatarPreview(t);
     var vTarget=(renderer.xr.isPresenting&&walkingNow)?1:0;
     vignetteLevel+=(vTarget-vignetteLevel)*Math.min(1,dt*7);
     if(vignetteLevel<0.01&&vTarget===0)vignetteLevel=0;
@@ -3623,6 +4676,7 @@ function animate(){
         var bob=orb.grabbedBy?0:Math.sin(t*1.5+orb.phase)*0.018;
         var shakeX=orb.shake>0?Math.sin(t*55)*0.02*orb.shake:0;
         orb.group.position.set(orb.basePos.x+shakeX,orb.basePos.y+bob,orb.basePos.z);
+        orb.group.rotation.y=orb.yaw||0;
         if(orb.shake>0)orb.shake=Math.max(0,orb.shake-dt*2.2);
         var pulse=(selected===orb||orb.grabbedBy)?1+Math.sin(t*6)*0.05:1;
         orb.core.scale.setScalar(pulse);
@@ -3664,6 +4718,8 @@ window.EdenElementVR={
   discovered:function(){return discovered.slice();},
   knownCount:function(){return discovered.length+STARTERS.length;},
   benchNames:function(){return playOrbs.map(function(o){return o.name;});},
+  multiplayer:function(){return {connected:netConnected,role:netRole,room:netRoomCode,
+    remoteName:netRemoteName,status:netStatusText};},
   combine:function(a,b){
     var oa=spawnPlayOrb(a,new THREE.Vector3(-0.3,1.2,-1.42),1);
     var ob=spawnPlayOrb(b,new THREE.Vector3(0.3,1.2,-1.42),1);
