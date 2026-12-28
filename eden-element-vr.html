@@ -5636,8 +5636,10 @@ function grabWith(ctrl,mode){
   var ax=ctrl.userData.handedness==='left'?'X':'A';
   if(play.wielded)
     setMessage(play.name+' grabbed exactly as it sat, still in 3D — thumbstick '+
-      'pushes/pulls and turns it, other grip resizes it, press '+ax+
-      ' to put it back in its orb, or throw it and it lands where it falls.');
+      'pushes/pulls and turns it, other grip in mid-air resizes it, press '+ax+
+      ' to put it back in its orb, or throw it and it lands where it falls.'+
+      (pair?' Both hands on it, pull apart, breaks into '+
+        pair[0]+' + '+pair[1]+'.':''));
   else if(pair)
     setMessage(play.name+(pulledOut?' pulled out':' in hand')+' — press '+ax+
       ' to break it out into 3D, thumbstick left/right turns it, throw it to toss it. '+
@@ -5716,9 +5718,14 @@ function onGripDown(ctrl){
      3. Squeezed in mid-air (not on a different element, not right on
         the held one — pointing at the held one from afar counts as
         mid-air): resize, pinch-zoom bigger/smaller, position untouched.
-     Break lands after a short, seated-reachable pull: about +0.32 m
-     of hand separation, capped at 0.88 m. Base elements never break;
-     both hands on a base element simply resize it. */
+     Break lands after a short, seated-reachable pull: about +0.22 m
+     of EXTRA hand separation from wherever the hands started (no
+     absolute floor — hands starting close together, or one hand
+     already extended to reach the element, used to demand a pull
+     of nearly half a metre, so the break never landed). It works
+     the same manifested in 3D as in its orb: both hands right on
+     it and pull, and it rips into its two ingredients. Base
+     elements never break; both hands on a base element resize it. */
   if(!ctrl.userData.grabbed&&other&&other.userData.grabbed&&!other.userData.resizing){
     var orb=other.userData.grabbed;
     /* menu / panel header first: gripping those moves them, whatever
@@ -5733,30 +5740,29 @@ function onGripDown(ctrl){
     var handToOrb=handPos.distanceTo(orb.basePos);
     /* hand range: the hand itself has to be right at the element,
        scaled a little with its size — not merely pointing at it */
-    var handRange=0.34+0.12*orb.size;
+    var handRange=0.40+0.14*orb.size;
     var handOnOrb=handToOrb<=handRange;
     if(target&&target!==orb&&
        !(typeof menuOpen!=='undefined'&&menuOpen)){
       var tp=new THREE.Vector3();target.group.getWorldPosition(tp);
       var handToTarget=handPos.distanceTo(tp);
-      /* …unless this hand is clearly ON the held element and the ray
-         only clipped a neighbour behind it — then it is a break grip */
-      if(!(handOnOrb&&handToOrb<handToTarget-0.05)){
+      /* …unless this hand is ON the held element — then it is a
+         break grip, even if the ray clipped a neighbour or a column
+         element behind it. A different element only steals the grip
+         when it is clearly closer to this hand than the held one. */
+      if(!(handOnOrb&&(target.kind==='source'||
+           handToOrb<=handToTarget+0.12))){
         grabWith(ctrl,'grip');   // independent second hold
         return;
       }
     }
     var pair=breakRecipeFor(orb.name);
-    /* A manifested object resizes with the second grip exactly like
-       an orb — including a lightsaber held in the fist. (Splitting
-       in two still needs it back in its orb first.) */
+    /* Manifested in 3D breaks exactly like its orb — both hands
+       right on it, pull apart, ingredients appear. A second grip
+       in mid-air still resizes it, lightsaber in the fist included. */
     var dist=handPos.distanceTo(controllerPos(other));
-    var bothHandsOnOrb=!!pair&&handOnOrb&&!orb.wielded;
-    var breakDist=0;
-    if(bothHandsOnOrb){
-      breakDist=THREE.MathUtils.clamp(dist+0.32,0.60,0.88);
-      if(breakDist<dist+0.16)breakDist=Math.min(dist+0.16,0.98);
-    }
+    var bothHandsOnOrb=!!pair&&handOnOrb;
+    var breakDist=bothHandsOnOrb?dist+0.22:0;
     ctrl.userData.resizing={orb:orb,startDist:Math.max(dist,0.05),
       startSize:orb.size,other:other,
       breakPair:bothHandsOnOrb?pair:null,
@@ -5771,12 +5777,10 @@ function onGripDown(ctrl){
       buzz(ctrl,0.55,70);buzz(other,0.55,70);
       setMessage('Both hands on '+orb.name+' — pull apart to break into '+
         pair[0]+' + '+pair[1]+'. Release a grip to cancel.');
-    }else if(pair&&!orb.wielded)
+    }else if(pair)
       setMessage('Resizing '+orb.name+' — pull apart for bigger, push together for smaller. '+
-        'To break it: bring it into hand range, grip it right on it with this hand, then pull apart.');
-    else if(pair&&orb.wielded)
-      setMessage('Resizing '+orb.name+' — pull apart for bigger, push together for smaller. '+
-        'To split it in two, press A/X to return it to its orb first.');
+        'To break it into '+pair[0]+' + '+pair[1]+
+        ': grip it right on it with this hand, then pull apart.');
     else
       setMessage('Resizing '+orb.name+' — pull apart for bigger, push together for smaller.'+
         (STARTERS.indexOf(orb.name)!==-1?' '+orb.name+' is a base element, so it does not break.':''));
@@ -6014,8 +6018,10 @@ function updateGripLinks(){
       drawHeldHint('Resizing '+held.name,
         'Apart = bigger · together = smaller',null);
   }else if(held.wielded){
+    var pairW=breakRecipeFor(held.name);
     drawHeldHint(held.name+' — broken out in 3D',
-      'Let go: stays 3D · grip + A/X: back in orb · throw it!',null);
+      pairW?'Both hands pull: break into '+pairW[0]+' + '+pairW[1]
+           :'Let go: stays 3D · grip + A/X: back in orb · throw it!',null);
   }else{
     var pair3=breakRecipeFor(held.name);
     if(pair3)
@@ -6594,7 +6600,22 @@ function renderReflection(mesh,rt,uniforms){
   });
   var prevTarget=renderer.getRenderTarget();
   renderer.setRenderTarget(rt);
-  renderer.render(scene,mirrorCam);
+  /* CRITICAL: while presenting, three.js replaces the camera of
+     EVERY renderer.render() call with the XR headset camera (and
+     overwrites the passed camera with the head pose) — so this
+     reflection used to be rendered from the headset itself, a
+     camera-on-the-back-of-your-head feed that swung around as you
+     turned, instead of from the virtual eye behind the glass.
+     Turning xr.enabled off for just this off-screen render makes
+     three.js use mirrorCam as given; it is restored before the
+     real frame renders, so the session is untouched. */
+  var xrWasEnabled=renderer.xr.enabled;
+  renderer.xr.enabled=false;
+  try{
+    renderer.render(scene,mirrorCam);
+  }finally{
+    renderer.xr.enabled=xrWasEnabled;
+  }
   renderer.setRenderTarget(prevTarget);
   mesh.visible=true;
   mirrorFigure.group.visible=false;
@@ -7220,13 +7241,20 @@ function pollControllers(dt){
       if(Math.abs(axisY)>0.18&&gq&&gq.offset){
         var dist=gq.offset.length();
         var move=-axisY*dt*(0.9+dist*0.6);   // stick up = away from you
+        var prevZ=gq.offset.z;
         gq.offset.z-=move;                   // hand-local forward is -z
+        /* Pulling it closer STOPS at the hand. The offset used to
+           slide straight through the hand and keep going behind
+           you (the old minimum-length clamp rescaled along whatever
+           direction the offset had already crossed into). Now the
+           forward offset can never cross the hand plane: it stops
+           just in front of the hand, and if the element was grabbed
+           at or behind the hand it simply comes no closer. Pushing
+           it away again works from there as normal. */
+        if(gq.offset.z>prevZ)
+          gq.offset.z=Math.min(gq.offset.z,Math.max(prevZ,-0.09));
         var len=gq.offset.length();
         if(len>3.5)gq.offset.multiplyScalar(3.5/len);
-        else if(len<0.03){
-          if(len<0.0001)gq.offset.set(0,0,-0.03);
-          else gq.offset.multiplyScalar(0.03/len);
-        }
         ctrl.userData.grabDist=gq.offset.length();
       }
       if(Math.abs(axisX)>0.18){
