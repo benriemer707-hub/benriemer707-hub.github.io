@@ -28,15 +28,19 @@
   #status{top:96px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;width:min(92vw,660px)}
   #message{display:inline-block;background:rgba(28,58,36,.88);border:1px solid rgba(220,245,205,.4);border-radius:14px;padding:9px 16px;font-size:16px;backdrop-filter:blur(6px)}
   #counter{margin:6px auto 0;width:fit-content;background:rgba(28,58,36,.85);border-radius:999px;padding:3px 14px;font-size:14px}
-  #orbActions{left:50%;transform:translateX(-50%);bottom:118px;display:none;gap:8px;align-items:center;background:rgba(28,58,36,.9);border:1px solid rgba(220,245,205,.4);border-radius:999px;padding:6px 8px 6px 16px;backdrop-filter:blur(6px)}
+  #orbActions{left:50%;transform:translateX(-50%);z-index:8;bottom:calc(var(--tray-h,118px) + 10px);display:none;gap:8px;align-items:center;background:rgba(28,58,36,.9);border:1px solid rgba(220,245,205,.4);border-radius:999px;padding:6px 8px 6px 16px;backdrop-filter:blur(6px)}
   #orbActions .selName{font-size:15px;margin-right:2px}
   #orbActions button{padding:7px 13px;font-size:14px;min-height:38px}
   #bottom{left:0;right:0;bottom:0;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(transparent,rgba(24,48,30,.82))}
-  #trayLabel{text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.94;margin-bottom:7px;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+  #trayHead{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:7px}
+  #trayLabel{text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.94;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+  #trayToggle{padding:4px 14px;font-size:13px;min-height:34px;flex:none}
+  #bottom.collapsed #tray{display:none}
+  #bottom.collapsed #trayHead{margin-bottom:0}
   #tray{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:980px;margin:0 auto;max-height:23vh;overflow-y:auto;padding:2px;-webkit-overflow-scrolling:touch}
   .el-btn{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;font-size:15px}
   .dot{width:22px;height:22px;border-radius:50%;box-shadow:inset -4px -5px 8px rgba(0,0,0,.28),0 0 10px rgba(255,255,255,.35);flex:none}
-  #help{position:fixed;z-index:6;left:12px;bottom:118px;max-width:360px;max-height:62vh;overflow:auto;background:rgba(28,58,36,.93);border:1px solid rgba(220,245,205,.4);border-radius:16px;padding:13px 15px;font-size:14px;line-height:1.45;backdrop-filter:blur(8px)}
+  #help{position:fixed;z-index:6;left:12px;bottom:calc(var(--tray-h,118px) + 10px);max-width:360px;max-height:62vh;overflow:auto;background:rgba(28,58,36,.93);border:1px solid rgba(220,245,205,.4);border-radius:16px;padding:13px 15px;font-size:14px;line-height:1.45;backdrop-filter:blur(8px)}
   #help h2{margin:0 0 6px;font-size:16px}
   #help p{margin:5px 0}
   #help .close{float:right;padding:2px 10px;min-height:36px}
@@ -68,7 +72,9 @@
     #status{top:132px}
     #help{bottom:auto;top:150px;left:10px;right:10px;max-width:none;font-size:13px}
     .el-btn{font-size:14px;padding:7px 11px 7px 8px}
-    #orbActions{bottom:150px;max-width:94vw;flex-wrap:wrap;justify-content:center;border-radius:20px}
+    #tray{max-height:18dvh}
+    #trayLabel{font-size:11px}
+    #orbActions{max-width:94vw;flex-wrap:wrap;justify-content:center;border-radius:20px}
   }
 </style>
 </head>
@@ -129,11 +135,11 @@
   <p><strong>All 162 elements</strong> from Eden Element are here, with all 165 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up — including when both are manifested in 3D: touch the lit flame to the plain torch and it catches fire in place, staying manifested exactly where it was. A manifested <strong>Mirror</strong> is a real working mirror, just like the framed one by the door. <strong>Free Play discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
   <p><strong>Play together:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap Play together on their page, type the code, Join, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Play together</strong>, tap <strong>Host a room</strong>, and send the invite message. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-letter code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room.</p>
   <p><strong>Movable panels:</strong> grip-drag the <strong>header/frame of the menu</strong> (or My Elements / the recipe guide) to move it anywhere; while holding it, that hand's <strong>thumbstick up/down pushes it farther or pulls it closer</strong>. It stays where you leave it and turns to face you; My Elements and the guide are remembered there, and the menu always reopens in front of you. Walking while holding a panel no longer drags it along with you.</p>
-  <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it. Drag empty space to look around; pinch or scroll to zoom.</p>
+  <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it — its options sit just above the elements tray, and <strong>Hide elements</strong> collapses the tray out of the way (tap <strong>Show elements</strong> to bring it back). Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
 
 <footer class="hud" id="bottom">
-  <div id="trayLabel">Elements — tap to add a copy to the potting bench</div>
+  <div id="trayHead"><div id="trayLabel">Elements — tap to add a copy to the potting bench</div><button id="trayToggle" type="button" aria-expanded="true" aria-controls="tray">Hide elements</button></div>
   <div id="tray"></div>
 </footer>
 
@@ -3139,6 +3145,26 @@ var trayEl=document.getElementById('tray');
 var trayLabelEl=document.getElementById('trayLabel');
 var orbActions=document.getElementById('orbActions');
 var selNameEl=document.getElementById('selName');
+/* Phone/website fallback: the bottom elements tray can grow tall
+   (all 162 in Creative) and used to paint over the selected
+   element's options. The options (and help) now sit above the
+   tray's measured height, and the tray collapses on demand. */
+var bottomEl=document.getElementById('bottom');
+function syncTrayHeight(){
+  if(bottomEl)document.documentElement.style.setProperty(
+    '--tray-h',bottomEl.offsetHeight+'px');
+}
+if(window.ResizeObserver&&bottomEl)
+  new ResizeObserver(syncTrayHeight).observe(bottomEl);
+window.addEventListener('resize',syncTrayHeight);
+var trayToggle=document.getElementById('trayToggle');
+if(trayToggle)trayToggle.addEventListener('click',function(){
+  var collapsed=bottomEl.classList.toggle('collapsed');
+  trayToggle.textContent=collapsed?'Show elements':'Hide elements';
+  trayToggle.setAttribute('aria-expanded',String(!collapsed));
+  syncTrayHeight();
+});
+syncTrayHeight();
 function setMessage(t){currentMessage=t;msgEl.textContent=t;drawPill();}
 function updateCounter(){
   var known=discovered.length+STARTERS.length;
@@ -3169,6 +3195,7 @@ function renderTray(){
     });
     trayEl.appendChild(b);
   });
+  syncTrayHeight();
 }
 function syncModeButton(){
   var btn=document.getElementById('modeBtn');
@@ -3236,6 +3263,7 @@ function setSelected(orb){
     selNameEl.textContent=selected.name;
     var bb=document.getElementById('breakoutBtn');
     if(bb)bb.textContent=selected.wielded?'Put back in orb':'Break out 3D';
+    syncTrayHeight();
     orbActions.style.display='flex';
   }else orbActions.style.display='none';
 }
