@@ -21,7 +21,7 @@
   button:disabled{opacity:.55;cursor:not-allowed}
   #enterVr{background:#e8a33d;border-color:#ffe2ae;color:#3a2405;font-weight:700;font-size:17px;padding:12px 22px}
   #enterVr:hover{background:#f4b657}
-  #modeBtn[aria-pressed="true"]{background:#e8a33d;border-color:#ffe2ae;color:#3a2405;font-weight:700}
+  #modeBtn[aria-pressed="true"],#demoBtn[aria-pressed="true"]{background:#e8a33d;border-color:#ffe2ae;color:#3a2405;font-weight:700}
   button:disabled:hover{background:rgba(38,74,44,.88)}
   #enterVr:disabled{opacity:.8;cursor:wait}
   #enterVr:disabled:hover{background:#e8a33d}
@@ -89,6 +89,7 @@
   <div class="actions">
     <button id="enterVr" type="button">Enter VR</button>
     <button id="modeBtn" type="button" aria-pressed="false" title="Free Play uses your saved discoveries. Creative unlocks all 162 elements for testing and never changes your Free Play progress.">Mode: Free Play</button>
+    <button id="demoBtn" type="button" aria-pressed="false" title="New Game demo: a fresh start with only the four starters, floating at the compass points. Your real saved discoveries are never touched.">New Game</button>
     <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
     <button id="musicBtn" type="button" aria-pressed="true">Music on</button>
     <button id="gardenBtn" type="button" aria-pressed="true">Garden on</button>
@@ -119,7 +120,7 @@
   <p><strong>On Meta Quest:</strong> open this page in the Meta Quest Browser, then tap <strong>Enter VR</strong>.</p>
   <p><strong>Move around:</strong> push the <strong>left thumbstick</strong> to walk forward, back, or sideways in the direction you're facing (a very soft vignette fades in while you walk). Flick the <strong>right thumbstick</strong> left or right to snap-turn 30°. You can wander the whole greenhouse. Your hands are shown at the controllers in a natural grip, fingers curling as you squeeze — and wrapping right around the handle when you break out a saber, sword, bat, hammer or torch. The greenhouse runs long behind you now, with a proper stream flowing past the back glass. Sitting down? The menu's <strong>Height bar (− / +)</strong> raises your viewpoint so it feels like standing, and it is remembered — just tap until it feels right.</p>
   <p><strong>Menu:</strong> press the left controller's <strong>menu (☰) button</strong> if Quest passes it through, or <strong>A</strong> (right) / <strong>X</strong> (left) — those always work. The solid floating menu has <strong>Host a room</strong> right near the top — you can host from inside VR, and your room code is shown big on the panel with waiting / joined status — plus <strong>Free Play / Creative</strong> mode buttons, Play together (join a room), Exit VR, reset or clear, undo, sound, music and garden sounds, height, My Elements sorting, your discovered recipes, and the controls. It always opens <strong>right in front of you</strong>, wherever you are standing. Grip-drag its header to move it while it is open. Point and tap the trigger to choose.</p>
-  <p><strong>Free Play vs Creative:</strong> the menu's <strong>Free Play / Creative</strong> buttons (or <strong>Mode</strong> at the top, on phone/computer) switch modes. <strong>Free Play</strong> is your normal game — only the elements you have discovered. <strong>Creative</strong> unlocks <strong>all 162 elements</strong> and every recipe for testing: pull anything from the elements wall, combine and break freely, without having to make it first. Creative never adds to, overwrites, or merges into your saved discoveries — switch back to Free Play and your progress is exactly as you left it. The game always starts in Free Play.</p>
+  <p><strong>Free Play vs Creative:</strong> the menu's <strong>Free Play / Creative</strong> buttons (or <strong>Mode</strong> at the top, on phone/computer) switch modes. <strong>Free Play</strong> is your normal game — only the elements you have discovered. <strong>Creative</strong> unlocks <strong>all 162 elements</strong> and every recipe for testing: pull anything from the elements wall, combine and break freely, without having to make it first. Creative never adds to, overwrites, or merges into your saved discoveries — switch back to Free Play and your progress is exactly as you left it. <strong>New Game (demo)</strong> — the <strong>New Game</strong> button on phone/computer, or menu → <strong>New Game (demo)</strong> in VR — is a fresh start with <strong>only the four starters</strong>, floating at the compass points over the bench: <strong>Fire north</strong> (far side), <strong>Wind east</strong> (right), <strong>Water south</strong> (near side), <strong>Earth west</strong> (left). Discoveries you make in the demo live only in that demo run and are never saved or merged — your real save is not wiped or touched, and switching back to Free Play restores it exactly. Tapping New Game again restarts the demo from the four starters. The game always starts in Free Play.</p>
   <p><strong>Mirror &amp; avatar preview:</strong> a framed mirror hangs <strong>behind you on the far wall, beside the garden door</strong> (right side of the door as you face it) — turn around and you will see yourself (your avatar, head and hands moving with you) reflected in it like a real mirror, along with the bench and anyone visiting. Changing your look in menu → <strong>My avatar look</strong> shows a live preview figure beside the menu as you tap each choice.</p>
   <p><strong>Pull out a copy:</strong> squeeze the <strong>grip</strong> button on an element in the left starter column — or in <strong>My Elements</strong> — and pull it out. The original stays in the column, just like the phone. <strong>Elements stay wherever you place them</strong>, anywhere in the room — on the bench, on a shelf, floating by the window.</p>
   <p><strong>My Elements:</strong> your discoveries sit in a wall of orbs grouped by family, with a <strong>★ Recent &amp; favourites</strong> row at the top — point at one and it grows with its name, and point + <strong>B / Y</strong> stars it as a favourite. Scroll with the <strong>right thumbstick</strong> up/down or grip-drag the body, sort by family or A–Z with the <strong>By family / A–Z buttons at the top of the chart itself</strong> (point + trigger), and point at the header chevron + trigger to collapse it to a slim bar (same again to reopen). <strong>Grip the header and drag</strong> to move the whole wall anywhere; it stays there and is remembered. The small <strong>recipe guide</strong> panel works the same way: it shows “Next: make …” with the ingredients, tap its header with the trigger to expand your chain, grip-drag its header to move it.</p>
@@ -563,17 +564,26 @@ var discovered=[];
    sharing, favourites and the recipe guide all keep working on the
    real progress underneath, and switching back to Free Play restores
    it exactly. The game always starts in Free Play. */
-var playMode='free';    // 'free' (saved discoveries) or 'creative' (all 162)
+var playMode='free';    // 'free' (saved), 'creative' (all 162), 'demo' (New Game)
+var demoDiscovered=[];  // New Game demo discoveries: session-only, never saved/merged
+var demoFavorites=[];   // session-only demo pins, never saved
+var demoRecent=[];      // session-only, never saved
 var ALL_NON_STARTERS=Object.keys(ELEMENTS).filter(function(n){
   return STARTERS.indexOf(n)===-1;});
 var creativeFavorites=[];   // session-only pins, never saved
 var creativeRecent=[];      // session-only, never saved
 function isCreative(){return playMode==='creative';}
+function isDemo(){return playMode==='demo';}
+/* The discovery list the current mode plays with. Demo discoveries
+   live in their own session-only list, so nothing made in a New
+   Game demo can ever merge into — or wipe — the real save. */
+function modeDiscovered(){return isDemo()?demoDiscovered:discovered;}
 function visibleDiscovered(){
-  return isCreative()?ALL_NON_STARTERS.slice():discovered.slice();
+  return isCreative()?ALL_NON_STARTERS.slice():modeDiscovered().slice();
 }
 function isAvailable(name){
-  return STARTERS.indexOf(name)!==-1||discovered.indexOf(name)!==-1||
+  return STARTERS.indexOf(name)!==-1||
+    modeDiscovered().indexOf(name)!==-1||
     (isCreative()&&!!ELEMENTS[name]);
 }
 /* First-discovery recipe per element (name -> [a,b]), recorded the
@@ -2359,7 +2369,11 @@ function recentFavorites(){
        STARTERS.indexOf(name)===-1&&out.indexOf(name)===-1)
       out.push(name);
   }
-  if(isCreative()){
+  if(isDemo()){
+    demoFavorites.forEach(push);
+    demoRecent.forEach(push);
+    demoDiscovered.slice().reverse().forEach(push);
+  }else if(isCreative()){
     /* session pins first, then your real favourites/recent as a
        starting point — nothing here is written back to the save */
     creativeFavorites.forEach(push);
@@ -2374,6 +2388,13 @@ function recentFavorites(){
   return out;
 }
 function noteUse(name){
+  if(isDemo()){
+    if(demoDiscovered.indexOf(name)===-1)return;
+    demoRecent=[name].concat(demoRecent.filter(function(n){return n!==name;}))
+      .slice(0,14);
+    if(typeof layoutList==='function')layoutList();
+    return;   // session-only: demo use is never saved
+  }
   if(isCreative()){
     if(!ELEMENTS[name]||STARTERS.indexOf(name)!==-1)return;
     creativeRecent=[name].concat(creativeRecent.filter(function(n){return n!==name;}))
@@ -2388,6 +2409,17 @@ function noteUse(name){
   if(typeof layoutList==='function')layoutList();
 }
 function toggleFavorite(name){
+  if(isDemo()){
+    if(demoDiscovered.indexOf(name)===-1){
+      setMessage(name+' is a starter — favourites are for discovered elements.');
+      return;
+    }
+    var di=demoFavorites.indexOf(name);
+    if(di===-1){demoFavorites.push(name);
+      setMessage('★ '+name+' pinned for this demo run — it is not saved.');}
+    else{demoFavorites.splice(di,1);setMessage(name+' unpinned.');}
+    sndCopy();layoutList();return;
+  }
   if(isCreative()){
     if(!ELEMENTS[name]||STARTERS.indexOf(name)!==-1){
       setMessage(name+' is a starter — pins are for the other elements.');
@@ -2512,6 +2544,7 @@ function drawListPanel(){
   g.font='34px Georgia, serif';g.fillStyle='#7a5a34';
   g.fillText(isCreative()
     ? 'Creative — all unlocked'
+    : isDemo()?demoDiscovered.length+' discovered · New Game demo'
     : discovered.length+' discovered',46,132);
   // sort pills on the chart itself: By family | A–Z (point + trigger)
   SORT_PILLS.forEach(function(b){
@@ -2571,7 +2604,7 @@ function drawListPanel(){
   b.fillStyle='#4a3018';b.textAlign='left';b.font='600 44px Georgia, serif';
   b.fillText(isCreative()?'All Elements':'My Elements',40,76);
   b.font='32px Georgia, serif';b.fillStyle='#7a5a34';
-  b.fillText(isCreative()?'Creative mode':discovered.length+' discovered',330,74);
+  b.fillText(isCreative()?'Creative mode':isDemo()?demoDiscovered.length+' discovered · demo':discovered.length+' discovered',330,74);
   b.strokeStyle='#8a6238';b.lineWidth=4;b.beginPath();b.arc(648,59,32,0,Math.PI*2);b.stroke();
   b.fillStyle='#8a6238';b.textAlign='center';b.font='40px Georgia, serif';
   b.fillText('▸',648,74);
@@ -3170,6 +3203,9 @@ function updateCounter(){
   var known=discovered.length+STARTERS.length;
   currentCounter=(isCreative()
     ? 'Creative — all '+TOTAL+' unlocked · Free Play: '+known+'/'+TOTAL
+    : isDemo()
+    ? 'New Game demo — discovered '+(demoDiscovered.length+STARTERS.length)+
+      ' of '+TOTAL+' · real save untouched ('+known+'/'+TOTAL+')'
     : 'Discovered '+known+' of '+TOTAL+' elements'+
       (known===TOTAL?' — every element found. Well done!':''))+
     ' · Fireball '+FIREBALL_MODEL_VERSION+' / Algae model '+ALGAE_MODEL_VERSION+
@@ -3180,6 +3216,8 @@ function updateCounter(){
 function renderTray(){
   trayLabelEl.textContent=isCreative()
     ? 'Creative — all 162 elements · tap to add a copy · Free Play progress unchanged'
+    : isDemo()
+    ? 'New Game demo — only your demo discoveries · real save untouched'
     : 'Elements — tap to add a copy to the potting bench';
   trayEl.innerHTML='';
   STARTERS.concat(displayOrder()).forEach(function(name){
@@ -3199,9 +3237,30 @@ function renderTray(){
 }
 function syncModeButton(){
   var btn=document.getElementById('modeBtn');
-  if(!btn)return;
-  btn.textContent=isCreative()?'Mode: Creative (all 162)':'Mode: Free Play';
-  btn.setAttribute('aria-pressed',String(isCreative()));
+  if(btn){
+    btn.textContent=isCreative()?'Mode: Creative (all 162)'
+      :isDemo()?'Mode: New Game (demo)':'Mode: Free Play';
+    btn.setAttribute('aria-pressed',String(isCreative()));
+  }
+  var demo=document.getElementById('demoBtn');
+  if(demo){
+    demo.textContent=isDemo()?'Restart New Game':'New Game';
+    demo.setAttribute('aria-pressed',String(isDemo()));
+  }
+}
+/* New Game demo bench: only the four starters, floating at the
+   compass points over the bench — Fire north (far), Wind east
+   (right), Water south (near), Earth west (left). */
+function startDemoBench(){
+  clearPlayOrbs();
+  combineHistory=[];
+  var c={x:0,y:1.32,z:-1.42},r=0.48;
+  [['Fire',c.x,c.z-r],['Wind',c.x+r,c.z],['Water',c.x,c.z+r],
+   ['Earth',c.x-r,c.z]].forEach(function(pt){
+    var orb=spawnPlayOrb(pt[0],new THREE.Vector3(pt[1],c.y,pt[2]),1);
+    orb.grow=1;burst(orb.basePos.clone(),ELEMENTS[pt[0]].color);
+  });
+  setSelected(null);
 }
 /* Switch Free Play <-> Creative. Only the visible/available set
    changes: `discovered`, the save, favourites and discovery recipes
@@ -3209,20 +3268,42 @@ function syncModeButton(){
    Elements already on the bench stay where they are either way. */
 function setPlayMode(mode){
   var known=discovered.length+STARTERS.length;
-  if(mode===playMode){
+  if(mode===playMode&&mode!=='demo'){
     setMessage(isCreative()
       ? 'Already in Creative mode — all 162 elements are unlocked, and your Free Play progress ('+known+' of '+TOTAL+') is untouched.'
       : 'Already in Free Play — your discoveries: '+known+' of '+TOTAL+' elements.');
     return;
   }
+  var wasDemo=isDemo();
   playMode=mode;
   scrollOffset=0;
   if(isCreative())ensureCreativeOrbs();
+  if(isDemo()){
+    /* Fresh start: demo discoveries reset, bench cleared, and only
+       the four starters float at the compass points. The real save
+       (`discovered`) is never read into or written from the demo. */
+    demoDiscovered=[];demoFavorites=[];demoRecent=[];
+    startDemoBench();
+  }else if(wasDemo){
+    /* Leaving the demo: its bench goes, a plain fresh bench returns,
+       and Free Play/Creative show the real collection again. */
+    clearPlayOrbs();combineHistory=[];
+    spawnPlayOrb('Fire',new THREE.Vector3(-0.34,1.2,-1.42),1,'shared-bench-fire');
+    spawnPlayOrb('Water',new THREE.Vector3(0.34,1.2,-1.42),1,'shared-bench-water');
+  }
   if(typeof layoutList==='function')layoutList();
   updateCounter();renderTray();syncModeButton();
   if(typeof drawGuide==='function')drawGuide();
   if(typeof menuOpen!=='undefined'&&menuOpen)drawMenu();
-  if(isCreative()){
+  if(isDemo()){
+    tone(523,0.3,'triangle',0.08);tone(659,0.35,'triangle',0.08,0.09);
+    tone(784,0.4,'sine',0.07,0.18);
+    setMessage('New Game demo — a fresh start with only the four starters, '+
+      'floating at the compass points: Fire north, Wind east, Water south, '+
+      'Earth west. Discoveries here are demo-only; your real save ('+known+
+      ' of '+TOTAL+') is untouched. Try Fire + Fire.');
+    showToast('New Game demo','Four starters at the compass points · real save untouched');
+  }else if(isCreative()){
     tone(659,0.3,'triangle',0.08);tone(880,0.35,'triangle',0.08,0.09);
     tone(1175,0.4,'sine',0.07,0.18);
     setMessage('Creative mode — all 162 elements unlocked on the elements wall. '+
@@ -3231,9 +3312,10 @@ function setPlayMode(mode){
   }else{
     tone(880,0.3,'triangle',0.08);tone(659,0.35,'triangle',0.08,0.09);
     setMessage('Free Play — back to your discoveries: '+known+' of '+TOTAL+
-      ' elements. Creative testing changed nothing.');
+      ' elements. '+(wasDemo?'The demo changed nothing in your real save.'
+      :'Creative testing changed nothing.'));
     showToast('Free Play','Your discoveries: '+known+' of '+TOTAL+' elements');
-    maybeAuroraUnlock();   // a celebration deferred while in Creative
+    maybeAuroraUnlock();   // a celebration deferred while in Creative/demo
   }
 }
 /* Build any missing All Elements wall orbs a chunk per frame, so
@@ -3285,11 +3367,13 @@ function burst(pos,colorHex){
 var celebrations=[];
 function celebrateAurora(){
   if(isCreative())return null;   // Creative never grants discoveries
-  // Auto-unlock: all eight colour lightsabers discovered.
-  discovered.push('Aurora Lightsaber');addToList('Aurora Lightsaber');
-  if(!discoveryRecipes['Aurora Lightsaber'])
-    discoveryRecipes['Aurora Lightsaber']=['Aurora','Lightsaber'];
-  if(typeof netBroadcastDiscover==='function')netBroadcastDiscover('Aurora Lightsaber');
+  // Auto-unlock: all eight colour lightsabers discovered (demo: demo list only).
+  modeDiscovered().push('Aurora Lightsaber');addToList('Aurora Lightsaber');
+  if(!isDemo()){
+    if(!discoveryRecipes['Aurora Lightsaber'])
+      discoveryRecipes['Aurora Lightsaber']=['Aurora','Lightsaber'];
+    if(typeof netBroadcastDiscover==='function')netBroadcastDiscover('Aurora Lightsaber');
+  }
   var orb=spawnPlayOrb('Aurora Lightsaber',new THREE.Vector3(0,1.42,-1.45),2.3);
   orb.group.scale.setScalar(0.6);orb.grow=1;
   celebrations.push({orb:orb,t:2.1});
@@ -3297,14 +3381,14 @@ function celebrateAurora(){
   burst(orb.basePos.clone(),0x4ae07a);burst(orb.basePos.clone(),0x6a7aff);
   [523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,0.7,'sine',0.11,i*0.13);});
   setMessage('Congratulations! All eight colour lightsabers — the Aurora Lightsaber is yours!');
-  updateCounter();renderTray();setSelected(orb);saveGame();
+  updateCounter();renderTray();setSelected(orb);if(!isDemo())saveGame();
   return orb;
 }
 function maybeAuroraUnlock(){
   if(isCreative())return null;
-  if(discovered.indexOf('Aurora Lightsaber')!==-1)return null;
+  if(modeDiscovered().indexOf('Aurora Lightsaber')!==-1)return null;
   for(var i=0;i<COLOR_SABERS.length;i++){
-    if(discovered.indexOf(COLOR_SABERS[i])===-1)return null;
+    if(modeDiscovered().indexOf(COLOR_SABERS[i])===-1)return null;
   }
   return celebrateAurora();
 }
@@ -3355,8 +3439,8 @@ function undoCombine(){
   });
   sndCopy();
   setMessage('Undone — '+last.ingredients.map(function(i){return i.name;}).join(' + ')+
-    ' back on the bench.'+(discovered.indexOf(last.resultName)!==-1
-    ? ' '+last.resultName+' stays in your collection.'
+    ' back on the bench.'+(modeDiscovered().indexOf(last.resultName)!==-1
+    ? ' '+last.resultName+' stays in your '+(isDemo()?'demo collection.':'collection.')
     : isCreative()?' Creative — Free Play progress unchanged.':''));
   if(restored.length)setSelected(restored[0]);
   return true;
@@ -3464,8 +3548,8 @@ function breakOrb(orb,posA,posB,sizeOpt){
   buzzBoth(0.9,90);setTimeout(function(){buzzBoth(0.6,70);},110);
   setSelected(a);
   setMessage('Broke '+name+' into '+pair[0]+' + '+pair[1]+'. '+
-    (discovered.indexOf(name)!==-1
-      ? name+' stays in your collection.'
+    (modeDiscovered().indexOf(name)!==-1
+      ? name+' stays in your '+(isDemo()?'demo collection.':'collection.')
       : isCreative()
         ? 'Creative test — '+name+' is not in your Free Play collection yet.'
         : name+' stays in your collection.'));
@@ -5703,12 +5787,15 @@ function igniteTorch(unlit,source){
   unlit.grabbedBy=null;
   removeOrb(unlit);
   recordCombine([spec],lit);
-  if(!isCreative()&&discovered.indexOf('Lit Torch')===-1){
-    discovered.push('Lit Torch');addToList('Lit Torch');
-    if(!discoveryRecipes['Lit Torch'])
-      discoveryRecipes['Lit Torch']=['Lit Torch','Torch'];
-    if(typeof netBroadcastDiscover==='function')netBroadcastDiscover('Lit Torch');
-    updateCounter();renderTray();saveGame();
+  if(!isCreative()&&modeDiscovered().indexOf('Lit Torch')===-1){
+    modeDiscovered().push('Lit Torch');addToList('Lit Torch');
+    if(!isDemo()){
+      if(!discoveryRecipes['Lit Torch'])
+        discoveryRecipes['Lit Torch']=['Lit Torch','Torch'];
+      if(typeof netBroadcastDiscover==='function')netBroadcastDiscover('Lit Torch');
+      saveGame();
+    }
+    updateCounter();renderTray();
   }
   burst(lit.basePos.clone(),0xff9a3d);burst(lit.basePos.clone(),0xffe14a);
   sndCombine('Lit Torch');buzzBoth(0.85,140);
@@ -5762,22 +5849,26 @@ function combineOrbs(a,b){
   [a,b].forEach(function(o){clearOrbHands(o);removeOrb(o);});
   var made=spawnPlayOrb(result,mid,size);made.grow=1;
   recordCombine(specs,made);
-  /* In Creative nothing is a new discovery: no save, no shared
-     broadcast, no Aurora celebration — Free Play is untouched. */
+  /* In Creative nothing is a new discovery. In the New Game demo a
+     discovery goes to the demo list only: no save, no shared
+     broadcast — the real save is untouched either way. */
   var isNew=!isCreative()&&STARTERS.indexOf(result)===-1&&
-    discovered.indexOf(result)===-1;
+    modeDiscovered().indexOf(result)===-1;
   buzzBoth(isNew?1:0.85,isNew?220:140);   // controller buzz on combine
   if(isNew){
-    discovered.push(result);
-    if(!discoveryRecipes[result])discoveryRecipes[result]=[a.name,b.name];
+    modeDiscovered().push(result);
+    if(!isDemo()&&!discoveryRecipes[result])
+      discoveryRecipes[result]=[a.name,b.name];
     addToList(result);sndDiscover();
-    if(typeof netBroadcastDiscover==='function')netBroadcastDiscover(result);
+    if(!isDemo()&&typeof netBroadcastDiscover==='function')
+      netBroadcastDiscover(result);
     // first-discovery celebration: extra bursts in family colours
     burst(mid.clone().add(new THREE.Vector3(0,0.16,0)),ELEMENTS[result].color);
     burst(mid,0xffe14a);burst(mid,0xffffff);
     made.group.scale.setScalar(0.01);made.grow=1;
-    setMessage('New discovery! '+a.name+' + '+b.name+' = '+result);
-    saveGame();
+    setMessage('New discovery! '+a.name+' + '+b.name+' = '+result+
+      (isDemo()?' · demo only — your real save is untouched.':''));
+    if(!isDemo())saveGame();
   }else{
     sndCombine(result);
     setMessage(a.name+' + '+b.name+' = '+result+
@@ -5910,6 +6001,7 @@ function eraseOrb(orb){
   removeOrb(orb);sndErase();
   setMessage(name+' erased. '+(isCreative()&&discovered.indexOf(name)===-1
     ? 'Creative mode — your Free Play collection is unchanged.'
+    : isDemo()?'It is still in your demo collection — real save untouched.'
     : 'It is still in your collection.'));
 }
 
@@ -7689,10 +7781,12 @@ function menuButtonDefs(){
        {id:'together',label:'Play together (join a room)'}];
   return [
     {id:'exit',label:'Exit VR'},
-    {id:'modeFree',label:(isCreative()?'':'✓ ')+'Free Play',
-     half:0,active:!isCreative()},
+    {id:'modeFree',label:(playMode==='free'?'✓ ':'')+'Free Play',
+     half:0,active:playMode==='free'},
     {id:'modeCreative',label:(isCreative()?'✓ ':'')+'Creative (all 162)',
-     half:1,active:isCreative()}].concat(roomButtons).concat([
+     half:1,active:isCreative()},
+    {id:'modeDemo',label:(isDemo()?'✓ Restart New Game (demo)':'New Game (demo) — 4 starters'),
+     active:isDemo()}].concat(roomButtons).concat([
     {id:'avatar',label:'My avatar look'},
     {id:'reset',label:'Reset bench'},
     {id:'clear',label:'Clear bench'},
@@ -7913,6 +8007,7 @@ function activateMenu(id){
   }
   if(id==='modeFree'){setPlayMode('free');drawMenu();return;}
   if(id==='modeCreative'){setPlayMode('creative');drawMenu();return;}
+  if(id==='modeDemo'){setPlayMode('demo');drawMenu();return;}
   if(id==='together'){menuView='together';drawMenu();return;}
   if(id==='hostRoomMain'){
     /* host right here inside VR, then show the room panel: big code,
@@ -8418,6 +8513,7 @@ function netBroadcastRemove(orb){
   netSend({t:'remove',id:orb.netId});
 }
 function netBroadcastDiscover(name){
+  if(isDemo())return;   // demo discoveries never leave the demo
   if(!netConnected||netApplying>0)return;
   netSend({t:'discover',name:name,from:netMyName()});
 }
@@ -8462,14 +8558,14 @@ function netApplyMove(sp){
 var netAuroraTimer=null;
 function netMergeDiscoveries(list,fromName,announce){
   if(!Array.isArray(list))return;
-  if(isCreative()){
-    /* Creative never merges into real progress — not even a
+  if(isCreative()||isDemo()){
+    /* Creative/demo never merge into real progress — not even a
        partner's genuine discoveries. The shared bench still syncs. */
     var freshNames=list.filter(function(name){
       return validDiscovery(name)&&discovered.indexOf(name)===-1;});
     if(freshNames.length&&announce){
       setMessage((fromName||'Your partner')+' discovered '+freshNames.join(', ')+
-        ' — not added to your Free Play progress while you are in Creative mode.');
+        ' — not added to your Free Play progress while you are in '+(isDemo()?'the New Game demo.':'Creative mode.'));
     }
     return;
   }
@@ -9160,9 +9256,19 @@ function clearPlayOrbs(){
 }
 function clearBench(){
   clearPlayOrbs();
-  setMessage('Bench cleared. Your discoveries are safe in My Elements.');
+  setMessage(isDemo()
+    ? 'Bench cleared. Your demo discoveries are safe in My Elements — real save untouched.'
+    : 'Bench cleared. Your discoveries are safe in My Elements.');
 }
 function resetBench(){
+  if(isDemo()){
+    scrollOffset=0;layoutList();updateCounter();renderTray();
+    startDemoBench();
+    setMessage('Demo bench reset — the four starters float at the compass '+
+      'points again: Fire north, Wind east, Water south, Earth west. '+
+      'Demo discoveries kept; real save untouched.');
+    return;
+  }
   clearPlayOrbs();
   combineHistory=[];
   scrollOffset=0;layoutList();updateCounter();renderTray();
@@ -9204,7 +9310,11 @@ function initGreenhouse(){
 document.getElementById('resetBtn').addEventListener('click',function(){ensureAudio();resetBench();});
 document.getElementById('modeBtn').addEventListener('click',function(){
   ensureAudio();sndPick();
-  setPlayMode(isCreative()?'free':'creative');
+  setPlayMode(isCreative()||isDemo()?'free':'creative');
+});
+document.getElementById('demoBtn').addEventListener('click',function(){
+  ensureAudio();sndPick();
+  setPlayMode('demo');   // in demo already: restarts the fresh start
 });
 document.getElementById('undoBtn').addEventListener('click',function(){ensureAudio();undoCombine();});
 var soundBtn=document.getElementById('soundBtn');
