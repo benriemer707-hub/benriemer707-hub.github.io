@@ -134,7 +134,7 @@
   <p><strong>Break:</strong> manually bring an element <strong>into hand range</strong>, grip it with <strong>both hands right on it</strong>, then <strong>pull your hands apart</strong>. It stays where you grabbed it — nothing auto-pulls it to your hands — and visibly stretches, then breaks into the two ingredients it was first discovered from after a short, reachable pull. The stretch shell shows the pull while you pull. Pointing at it from a distance and squeezing resizes instead; while both hands are on it, pulling does <strong>not</strong> resize it, and releasing either grip cancels and leaves it whole. Fire, Water, Earth and Wind are base elements and never break; breaking never un-discovers anything.</p>
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
   <p><strong>All 162 elements</strong> from Eden Element are here, with all 165 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up — including when both are manifested in 3D: touch the lit flame to the plain torch and it catches fire in place, staying manifested exactly where it was. A manifested <strong>Mirror</strong> is a real working mirror, just like the framed one by the door. <strong>Free Play discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
-  <p><strong>Play together:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap Play together on their page, type the code, Join, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Play together</strong>, tap <strong>Host a room</strong>, and send the invite message. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-letter code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room.</p>
+  <p><strong>Play together:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap Play together on their page, type the code, Join, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Play together</strong>, tap <strong>Host a room</strong>, and send the invite message. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-letter code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room. <strong>Voice:</strong> in a room you can talk to each other — the browser asks for microphone permission when you connect (declining just turns voice off; the shared bench still works). <strong>Menu → Audio</strong> has separate <strong>Music volume</strong>, <strong>Sound volume</strong> (effects), <strong>Voice (guest) volume</strong> for how loud your partner is, and your own microphone on/mute.</p>
   <p><strong>Movable panels:</strong> grip-drag the <strong>header/frame of the menu</strong> (or My Elements / the recipe guide) to move it anywhere; while holding it, that hand's <strong>thumbstick up/down pushes it farther or pulls it closer</strong>. It stays where you leave it and turns to face you; My Elements and the guide are remembered there, and the menu always reopens in front of you. Walking while holding a panel no longer drags it along with you.</p>
   <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it — its options sit just above the elements tray, and <strong>Hide elements</strong> collapses the tray out of the way (tap <strong>Show elements</strong> to bring it back). Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
@@ -600,6 +600,9 @@ var selected=null;      // play orb selected on phone/desktop
 var soundOn=true;
 var musicOn=true;
 var musicVolume=0.5;    // 0..1
+var soundVolume=1;      // sound-effects volume 0..1 (separate from music)
+var voiceVolume=0.8;    // co-op guest voice volume 0..1
+var micOn=true;         // own microphone in co-op voice
 var sortMode='family';  // My Elements order: 'family' (sectioned) or 'az'
 var heightOffset=0;     // metres added to eye height (sitting feels standing)
 var baseEyeY=0;         // dolly y from the reference space (0 floor / 1.55 local)
@@ -682,6 +685,9 @@ function loadSave(){
   if(typeof save.soundOn==='boolean')soundOn=save.soundOn;
   if(typeof save.musicOn==='boolean')musicOn=save.musicOn;
   if(typeof save.musicVolume==='number')musicVolume=Math.min(1,Math.max(0,save.musicVolume));
+  if(typeof save.soundVolume==='number')soundVolume=Math.min(1,Math.max(0,save.soundVolume));
+  if(typeof save.voiceVolume==='number')voiceVolume=Math.min(1,Math.max(0,save.voiceVolume));
+  if(typeof save.micOn==='boolean')micOn=save.micOn;
   if(save.sortMode==='family'||save.sortMode==='az')sortMode=save.sortMode;
   // one-time move to the sectioned family layout; after that the
   // remembered sort choice above is honoured as-is
@@ -735,7 +741,8 @@ function saveGame(){
       discovered:merged,discoveryRecipes:mergedRecipes,
       favorites:favorites.slice(),recentUsed:recentUsed.slice(0,14),
       soundOn:soundOn,musicOn:musicOn,
-      musicVolume:musicVolume,sortMode:sortMode,familySectionsV2:true,
+      musicVolume:musicVolume,soundVolume:soundVolume,
+      voiceVolume:voiceVolume,micOn:micOn,sortMode:sortMode,familySectionsV2:true,
       heightOffset:heightOffset,gardenOn:gardenOn,
       listPos:listPos,guidePos:guidePos,menuPos:menuPos,starterPos:starterPos,
       avatarLook:avatarLook,
@@ -2845,6 +2852,7 @@ function setGuideExpanded(expanded){
 
 /* ---------- sound (synthesized, gentle) + generative music ---------- */
 var musicGain=null,musicTimer=null,musicStep=0;
+var sfxGain=null;   // sound-effects master (separate from music/garden/voice)
 function ensureAudio(){
   if(!audioCtx){
     try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
@@ -2853,6 +2861,9 @@ function ensureAudio(){
       musicGain.gain.value=musicOn?musicVolume*0.16:0;
       var lp=audioCtx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;
       musicGain.connect(lp);lp.connect(audioCtx.destination);
+      sfxGain=audioCtx.createGain();
+      sfxGain.gain.value=soundOn?soundVolume:0;
+      sfxGain.connect(audioCtx.destination);
     }
   }
   if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
@@ -2867,7 +2878,7 @@ function tone(freq,dur,type,gain,when){
   gn.gain.setValueAtTime(0.0001,t);
   gn.gain.exponentialRampToValueAtTime(gain||0.12,t+0.03);
   gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(gn);gn.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.05);
+  o.connect(gn);gn.connect(sfxGain||audioCtx.destination);o.start(t);o.stop(t+dur+0.05);
 }
 function sndPick(){tone(660,0.18,'sine',0.06);}
 /* Brighter first-discovery flourish: rising major arpeggio + sparkle. */
@@ -2924,7 +2935,7 @@ function ensureSwingNodes(){
   var master=audioCtx.createGain();master.gain.value=0;
   var comp=audioCtx.createDynamicsCompressor();
   comp.threshold.value=-24;comp.ratio.value=6;
-  master.connect(comp);comp.connect(audioCtx.destination);
+  master.connect(comp);comp.connect(sfxGain||audioCtx.destination);
   function osc(type,freq,gainVal,filterType,filterFreq){
     var o=audioCtx.createOscillator();o.type=type;o.frequency.value=freq;
     var f=audioCtx.createBiquadFilter();f.type=filterType||'lowpass';
@@ -3015,7 +3026,7 @@ function sndIgnite(){
     gn.gain.setValueAtTime(0.0001,t);
     gn.gain.exponentialRampToValueAtTime(i?0.03:0.075,t+0.07);
     gn.gain.exponentialRampToValueAtTime(0.0001,t+0.5);
-    o.connect(fl);fl.connect(gn);gn.connect(audioCtx.destination);
+    o.connect(fl);fl.connect(gn);gn.connect(sfxGain||audioCtx.destination);
     o.start(t);o.stop(t+0.55);
   });
 }
@@ -3029,7 +3040,7 @@ function sndRetract(){
     o.frequency.exponentialRampToValueAtTime(f*0.5,t+0.3);
     gn.gain.setValueAtTime(i?0.05:0.03,t);
     gn.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
-    o.connect(gn);gn.connect(audioCtx.destination);
+    o.connect(gn);gn.connect(sfxGain||audioCtx.destination);
     o.start(t);o.stop(t+0.4);
   });
 }
@@ -3082,6 +3093,11 @@ function startMusic(){
   if(!audioCtx||musicTimer||!musicOn)return;
   musicBar();
   musicTimer=setInterval(musicBar,6000);
+}
+function applySoundSettings(){
+  if(sfxGain&&audioCtx)
+    sfxGain.gain.setTargetAtTime(soundOn?soundVolume:0,audioCtx.currentTime,0.05);
+  saveGame();
 }
 function applyMusicSettings(){
   if(musicGain&&audioCtx){
@@ -7764,6 +7780,15 @@ function menuButtonDefs(){
     {id:'prev',label:'◀  Previous page'},{id:'next',label:'Next page  ▶'},
     {id:'back',label:'Back'}];
   if(menuView==='controls')return [{id:'back',label:'Back'}];
+  if(menuView==='audio')return [
+    {id:'music',label:'Music: '+(musicOn?'On':'Off')},
+    {id:'volume',label:'Music volume: '+Math.round(musicVolume*100)+'%  (tap to change)'},
+    {id:'sound',label:'Sound effects: '+(soundOn?'On':'Off')},
+    {id:'soundVolume',label:'Sound volume: '+Math.round(soundVolume*100)+'%  (tap to change)'},
+    {id:'garden',label:'Garden sounds: '+(gardenOn?'On':'Off')},
+    {id:'voiceVolume',label:'Voice (guest) volume: '+Math.round(voiceVolume*100)+'%  (tap to change)'},
+    {id:'mic',label:'My microphone: '+(micOn?'On':'Muted')},
+    {id:'back',label:'Back'}];
   if(menuView==='together')return netTogetherButtons();
   if(menuView==='avatar')return AVATAR_FIELDS.map(function(f){
     return {id:'av_'+f[0],label:avatarFieldLabel(f[0])};
@@ -7791,10 +7816,7 @@ function menuButtonDefs(){
     {id:'reset',label:'Reset bench'},
     {id:'clear',label:'Clear bench'},
     {id:'undo',label:'Undo last combine'},
-    {id:'sound',label:'Sound: '+(soundOn?'On':'Off')},
-    {id:'music',label:'Music: '+(musicOn?'On':'Off')},
-    {id:'volume',label:'Music volume: '+Math.round(musicVolume*100)+'%'},
-    {id:'garden',label:'Garden sounds: '+(gardenOn?'On':'Off')},
+    {id:'audio',label:'Audio — music / sound / voice volume'},
     {id:'heightBar',label:'Height −  +',heightBar:true},
     {id:'sort',label:'My Elements sort: '+(sortMode==='family'?'By family':'A–Z')},
     {id:'recipes',label:(isCreative()?'All recipes (':'Recipes discovered (')+
@@ -7844,14 +7866,14 @@ function drawMenu(){
   g.fillText(menuView==='recipes'?'Recipes':menuView==='controls'?'Controls'
     :menuView==='together'?((typeof netPhase==='function'&&
       (netPhase()==='hosting'||netPhase()==='opening'))?'Hosting a Room':'Play Together')
-    :menuView==='avatar'?'My Avatar':'Eden Element',320,88);
+    :menuView==='avatar'?'My Avatar':menuView==='audio'?'Audio':'Eden Element',320,88);
   g.strokeStyle='#c8a86a';g.lineWidth=4;
   g.beginPath();g.moveTo(70,112);g.lineTo(570,112);g.stroke();
   menuButtons=[];
   var defs=menuButtonDefs();
   /* together buttons anchor to the bottom, below the big code/status */
   var startY=menuView==='main'?124:menuView==='together'?(1084-defs.length*68)
-    :menuView==='avatar'?318:918;
+    :menuView==='avatar'?318:menuView==='audio'?250:918;
   if(menuView==='recipes'){
     var recipes=discoveredRecipes(),perPage=11;
     var pages=Math.max(1,Math.ceil(recipes.length/perPage));
@@ -7872,6 +7894,10 @@ function drawMenu(){
   }else if(menuView==='controls'){
     g.fillStyle='#4a3018';g.textAlign='left';g.font='24px Georgia, serif';
     MENU_CONTROLS.forEach(function(line,i){g.fillText(line,64,142+i*25.5);});
+  }else if(menuView==='audio'){
+    g.fillStyle='#4a3018';g.textAlign='center';g.font='italic 29px Georgia, serif';
+    g.fillText('Music, sound effects and your',320,168);
+    g.fillText("partner's voice — each its own volume.",320,208);
   }else if(menuView==='together'){
     netDrawTogether(g);
   }else if(menuView==='avatar'){
@@ -7982,8 +8008,24 @@ function activateMenu(id){
   if(id==='reset'){resetBench();toggleMenu(false);return;}
   if(id==='clear'){clearBench();toggleMenu(false);return;}
   if(id==='undo'){undoCombine();drawMenu();return;}
+  if(id==='audio'){menuView='audio';drawMenu();return;}
   if(id==='sound'){
-    soundOn=!soundOn;syncSoundButton();saveGame();drawMenu();return;
+    soundOn=!soundOn;syncSoundButton();applySoundSettings();drawMenu();return;
+  }
+  if(id==='soundVolume'){
+    soundVolume=soundVolume>=0.99?0:Math.round((soundVolume+0.25)*100)/100;
+    if(soundVolume>0)soundOn=true;
+    ensureAudio();syncSoundButton();applySoundSettings();sndPick();drawMenu();return;
+  }
+  if(id==='voiceVolume'){
+    voiceVolume=voiceVolume>=0.99?0:Math.round((voiceVolume+0.25)*100)/100;
+    applyVoiceSettings();drawMenu();return;
+  }
+  if(id==='mic'){
+    micOn=!micOn;applyVoiceSettings();
+    setMessage(micOn?'Microphone on — your co-op partner can hear you.'
+      :'Microphone muted — your partner cannot hear you.');
+    drawMenu();return;
   }
   if(id==='music'){
     musicOn=!musicOn;applyMusicSettings();syncMusicButton();drawMenu();return;
@@ -8676,6 +8718,87 @@ function netSendPresence(){
   });
   netSend({t:'presence',name:netMyName(),look:avatarLook,head:head,hands:hands});
 }
+/* Co-op voice: a PeerJS media call alongside the data connection.
+   The guest calls the host once the data link opens; the host
+   answers. The microphone is only requested inside a room, and
+   declining it (or no mic) leaves the shared bench fully working.
+   Voice (guest) volume sets how loud your partner plays back;
+   My microphone mutes your own mic track. */
+var netVoiceCall=null,netVoiceStream=null,netVoiceAudio=null;
+var netVoiceStarting=false,netVoiceWarned=false;
+function applyVoiceSettings(){
+  if(netVoiceAudio)netVoiceAudio.volume=voiceVolume;
+  if(netVoiceStream)netVoiceStream.getAudioTracks().forEach(function(t){
+    t.enabled=micOn;});
+  saveGame();
+}
+function netVoicePlayRemote(stream){
+  if(!netVoiceAudio){
+    netVoiceAudio=document.createElement('audio');
+    netVoiceAudio.autoplay=true;netVoiceAudio.playsInline=true;
+  }
+  netVoiceAudio.srcObject=stream;
+  netVoiceAudio.volume=voiceVolume;
+  var pr=netVoiceAudio.play();
+  if(pr&&pr.catch)pr.catch(function(){});
+}
+function netVoiceBindCall(call){
+  if(netVoiceCall&&netVoiceCall!==call){try{netVoiceCall.close();}catch(e){}}
+  netVoiceCall=call;
+  call.on('stream',netVoicePlayRemote);
+  call.on('close',function(){if(netVoiceCall===call)netVoiceCall=null;});
+  call.on('error',function(){if(netVoiceCall===call)netVoiceCall=null;});
+}
+function netVoiceGetMic(cb){
+  if(netVoiceStream){cb(netVoiceStream);return;}
+  if(netVoiceStarting)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    if(!netVoiceWarned){netVoiceWarned=true;
+      setMessage('Voice chat is not available in this browser — the shared bench still works.');}
+    cb(null);return;
+  }
+  netVoiceStarting=true;
+  navigator.mediaDevices.getUserMedia({audio:{
+      echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+    .then(function(stream){
+      netVoiceStarting=false;netVoiceStream=stream;
+      stream.getAudioTracks().forEach(function(t){t.enabled=micOn;});
+      cb(stream);
+    })
+    .catch(function(){
+      netVoiceStarting=false;
+      if(!netVoiceWarned){netVoiceWarned=true;
+        setMessage('Microphone off or declined — voice chat is off, '+
+          'but the shared bench still works.');}
+      cb(null);
+    });
+}
+/* Guest side: call the host for voice once connected. */
+function netVoiceStartGuest(){
+  if(netRole!=='guest'||!netPeer||netVoiceCall)return;
+  netVoiceGetMic(function(stream){
+    if(!stream||netRole!=='guest'||!netPeer||!netConnected)return;
+    try{netVoiceBindCall(netPeer.call(netPeerId(netRoomCode),stream));}
+    catch(e){}
+  });
+}
+/* Host side: answer the guest's voice call. */
+function netVoiceAnswer(call){
+  netVoiceGetMic(function(stream){
+    try{call.answer(stream||undefined);}catch(e){return;}
+    netVoiceBindCall(call);
+  });
+}
+function netStopVoice(){
+  if(netVoiceCall){try{netVoiceCall.close();}catch(e){}netVoiceCall=null;}
+  if(netVoiceStream){
+    netVoiceStream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});
+    netVoiceStream=null;
+  }
+  if(netVoiceAudio){try{netVoiceAudio.pause();}catch(e){}
+    netVoiceAudio.srcObject=null;}
+  netVoiceStarting=false;netVoiceWarned=false;
+}
 function netHandleData(data){
   if(!data||typeof data.t!=='string')return;
   if(data.t==='hello'){
@@ -8708,7 +8831,7 @@ function netHandleData(data){
   else if(data.t==='full')netSetStatus('That room already has two gardeners in it.',true);
 }
 function netOnPeerGone(text){
-  netConnected=false;netConn=null;netHideAvatar();
+  netConnected=false;netConn=null;netHideAvatar();netStopVoice();
   if(netRole==='guest')netFailed=true;   // offer join-again / host buttons
   var stillHosting=netRole==='host'&&netPeer;
   netSetStatus(text+(stillHosting?
@@ -8724,6 +8847,7 @@ function netSetupConn(conn,role){
     dolly.position.x=role==='host'?-0.55:0.55;clampPlayer();
     netSend({t:'hello',name:netMyName(),look:avatarLook,discovered:discovered.slice()});
     netSendPresence();
+    if(role==='guest')netVoiceStartGuest();
     netSetStatus(netInVr()
       ? 'You are in together in room '+netRoomCode+' — look beside you at the bench!'
       : 'You are in together in room '+netRoomCode+'! Now tap Enter VR — look beside you at the bench.',true);
@@ -8779,6 +8903,7 @@ function netUpdateUrl(){
   }catch(e){}
 }
 function netTeardown(silent){
+  netStopVoice();
   clearTimeout(netJoinTimer);clearTimeout(netRetryTimer);netRetryTimer=null;
   if(netConn){try{netConn.close();}catch(e){}netConn=null;}
   if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
@@ -8805,6 +8930,7 @@ function netHostRoom(codeOpt){
           ?'Tell your friend this code — waiting for them…'
           :'Send the invite, then tap Enter VR');
     });
+    netPeer.on('call',function(call){netVoiceAnswer(call);});
     netPeer.on('connection',function(conn){
       if(netConn&&netConn.open){
         conn.on('open',function(){try{conn.send({t:'full'});conn.close();}catch(e){}});
@@ -9323,7 +9449,7 @@ function syncSoundButton(){
   soundBtn.setAttribute('aria-pressed',String(soundOn));
 }
 soundBtn.addEventListener('click',function(){
-  soundOn=!soundOn;syncSoundButton();saveGame();
+  soundOn=!soundOn;syncSoundButton();applySoundSettings();
   if(soundOn){ensureAudio();sndPick();}
 });
 var musicBtn=document.getElementById('musicBtn');
