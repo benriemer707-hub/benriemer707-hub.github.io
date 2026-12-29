@@ -50,7 +50,14 @@
   #together .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
   #together input{font-family:inherit;font-size:16px;border-radius:999px;border:1px solid rgba(220,245,205,.6);background:rgba(255,255,255,.94);color:#24351f;padding:9px 14px;min-height:44px;min-width:0}
   #together #nameInput{flex:1 1 150px}
-  #together #roomInput{flex:1 1 110px;text-transform:uppercase;letter-spacing:.18em;text-align:center;font-weight:700}
+  #together #roomInput{flex:1 1 150px;text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:700;font-size:24px;padding:12px 10px 12px 20px;border:3px dashed #e8a33d;background:#fff8e0;color:#24351f}
+  #together .coopBox{border:1px solid rgba(220,245,205,.45);border-radius:14px;padding:10px 12px;margin:10px 0;background:rgba(255,248,224,.08)}
+  #together .coopBox h3{margin:0 0 4px;font-size:17px}
+  #together .coopBox p{margin:4px 0;font-size:14px}
+  #together .coopLabel{display:block;font-size:14px;font-weight:700;margin:6px 0 4px}
+  #together #inviteLink{flex:1 1 180px;font-size:13px}
+  #hostBtn{background:#e8a33d;border-color:#ffe2ae;color:#3a2405;font-weight:700}
+  #joinBtn{background:#e8a33d;border-color:#ffe2ae;color:#3a2405;font-weight:700}
   #together .code{font-size:30px;font-weight:700;letter-spacing:.28em;text-align:center;background:rgba(255,240,200,.14);border:1px dashed rgba(255,233,168,.7);border-radius:12px;padding:6px 4px 6px 12px;margin:8px 0}
   #togetherStatus{font-style:italic;opacity:.96}
   #together a.btn{display:inline-flex;align-items:center;font-family:inherit;cursor:pointer;border:1px solid rgba(220,245,205,.65);background:rgba(38,74,44,.88);color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;min-height:44px;text-decoration:none}
@@ -95,7 +102,7 @@
     <button id="gardenBtn" type="button" aria-pressed="true">Garden on</button>
     <button id="undoBtn" type="button">Undo combine</button>
     <button id="resetBtn" type="button">Reset bench</button>
-    <button id="togetherBtn" type="button">Play together</button>
+    <button id="togetherBtn" type="button">Invite a friend · Join a room</button>
     <button id="helpBtn" type="button">How to play</button>
   </div>
 </header>
@@ -134,7 +141,7 @@
   <p><strong>Break:</strong> manually bring an element <strong>into hand range</strong>, grip it with <strong>both hands right on it</strong>, then <strong>pull your hands apart</strong>. It stays where you grabbed it — nothing auto-pulls it to your hands — and visibly stretches, then breaks into the two ingredients it was first discovered from after a short, reachable pull. The stretch shell shows the pull while you pull. Pointing at it from a distance and squeezing resizes instead; while both hands are on it, pulling does <strong>not</strong> resize it, and releasing either grip cancels and leaves it whole. Fire, Water, Earth and Wind are base elements and never break; breaking never un-discovers anything.</p>
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
   <p><strong>All 162 elements</strong> from Eden Element are here, with all 165 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up — including when both are manifested in 3D: touch the lit flame to the plain torch and it catches fire in place, staying manifested exactly where it was. A manifested <strong>Mirror</strong> is a real working mirror, just like the framed one by the door. <strong>Free Play discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
-  <p><strong>Play together:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap Play together on their page, type the code, Join, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Play together</strong>, tap <strong>Host a room</strong>, and send the invite message. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-letter code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room. <strong>Voice:</strong> in a room you can talk to each other — the browser asks for microphone permission when you connect (declining just turns voice off; the shared bench still works). <strong>Menu → Audio</strong> has separate <strong>Music volume</strong>, <strong>Sound volume</strong> (effects), <strong>Voice (guest) volume</strong> for how loud your partner is, and your own microphone on/mute.</p>
+  <p><strong>Play together:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap <strong>Invite a friend · Join a room</strong> on their page, type the code in the big code box, tap <strong>Join this room</strong>, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Invite a friend · Join a room</strong>, tap <strong>Host a room — get code + invite link</strong>, and send your friend the code or the invite link shown there. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-letter code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room. <strong>Voice:</strong> in a room you can talk to each other — the browser asks for microphone permission when you connect (declining just turns voice off; the shared bench still works). <strong>Menu → Audio</strong> has separate <strong>Music volume</strong>, <strong>Sound volume</strong> (effects), <strong>Voice (guest) volume</strong> for how loud your partner is, and your own microphone on/mute.</p>
   <p><strong>Movable panels:</strong> grip-drag the <strong>header/frame of the menu</strong> (or My Elements / the recipe guide) to move it anywhere; while holding it, that hand's <strong>thumbstick up/down pushes it farther or pulls it closer</strong>. It stays where you leave it and turns to face you; My Elements and the guide are remembered there, and the menu always reopens in front of you. Walking while holding a panel no longer drags it along with you.</p>
   <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it — its options sit just above the elements tray, and <strong>Hide elements</strong> collapses the tray out of the way (tap <strong>Show elements</strong> to bring it back). Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
@@ -144,25 +151,36 @@
   <div id="tray"></div>
 </footer>
 
-<section id="together" aria-label="Play together">
-  <h2>Play together in one greenhouse</h2>
-  <p><strong>No account, no login, nothing to install</strong> — for either of you.</p>
-  <ol class="steps">
-    <li>One of you taps <strong>Host a room</strong> and sends the invite — or hosts from <strong>inside VR</strong> (menu → Host a room) and reads the big code to the other.</li>
-    <li>Your friend just <strong>opens the invite link</strong> — joining is automatic. If they open it on their phone, <strong>Open this room on my Quest</strong> sends it to their headset.</li>
-    <li>You both tap <strong>Enter VR</strong>. That's it — same greenhouse, shared bench and discoveries, each other's avatar beside you.</li>
-  </ol>
+<section id="together" aria-label="Invite a friend or join a room">
+  <h2>Invite a friend — or join their room</h2>
+  <p><strong>No account, no login, nothing to install</strong> — for either of you. One person hosts, the other joins with the code or the invite link, then you both tap <strong>Enter VR</strong>.</p>
   <div class="row"><input id="nameInput" type="text" maxlength="16" placeholder="Your name (optional, remembered)" aria-label="Your name"></div>
-  <div class="row">
-    <button id="hostBtn" type="button">Host a room</button>
-    <input id="roomInput" type="text" maxlength="6" placeholder="CODE" aria-label="Room code">
-    <button id="joinBtn" type="button">Join</button>
+  <div class="coopBox">
+    <h3>Host a room (invite a friend)</h3>
+    <p>Tap Host and you get a <strong>room code</strong> and an <strong>invite link</strong> to send your friend.</p>
+    <div class="row"><button id="hostBtn" type="button">Host a room — get code + invite link</button></div>
+    <div id="inviteBox" style="display:none">
+      <span class="coopLabel">Your room code — tell your friend:</span>
+      <div class="code" id="roomCode"></div>
+      <span class="coopLabel">Invite link — send this to your friend:</span>
+      <div class="row"><input id="inviteLink" type="text" readonly aria-label="Invite link"></div>
+      <div class="row">
+        <button id="copyInviteBtn" type="button">Copy invite link + message</button>
+        <a id="questInviteBtn" class="btn" target="_blank" rel="noopener">Open this room on my Quest</a>
+      </div>
+    </div>
   </div>
-  <div class="code" id="roomCode" style="display:none"></div>
+  <div class="coopBox">
+    <h3>Join a friend's room</h3>
+    <label class="coopLabel" for="roomInput">Enter their 6-letter room code:</label>
+    <div class="row">
+      <input id="roomInput" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" aria-label="Enter the 6-letter room code">
+      <button id="joinBtn" type="button">Join this room</button>
+    </div>
+    <p>Or just open the invite link they sent you — joining is automatic.</p>
+  </div>
   <p id="togetherStatus">Not in a room — single-player works as always.</p>
   <div class="row">
-    <button id="copyInviteBtn" type="button" style="display:none">Copy invite message</button>
-    <a id="questInviteBtn" class="btn" style="display:none" target="_blank" rel="noopener">Open this room on my Quest</a>
     <button id="leaveBtn" type="button" style="display:none">Leave room</button>
   </div>
   <h2 style="margin-top:12px">My avatar look</h2>
@@ -7802,8 +7820,8 @@ function menuButtonDefs(){
   var roomButtons=roomBusy
     ? [{id:'together',label:netMenuLabel(),primary:true}]
     : [{id:'hostRoomMain',label:(typeof netRoomCode!=='undefined'&&netRoomCode)
-         ?'Host room '+netRoomCode:'Host a room',primary:true},
-       {id:'together',label:'Play together (join a room)'}];
+         ?'Host room '+netRoomCode+' — show code':'Host a room — get a code',primary:true},
+       {id:'together',label:"Join a friend's room / invite"}];
   return [
     {id:'exit',label:'Exit VR'},
     {id:'modeFree',label:(playMode==='free'?'✓ ':'')+'Free Play',
@@ -7865,7 +7883,7 @@ function drawMenu(){
   g.fillStyle='#4a3018';g.textAlign='center';g.font='600 54px Georgia, serif';
   g.fillText(menuView==='recipes'?'Recipes':menuView==='controls'?'Controls'
     :menuView==='together'?((typeof netPhase==='function'&&
-      (netPhase()==='hosting'||netPhase()==='opening'))?'Hosting a Room':'Play Together')
+      (netPhase()==='hosting'||netPhase()==='opening'))?'Hosting — Your Code':'Invite a Friend')
     :menuView==='avatar'?'My Avatar':menuView==='audio'?'Audio':'Eden Element',320,88);
   g.strokeStyle='#c8a86a';g.lineWidth=4;
   g.beginPath();g.moveTo(70,112);g.lineTo(570,112);g.stroke();
@@ -8402,27 +8420,31 @@ function netSetStatus(text,announce){
   netStatusText=text;
   var st=document.getElementById('togetherStatus');if(st)st.textContent=text;
   var codeEl=document.getElementById('roomCode');
-  if(codeEl){codeEl.style.display=netRoomCode?'block':'none';codeEl.textContent=netRoomCode;}
-  var cp=document.getElementById('copyInviteBtn');if(cp)cp.style.display=netRoomCode?'':'none';
+  if(codeEl)codeEl.textContent=netRoomCode;
+  var inviteBox=document.getElementById('inviteBox');
+  var showInvite=!!(netRoomCode&&netRole==='host');
+  if(inviteBox)inviteBox.style.display=showInvite?'block':'none';
+  var linkEl=document.getElementById('inviteLink');
+  if(linkEl&&showInvite)linkEl.value=netInviteLink();
   var qb=document.getElementById('questInviteBtn');
-  if(qb){qb.style.display=netRoomCode?'':'none';if(netRoomCode)qb.href=netQuestLink();}
+  if(qb&&showInvite)qb.href=netQuestLink();
   var vr=document.getElementById('enterVr');
   if(vr)vr.classList.toggle('readyPulse',!!netConnected);
   var lv=document.getElementById('leaveBtn');if(lv)lv.style.display=(netPeer||netConn)?'':'none';
   var inp=document.getElementById('roomInput');
-  if(inp&&netRoomCode&&document.activeElement!==inp)inp.value=netRoomCode;
+  if(inp&&netRoomCode&&netRole==='guest'&&document.activeElement!==inp)inp.value=netRoomCode;
   if(announce)setMessage(text);
   if(typeof menuOpen!=='undefined'&&menuOpen)drawMenu();
 }
 function netMenuLabel(){
   var phase=netPhase();
   if(phase==='connected')
-    return 'Play together: '+(netRemoteName||'friend')+' here ✓';
+    return 'Together: '+(netRemoteName||'friend')+' here ✓';
   if(phase==='hosting')return 'Hosting room '+netRoomCode+' — waiting…';
   if(phase==='opening')return 'Opening room '+netRoomCode+'…';
   if(phase==='joining')return 'Joining room '+netRoomCode+'…';
-  if(netRoomCode)return 'Play together: room '+netRoomCode;
-  return 'Play together (host / join)';
+  if(netRoomCode)return 'Invite / join: room '+netRoomCode;
+  return 'Invite a friend · Join a room';
 }
 function netTogetherButtons(){
   var btns=[],phase=netPhase();
@@ -8433,7 +8455,7 @@ function netTogetherButtons(){
     btns.push({id:'leaveRoom',label:'Leave room'});
   }else{
     btns.push({id:'hostRoom',primary:true,
-      label:netRoomCode?'Host room '+netRoomCode:'Host a new room'});
+      label:netRoomCode?'Host room '+netRoomCode+' — show code':'Host a new room — get a code'});
     var joinCode=netCleanCode((document.getElementById('roomInput')||{}).value)||netRoomCode;
     if(joinCode&&(netFailed||netRole!=='host'))
       btns.push({id:'joinRoom',label:'Join room '+joinCode+
@@ -8484,7 +8506,7 @@ function netDrawTogether(g){
     y=436;
   }else{
     g.font='700 40px Georgia, serif';g.fillStyle='#2e5a34';
-    g.fillText('Host a room right here',320,196);
+    g.fillText('Invite a friend',320,196);
     g.font='31px Georgia, serif';g.fillStyle='#4a3018';
     g.fillText('Tap Host a new room below —',320,252);
     g.fillText('your code appears big on this panel.',320,294);
@@ -8494,11 +8516,11 @@ function netDrawTogether(g){
   y=netWrap(g,netStatusText,72,y,496,38);
   g.font='italic 26px Georgia, serif';g.fillStyle='#7a5a34';
   if(phase==='hosting'||phase==='opening'){
-    y=netWrap(g,'Tell your friend the code: on their page they tap Play together, type it, Join, then Enter VR. No login for anyone. You can close this menu and keep building — you will be told here the moment they arrive.',72,y+12,496,34);
+    y=netWrap(g,'Tell your friend this code (or send the invite link from the Invite a friend panel on phone/computer): on their page they tap Invite a friend · Join a room, type the code in the big box, tap Join this room, then Enter VR. No login for anyone. You can close this menu and keep building — you will be told here the moment they arrive.',72,y+12,496,34);
   }else if(phase==='connected'){
     y=netWrap(g,'Look beside you at the bench. Bench, discoveries, heads and hands are shared; discoveries save on both headsets.',72,y+12,496,34);
   }else if(phase==='idle'){
-    y=netWrap(g,'No login for anyone. Your friend types the code (or opens an invite link) and joins automatically. Bench, discoveries, heads and hands are shared.',72,y+12,496,34);
+    y=netWrap(g,'No login for anyone. Host to get a code + invite link for your friend, or join their room with their code on the Invite a friend panel. Bench, discoveries, heads and hands are shared.',72,y+12,496,34);
   }
   var btnTop=1084-netTogetherButtons().length*68;
   if(y+96<btnTop){
@@ -8924,7 +8946,7 @@ function netHostRoom(codeOpt){
       netPeerOpen=true;netFailed=false;
       netSetStatus(netInVr()
         ? 'You are hosting room '+code+' from inside VR. Tell your friend the code — they tap Play together, type it, Join, then Enter VR. Waiting for them…'
-        : 'Hosting room '+code+' — copy the invite message and send it, then tap Enter VR. Your friend just opens the link; no login. Waiting for them…',true);
+        : 'Hosting room '+code+' — your code and invite link are in the panel above: send either to your friend, then tap Enter VR. They just open the link (or type the code); no login. Waiting for them…',true);
       if(!(menuOpen&&menuView==='together'))
         showToast('Hosting room '+code,netInVr()
           ?'Tell your friend this code — waiting for them…'
@@ -8948,7 +8970,7 @@ function netJoinRoom(codeOpt,isRetry){
   var inp=document.getElementById('roomInput');
   var code=netCleanCode(codeOpt||(inp&&inp.value)||netRoomCode||netParams.room);
   if(code.length<4){
-    netSetStatus('Type the 6-letter room code first (or open the invite link), then Join.',true);
+    netSetStatus('Type the 6-letter room code in the big code box first (or open the invite link), then tap Join this room.',true);
     return;
   }
   netTeardown(true);
