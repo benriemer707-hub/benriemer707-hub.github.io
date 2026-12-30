@@ -154,7 +154,7 @@
   <p><strong>Break:</strong> manually bring an element <strong>into hand range</strong>, grip it with <strong>both hands right on it</strong>, then <strong>pull your hands apart</strong>. It stays where you grabbed it — nothing auto-pulls it to your hands — and visibly stretches, then breaks into the two ingredients it was first discovered from after a short, reachable pull. The stretch shell shows the pull while you pull. Pointing at it from a distance and squeezing resizes instead; while both hands are on it, pulling does <strong>not</strong> resize it, and releasing either grip cancels and leaves it whole. Fire, Water, Earth and Wind are base elements and never break; breaking never un-discovers anything.</p>
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
   <p><strong>All 162 elements</strong> from Eden Element are here, with all 165 combinations and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up — including when both are manifested in 3D: touch the lit flame to the plain torch and it catches fire in place, staying manifested exactly where it was. A manifested <strong>Mirror</strong> is a real working mirror, just like the framed one by the door. <strong>Free Play discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
-  <p><strong>Invite a friend / join a room:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap <strong>Invite a friend · Join a room</strong> on their page, type the code in the big code box, tap <strong>Join this room</strong>, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Invite a friend · Join a room</strong>, tap <strong>Host a room — get code + invite link</strong>, and send your friend the code or the invite link shown there. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-character code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, but strict NAT/firewalls may block some pairs because there is no TURN relay — same Wi-Fi or a hotspot usually fixes it. Single-player is unchanged when you are not in a room. <strong>Voice:</strong> in a room you can talk to each other — the browser asks for microphone permission when you connect (declining just turns voice off; the shared bench still works). <strong>Menu → Audio</strong> has separate <strong>Music volume</strong>, <strong>Sound volume</strong> (effects), <strong>Voice (guest) volume</strong> for how loud your partner is, and your own microphone on/mute.</p>
+  <p><strong>Invite a friend / join a room:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap <strong>Invite a friend · Join a room</strong> on their page, type the code in the big code box, tap <strong>Join this room</strong>, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Invite a friend · Join a room</strong>, tap <strong>Host a room — get code + invite link</strong>, and send your friend the code or the invite link shown there. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-character code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, and when two different Wi-Fi networks cannot reach each other directly (strict NAT/firewalls) the connection now falls back to free TURN relay servers on ports 80/443 — so different Wi-Fi should work too. <strong>Both of you need the latest page</strong> (counter reads <strong>Co-op relay v1</strong>): reload before hosting/joining. Joining retries on its own a few times and then says plainly if it could not connect, instead of spinning forever. Single-player is unchanged when you are not in a room. <strong>Voice:</strong> in a room you can talk to each other — the browser asks for microphone permission when you connect (declining just turns voice off; the shared bench still works). <strong>Menu → Audio</strong> has separate <strong>Music volume</strong>, <strong>Sound volume</strong> (effects), <strong>Voice (guest) volume</strong> for how loud your partner is, and your own microphone on/mute.</p>
   <p><strong>Movable panels:</strong> grip-drag the <strong>header/frame of the menu</strong> (or My Elements / the recipe guide) to move it anywhere; while holding it, that hand's <strong>thumbstick up/down pushes it farther or pulls it closer</strong>. It stays where you leave it and turns to face you; My Elements and the guide are remembered there, and the menu always reopens in front of you. Walking while holding a panel no longer drags it along with you.</p>
   <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it — its options sit just above the elements tray, and <strong>Hide elements</strong> collapses the tray out of the way (tap <strong>Show elements</strong> to bring it back). Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
@@ -200,7 +200,7 @@
   <h2 style="margin-top:12px">My avatar look</h2>
   <p>Bigscreen-style choices — tap to cycle and watch your avatar preview beside the bench change as you go. In VR the same preview stands beside the menu, and a framed mirror hangs beside the garden door so you can see yourself any time. Remembered here and shown to your partner.</p>
   <div class="row" id="avatarControls"></div>
-  <p style="font-size:13px;opacity:.9">Connection is peer-to-peer (PeerJS public broker for introductions only). Most home networks connect directly; strict NAT/firewalls without TURN may block some pairs — try the same Wi-Fi or a phone hotspot if joining stalls.</p>
+  <p style="font-size:13px;opacity:.9">Connection is peer-to-peer (PeerJS public broker for introductions only). Most home networks connect directly; when different Wi-Fi networks cannot reach each other, free TURN relays on ports 80/443 carry the connection instead. Both players should reload to the latest page first (counter: Co-op relay v1).</p>
 </section>
 
 <div id="error" role="alert"></div>
@@ -3266,7 +3266,7 @@ function updateCounter(){
     : 'Discovered '+known+' of '+TOTAL+' elements'+
       (known===TOTAL?' — every element found. Well done!':''))+
     ' · Fireball '+FIREBALL_MODEL_VERSION+' / Algae model '+ALGAE_MODEL_VERSION+
-    ' / Gold '+GOLD_MODEL_VERSION;
+    ' / Gold '+GOLD_MODEL_VERSION+' / Co-op relay v1';
   counterEl.textContent=currentCounter;drawPill();syncStatusCorner();
   if(typeof drawGuide==='function')drawGuide();
 }
@@ -8504,13 +8504,24 @@ function pollControllers(dt){
    The host claims the well-known peer id for the room code; the guest
    connects to it. ?room=CODE in the link joins that room, &host=1
    re-hosts it. Single-player is completely untouched when not in a
-   room. Honest limit: with no TURN relay, strict NAT/firewalls can
-   block some pairs — same Wi-Fi or a hotspot usually connects. */
+   room. Direct connections fail across some pairs of home networks
+   (strict/symmetric NAT, firewalls blocking UDP 3478 — the only port
+   PeerJS's built-in relay uses, which is how a guest on different
+   Wi-Fi sat at "still trying to reach room" forever). So both sides
+   now pass an explicit ICE config: several STUN servers plus free
+   TURN relays on ports 80/443 over UDP, TCP and TLS, which pass
+   through nearly every home router. Joining also has a real timeout:
+   a failed attempt retries fresh a few times, then stops with a
+   plain message instead of spinning. ?relay=1 forces relay-only
+   ICE (diagnostic: proves the TURN path end to end). */
 var netClientId='p'+Math.random().toString(36).slice(2,9);
 var netPeer=null,netConn=null,netRole=null,netRoomCode='',netConnected=false;
 var netRemoteName='',netApplying=0,netStatusText='Not in a room.';
 var netPresenceTimer=0,netMoveTimer=0,netLastPresenceAt=0,netJoinTimer=null;
 var netRetryTimer=null,netJoinTries=0,netHostFresh=false,netHostTries=0;
+var netWaitTries=0;      // guest waiting for host to appear (separate budget)
+var netHostConnTimer=null,netConnKind='';
+var netAttemptFailed=false;  // one failure count per attempt, however many events fire
 var netPeerOpen=false;   // broker has accepted us (hosting is really live)
 var netFailed=false;     // terminal error: offer host/join retry buttons
 var netMenuRedrawTimer=0;
@@ -8531,6 +8542,57 @@ function netGenCode(){
   return out;
 }
 function netPeerId(code){return 'eden-element-vr-'+code.toLowerCase()+'-host';}
+/* PeerJS's `config` REPLACES its defaults (it does not merge), so this
+   list re-adds the default Google STUN and PeerJS's own TURN, then adds
+   free relays that listen on web ports: Open Relay (Metered) on
+   80/443 UDP+TCP and TLS, and FreeSTUN. A network that blocks the
+   PeerJS relay's UDP 3478 can almost always reach TURN over TCP/TLS
+   443, which looks like ordinary web traffic. Both host and guest use
+   the same list — either side's relay candidate can carry the pair. */
+function netIceConfig(){
+  var cfg={iceServers:[
+    {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302',
+           'stun:stun.cloudflare.com:3478','stun:stun.relay.metered.ca:80']},
+    {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478',
+           'turn:eu-0.turn.peerjs.com:3478?transport=tcp',
+           'turn:us-0.turn.peerjs.com:3478?transport=tcp'],
+     username:'peerjs',credential:'peerjsp'},
+    {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443',
+           'turn:openrelay.metered.ca:80?transport=tcp',
+           'turn:openrelay.metered.ca:443?transport=tcp',
+           'turns:openrelay.metered.ca:443?transport=tcp'],
+     username:'openrelayproject',credential:'openrelayproject'},
+    {urls:['turn:freestun.net:3478','turn:freestun.net:3478?transport=tcp'],
+     username:'free',credential:'free'}
+  ],sdpSemantics:'unified-plan'};
+  if(netParams.relay)cfg.iceTransportPolicy='relay';
+  return cfg;
+}
+function netPeerOptions(){return {debug:0,config:netIceConfig()};}
+function netKindSuffix(){
+  return netConnKind==='relay'?' (connected via relay — different Wi-Fi is fine)'
+    :netConnKind==='direct'?' (connected directly)':'';
+}
+/* After the data channel opens, ask WebRTC which candidate pair won so
+   the status can honestly say direct vs relay. */
+function netDescribeConnection(conn){
+  try{
+    var pc=conn&&conn.peerConnection;
+    if(!pc||!pc.getStats)return;
+    pc.getStats().then(function(stats){
+      var pair=null,local=null;
+      stats.forEach(function(r){
+        if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded')pair=r;
+      });
+      if(pair)stats.forEach(function(r){if(r.id===pair.localCandidateId)local=r;});
+      if(!local||netConn!==conn||!netConnected)return;
+      netConnKind=local.candidateType==='relay'?'relay':'direct';
+      netSetStatus('You are in together in room '+netRoomCode+netKindSuffix()+
+        (netInVr()?' — look beside you at the bench!'
+                  :'! Now tap Enter VR — look beside you at the bench.'),false);
+    }).catch(function(){});
+  }catch(e){}
+}
 function netMyName(){
   var el=document.getElementById('nameInput');
   var n=(el&&el.value.trim())||playerName||netParams.name||'';
@@ -8668,7 +8730,7 @@ function netDrawTogether(g){
   var btnTop=1084-netTogetherButtons().length*68;
   if(y+96<btnTop){
     g.font='italic 24px Georgia, serif';
-    netWrap(g,'Peer-to-peer: strict NAT/firewalls may block some pairs (no TURN relay) — same Wi-Fi or a hotspot usually fixes it.',72,y+16,496,31);
+    netWrap(g,'Different Wi-Fi is fine: if a direct link is blocked, free relay servers carry the connection. Both players: reload to the latest page first (Co-op relay v1).',72,y+16,496,31);
   }
 }
 var netLibCallbacks=null;
@@ -9004,10 +9066,11 @@ function netOnPeerGone(text){
   showToast(text,stillHosting?'Still hosting room '+netRoomCode+' — waiting again…':'');
 }
 function netSetupConn(conn,role){
-  netConn=conn;netRole=role;
+  netConn=conn;netRole=role;netConnKind='';netAttemptFailed=false;
   conn.on('open',function(){
-    clearTimeout(netJoinTimer);
-    netConnected=true;netFailed=false;
+    clearTimeout(netJoinTimer);clearTimeout(netHostConnTimer);
+    netConnected=true;netFailed=false;netJoinTries=0;netWaitTries=0;
+    netDescribeConnection(conn);
     // stand side by side at the bench instead of inside each other
     dolly.position.x=role==='host'?-0.55:0.55;clampPlayer();
     netSend({t:'hello',name:netMyName(),look:avatarLook,discovered:discovered.slice()});
@@ -9018,11 +9081,84 @@ function netSetupConn(conn,role){
       : 'You are in together in room '+netRoomCode+'! Now tap Enter VR — look beside you at the bench.',true);
   });
   conn.on('data',netHandleData);
-  conn.on('close',function(){if(netConn===conn)netOnPeerGone('Connection closed.');});
+  conn.on('close',function(){
+    if(netConn!==conn)return;
+    if(!netConnected&&role==='guest'){netJoinFailed('the connection closed');return;}
+    netOnPeerGone('Connection closed.');
+  });
   conn.on('error',function(err){
+    if(netConn===conn&&!netConnected&&role==='guest'){
+      netJoinFailed('connection error');return;
+    }
     netSetStatus('Connection hiccup: '+(err&&err.message?err.message:err)+
       ' — single-player still works; try joining again.',true);
   });
+  /* ICE failing is the different-Wi-Fi/NAT case: react at once instead
+     of leaving the guest on "still trying" until a long timeout. */
+  function onIce(state){
+    if(netConn!==conn||netConnected)return;
+    if(state==='failed'||state==='closed'){
+      if(role==='guest')netJoinFailed('the direct/relay link could not be made');
+      else{
+        clearTimeout(netHostConnTimer);netConn=null;
+        try{conn.close();}catch(e){}
+        netSetStatus('Your friend\'s connection did not finish — still hosting room '+
+          netRoomCode+'. Ask them to tap Join this room again (both of you on the '+
+          'latest page: counter reads Co-op relay v1).',true);
+      }
+    }
+  }
+  if(conn.on)conn.on('iceStateChanged',onIce);
+  try{
+    if(conn.peerConnection)conn.peerConnection.addEventListener(
+      'iceconnectionstatechange',function(){
+        onIce(conn.peerConnection.iceConnectionState);});
+  }catch(e){}
+  if(role==='host'){
+    /* A guest attempt that never opens must not leave the host stuck
+       on "friend is joining" or block the guest's automatic retry. */
+    clearTimeout(netHostConnTimer);
+    netHostConnTimer=setTimeout(function(){
+      if(netConn!==conn||netConnected)return;
+      netConn=null;try{conn.close();}catch(e){}
+      netSetStatus('Your friend\'s connection did not finish — still hosting room '+
+        netRoomCode+', waiting for them to join again. (Both of you: reload to '+
+        'the latest page first — counter reads Co-op relay v1.)',true);
+    },25000);
+  }
+}
+/* One guest attempt failed (timeout / ICE failed / closed). Retry with
+   a completely fresh peer a few times, then STOP with a plain message
+   and working Join-again / Host buttons — never spin forever. */
+function netJoinFailed(reason){
+  if(netConnected||netRole!=='guest'||!netRoomCode||netAttemptFailed)return;
+  netAttemptFailed=true;
+  clearTimeout(netJoinTimer);
+  var code=netRoomCode;
+  if(netJoinTries<3){
+    netJoinTries++;
+    netSetStatus('Could not connect to room '+code+' yet ('+reason+') — '+
+      'retrying automatically, try '+(netJoinTries+1)+' of 4. '+
+      'Keep this page open; nothing to tap.',true);
+    clearTimeout(netRetryTimer);
+    netRetryTimer=setTimeout(function(){
+      netRetryTimer=null;
+      if(netRole==='guest'&&netRoomCode===code&&!netConnected)
+        netJoinRoom(code,true);
+    },2500);
+  }else{
+    netTeardown(true);
+    netRoomCode=code;netRole='guest';netFailed=true;netUpdateUrl();
+    netSetStatus('Could not connect to room '+code+' after 4 tries. '+
+      'Check: (1) the code matches your friend\'s exactly, (2) they are '+
+      'still hosting with the page open, (3) BOTH of you reloaded to the '+
+      'latest page (counter reads Co-op relay v1) — the relay fix only '+
+      'works when both sides have it. Then tap Join room '+code+' again '+
+      'below, or host a room yourself and send them your code instead. '+
+      'Single-player still works meanwhile.',true);
+    showToast('Could not connect to room '+code,
+      'Both reload to Co-op relay v1, then join again');
+  }
 }
 function netPeerError(err){
   var type=err&&err.type?err.type:'';
@@ -9035,10 +9171,12 @@ function netPeerError(err){
     netFailed=true;netPeerOpen=false;
     if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
     netSetStatus('Room '+netRoomCode+' is already being hosted — tap Join room '+netRoomCode+' to enter it instead.',true);
-  }else if(type==='peer-unavailable'&&netRole==='guest'&&netRoomCode&&netJoinTries<24&&!netRetryTimer){
+  }else if(type==='peer-unavailable'&&netRole==='guest'&&netRoomCode&&netWaitTries<24&&!netRetryTimer){
     /* Guest opened the invite before the host: wait and join on our own,
-       no tapping, no re-typing the code. ~2 minutes of retries. */
-    netJoinTries++;
+       no tapping, no re-typing the code. ~2 minutes of retries. This
+       waiting has its own budget so it cannot eat the connection
+       attempts below once the host does appear. */
+    netWaitTries++;
     netSetStatus('Waiting for your friend to open room '+netRoomCode+
       '… you will join automatically, nothing to tap. (Check the code matches theirs.)',true);
     clearTimeout(netRetryTimer);
@@ -9070,6 +9208,7 @@ function netUpdateUrl(){
 function netTeardown(silent){
   netStopVoice();
   clearTimeout(netJoinTimer);clearTimeout(netRetryTimer);netRetryTimer=null;
+  clearTimeout(netHostConnTimer);netConnKind='';
   if(netConn){try{netConn.close();}catch(e){}netConn=null;}
   if(netPeer){try{netPeer.destroy();}catch(e){}netPeer=null;}
   netConnected=false;netRole=null;netPeerOpen=false;netFailed=false;netHideAvatar();
@@ -9084,7 +9223,7 @@ function netHostRoom(codeOpt){
   netEnsurePeerLib(function(ok){
     if(!ok){netFailed=true;netSetStatus('PeerJS could not load (CDN blocked?) — play-together is unavailable here, single-player is fine. Tap Host to try again.',true);return;}
     if(netRoomCode!==code||netRole!=='host')return;
-    netPeer=new Peer(netPeerId(code),{debug:0});
+    netPeer=new Peer(netPeerId(code),netPeerOptions());
     netPeer.on('open',function(){
       netPeerOpen=true;netFailed=false;
       netSetStatus(netInVr()
@@ -9109,34 +9248,34 @@ function netHostRoom(codeOpt){
   });
 }
 function netJoinRoom(codeOpt,isRetry){
-  if(!isRetry)netJoinTries=0;
+  if(!isRetry){netJoinTries=0;netWaitTries=0;}
   var inp=document.getElementById('roomInput');
   var code=netCleanCode(codeOpt||(inp&&inp.value)||netRoomCode||netParams.room);
   if(code.length<4){
     netSetStatus('Type the 6-character room code in the big code box first (or open the invite link), then tap Join this room.',true);
     return;
   }
-  netTeardown(true);
+  netTeardown(true);netAttemptFailed=false;
   netRoomCode=code;netRole='guest';netUpdateUrl();
-  netSetStatus('Joining room '+code+'…',true);
+  netSetStatus('Joining room '+code+'… (try '+(netJoinTries+1)+' of 4 — '+
+    'direct first, relay if your Wi-Fi networks cannot reach each other)',true);
   netEnsurePeerLib(function(ok){
     if(!ok){netFailed=true;netSetStatus('PeerJS could not load (CDN blocked?) — play-together is unavailable here, single-player is fine. Tap Join to try again.',true);return;}
     if(netRoomCode!==code||netRole!=='guest')return;
-    netPeer=new Peer({debug:0});
+    netPeer=new Peer(netPeerOptions());
     netPeer.on('open',function(){
       netPeerOpen=true;
       var conn=netPeer.connect(netPeerId(code),{reliable:true,metadata:{name:netMyName()}});
       netSetupConn(conn,'guest');
       clearTimeout(netJoinTimer);
+      /* Hard per-attempt timeout. The old code stopped retrying after
+         3 tries but left "still trying to reach room" on screen with
+         nothing actually trying — that dead state is gone: every
+         timeout either starts a fresh attempt or ends plainly. */
       netJoinTimer=setTimeout(function(){
         if(netConnected||netRole!=='guest'||netRoomCode!==code)return;
-        if(netJoinTries<3){
-          netJoinTries++;
-          netSetStatus('Still connecting to room '+code+'… retrying automatically.',true);
-          netJoinRoom(code,true);
-        }else netSetStatus('Still trying to reach room '+code+
-          '… If it never connects, a strict NAT/firewall may be blocking the direct link (no TURN relay). Same Wi-Fi or a phone hotspot usually works; also make sure the host has the page open.',true);
-      },15000);
+        netJoinFailed('timed out after 18 seconds');
+      },18000);
     });
     netPeer.on('error',netPeerError);
     netPeer.on('disconnected',function(){try{netPeer.reconnect();}catch(e){}});
