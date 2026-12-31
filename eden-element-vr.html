@@ -633,7 +633,7 @@ var BOOK_MODEL_VERSION='v1';
 var BIBLE_MODEL_VERSION='v1';
 var SEA_SALT_MODEL_VERSION='v1';
 var GEODE_MODEL_VERSION='v1';
-var BUILD_MARKER='Fireball v2 / Algae model v3 / Gold v5 / Earth v1 / Wind v2 / Water v2 / Misha v2 / Prism v1 / Book v1 / Bible v1 / Sea Salt model v1 / Geode model v1 / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Clean menu v1 / Astra Gold bars v1';
+var BUILD_MARKER='Fireball v2 / Algae model v3 / Gold v5 / Earth v1 / Wind v2 / Water v2 / Misha v2 / Prism v1 / Book v1 / Bible v1 / Sea Salt model v1 / Geode model v1 / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Clean menu v1 / Astra Gold bars v1 / Still objects v1';
 var COLOR_SABERS=['Red Lightsaber','Blue Lightsaber','Green Lightsaber','Yellow Lightsaber',
   'Orange Lightsaber','Violet Lightsaber','Cyan Lightsaber','Indigo Lightsaber'];
 var BENCH={minX:-1.02,maxX:1.02,minY:1.04,maxY:1.88,minZ:-1.92,maxZ:-0.92};
@@ -8918,7 +8918,10 @@ function updateModelAnims(t,dt){
         m.scale.set(bs.x*(2-f)*0.96+bs.x*0.04,bs.y*f,bs.z*(2-f)*0.96+bs.z*0.04);
         m.rotation.z=br.z+Math.sin(t*7+amt*5)*0.06*amt;
       }else if(type==='bob'){
-        m.position.y=bp.y+Math.sin(t*2.1+orb.phase)*0.008*amt;
+        /* Still objects v1: manifested droplet/Water parts no longer
+           float up and down either — they hold their base position.
+           (Water's rising bubbles are a separate clip and still rise.) */
+        m.position.y=bp.y;
       }else if(type==='ripple'){
         var p=((t*0.55+amt*0.33)%1);
         m.scale.set(bs.x*(0.75+p*0.55),bs.y*(0.75+p*0.55),bs.z);
@@ -12704,7 +12707,9 @@ function animate(){
         if(s>=target)orb.grow=0;
       }
       if(orb.kind==='play'){
-        var bob=(orb.grabbedBy||orb.flying||orb.resting)?0:Math.sin(t*1.5+orb.phase)*0.018;
+        /* Still objects v1 (Ben, Dec 31): no idle bob/float after
+           release — an object stays exactly where it was set,
+           mid-air or resting, until it is grabbed or thrown. */
         /* label stays the same size whatever the element's size */
         if(orb.labelBase&&orb.group.scale.x>0.02){
           var ls=1/Math.max(orb.group.scale.x,0.3);
@@ -12715,7 +12720,7 @@ function animate(){
             :-(0.155*orb.size+0.055)/Math.max(orb.group.scale.x,0.02);
         }
         var shakeX=orb.shake>0?Math.sin(t*55)*0.02*orb.shake:0;
-        orb.group.position.set(orb.basePos.x+shakeX,orb.basePos.y+bob,orb.basePos.z);
+        orb.group.position.set(orb.basePos.x+shakeX,orb.basePos.y,orb.basePos.z);
         if(orb.spin&&orb.quaternion)orb.spin.quaternion.copy(orb.quaternion);
         if(orb.shake>0)orb.shake=Math.max(0,orb.shake-dt*2.2);
         /* pulse = in a hand (in VR); selected-only pulse is phone-only,
