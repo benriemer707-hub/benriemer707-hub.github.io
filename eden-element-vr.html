@@ -11,11 +11,24 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#7fb069;font-family:Georgia,'Times New Roman',serif;color:#fff}
   #scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
   .hud{position:fixed;z-index:5}
-  #top{top:0;left:0;right:0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:12px 14px;pointer-events:none;background:linear-gradient(rgba(24,48,30,.58),transparent)}
+  #top{top:0;left:0;right:0;z-index:15;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:12px 14px;pointer-events:none;background:linear-gradient(rgba(24,48,30,.58),transparent)}
   #top .title{pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.5)}
   #top h1{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:.02em;font-weight:600}
   #top p{margin:2px 0 0;font-style:italic;font-size:clamp(12px,2vw,15px);opacity:.95;max-width:560px}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+  .actions{position:relative;display:flex;justify-content:flex-end;pointer-events:auto;flex:none}
+  #menuToggle{font-weight:700;min-width:132px}
+  #optionsMenu{position:absolute;top:calc(100% + 8px);right:0;z-index:30;display:none;
+    flex-direction:column;gap:8px;width:min(300px,calc(100vw - 24px));
+    max-height:calc(100dvh - 104px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:10px;background:rgba(28,58,36,.97);border:1px solid rgba(220,245,205,.55);
+    border-radius:16px;backdrop-filter:blur(8px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+  #optionsMenu.open{display:flex}
+  #optionsMenu>button{width:100%;text-align:left}
+  #optionsMenu>#enterVr{text-align:center}
+  #blbBtn{display:flex;align-items:center;width:100%;font-family:inherit;cursor:pointer;
+    border:1px solid rgba(220,245,205,.65);background:rgba(38,74,44,.88);color:#fff;
+    border-radius:999px;padding:10px 16px;font-size:15px;min-height:44px;text-decoration:none}
+  #blbBtn:hover{background:rgba(54,102,60,.94)}
   button{font-family:inherit;cursor:pointer;border:1px solid rgba(220,245,205,.65);background:rgba(38,74,44,.88);color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;min-height:44px;backdrop-filter:blur(6px)}
   button:hover{background:rgba(54,102,60,.94)}
   button:disabled{opacity:.55;cursor:not-allowed}
@@ -32,9 +45,10 @@
     bottom:calc(var(--tray-h,118px) + 64px);width:min(320px,74vw)}
   #status #message{font-size:13px;padding:7px 11px;border-radius:11px}
   #status #counter{font-size:12px;margin:5px 0 0;padding:2px 10px}
-  #modeMenu{position:fixed;z-index:12;display:none;flex-direction:column;gap:6px;
-    background:rgba(28,58,36,.96);border:1px solid rgba(220,245,205,.5);
-    border-radius:14px;padding:8px;backdrop-filter:blur(8px);min-width:210px}
+  #modeMenu{display:none;flex-direction:column;gap:6px;
+    background:rgba(255,248,224,.08);border:1px solid rgba(220,245,205,.4);
+    border-radius:14px;padding:8px}
+  #modeMenu button{width:100%}
   #modeMenu button{text-align:left}
   #modeMenu button[aria-checked="true"]{background:#e8a33d;border-color:#ffe2ae;color:#3a2405;font-weight:700}
   #togetherClose{position:absolute;top:8px;right:8px;padding:2px 12px;min-height:36px;font-size:17px}
@@ -77,16 +91,17 @@
   #together a.btn:hover{background:rgba(54,102,60,.94)}
   #together .steps{margin:8px 0;padding-left:22px}
   #together .steps li{margin:3px 0}
-  #enterVr.readyPulse{animation:vrPulse 1.6s ease-in-out infinite}
+  #enterVr.readyPulse,#menuToggle.readyPulse{animation:vrPulse 1.6s ease-in-out infinite}
   @keyframes vrPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,163,61,.0)}50%{box-shadow:0 0 0 7px rgba(232,163,61,.45)}}
-  @media (prefers-reduced-motion:reduce){#enterVr.readyPulse{animation:none}}
+  @media (prefers-reduced-motion:reduce){#enterVr.readyPulse,#menuToggle.readyPulse{animation:none}}
   #error{position:fixed;z-index:20;inset:auto 12px 130px 12px;background:#7a1f1f;color:#fff;border-radius:12px;padding:12px;display:none;font-family:monospace;font-size:13px;white-space:pre-wrap}
   @media (max-width:640px){
     #together{top:150px;left:10px;right:10px;width:auto;max-height:calc(100dvh - 166px)}
     #top{padding:10px;flex-direction:column;gap:6px}
     #top h1{font-size:24px;white-space:nowrap}
     #top p{display:none}
-    .actions{justify-content:flex-start}
+    .actions{justify-content:flex-end;align-self:flex-end}
+    #optionsMenu{max-height:calc(100dvh - 150px)}
     .actions button{padding:8px 12px;font-size:14px}
     #enterVr{font-size:15px;padding:10px 16px}
     #status{left:10px;width:min(280px,72vw)}
@@ -107,6 +122,8 @@
     <p>“The more you discover about creation, the more you discover about its Creator.”</p>
   </div>
   <div class="actions">
+    <button id="menuToggle" type="button" aria-expanded="false" aria-controls="optionsMenu">☰ Show menu</button>
+    <div id="optionsMenu" aria-label="Options">
     <button id="enterVr" type="button">Enter VR</button>
     <button id="modeBtn" type="button" aria-pressed="false" title="Free Play uses your saved discoveries. Creative unlocks all 166 elements for testing and never changes your Free Play progress.">Mode: Free Play</button>
     <div id="modeMenu" role="menu" aria-label="Choose mode"><button id="modeFreeBtn" type="button" role="menuitemradio" aria-checked="true">✓ Free Play — your saved discoveries</button><button id="modeCreativeBtn" type="button" role="menuitemradio" aria-checked="false">Creative — all 166 unlocked</button></div>
@@ -119,6 +136,7 @@
     <button id="togetherBtn" type="button">Invite a friend · Join a room</button>
     <button id="helpBtn" type="button">How to play</button>
     <a id="blbBtn" href="https://www.blueletterbible.org/" target="_blank" rel="noopener" style="display:none">Open Blue Letter Bible ↗</a>
+    </div>
   </div>
 </header>
 
@@ -139,15 +157,15 @@
 <aside id="help" style="display:none">
   <button class="close" id="helpClose" type="button" aria-label="Close help">×</button>
   <h2>Playing in the greenhouse</h2>
-  <p><strong>On Meta Quest:</strong> open this page in the Meta Quest Browser, then tap <strong>Enter VR</strong>.</p>
+  <p><strong>On Meta Quest:</strong> open this page in the Meta Quest Browser, tap <strong>Show menu</strong> at the top right, then tap <strong>Enter VR</strong>.</p>
   <p><strong>Move around:</strong> push the <strong>left thumbstick</strong> to walk forward, back, or sideways in the direction you're facing (a very soft vignette fades in while you walk). Flick the <strong>right thumbstick</strong> left or right to snap-turn 30°. You can wander the whole greenhouse — and the <strong>garden door behind you stands open</strong>: walk out into the <strong>big yard</strong> (long stone path, raised beds, open lawn with planting spots, the stream running through it, fence all round) and back in again. Your arms are estimated Bigscreen-style from your shoulders to your hands, so your hands never float. Your hands are shown at the controllers in a natural grip, fingers curling as you squeeze — and wrapping right around the handle when you break out a saber, sword, bat, hammer or torch. The greenhouse runs long behind you now, with a proper stream flowing past the back glass. Sitting down? The menu's <strong>Height bar (− / +)</strong> raises your viewpoint so it feels like standing, and it is remembered — just tap until it feels right. The framed picture in the back gable is the <strong>Eden Element cover</strong> from the phone game — the full-color fusion artwork with the golden title.</p>
   <p><strong>Menu:</strong> press the left controller's <strong>menu (☰) button</strong> if Quest passes it through, or <strong>A</strong> (right) / <strong>X</strong> (left) — those always work. The solid floating menu has <strong>Host a room</strong> right near the top — you can host from inside VR, and your room code is shown big on the panel with waiting / joined status — plus <strong>Free Play / Creative / New Game</strong> mode buttons, Invite a friend · Join a room, Exit VR, reset or clear, undo, Audio (music/sound/voice volume), height, My Elements sorting, your discovered recipes, and the controls. It always opens <strong>right in front of you</strong>, wherever you are standing. Grip-drag its header to move it while it is open. Point and tap the trigger to choose.</p>
-  <p><strong>Free Play vs Creative:</strong> the menu's <strong>Free Play / Creative</strong> buttons (or <strong>Mode</strong> at the top, on phone/computer) switch modes. <strong>Free Play</strong> is your normal game — only the elements you have discovered. <strong>Creative</strong> unlocks <strong>all 166 elements</strong> and every recipe for testing: pull anything from the elements wall, combine and break freely, without having to make it first. Creative never adds to, overwrites, or merges into your saved discoveries — switch back to Free Play and your progress is exactly as you left it. <strong>New Game (demo)</strong> — the <strong>New Game</strong> button on phone/computer, or menu → <strong>New Game (demo)</strong> in VR — is a fresh start with <strong>only the four starters</strong>. In <strong>every mode</strong> — Free Play, Creative and New Game — the four starters float at the same compass points over the bench: <strong>Fire north</strong> (far side), <strong>Wind east</strong> (right), <strong>Water south</strong> (near side), <strong>Earth west</strong> (left). Discoveries you make in the demo live only in that demo run and are never saved or merged — your real save is not wiped or touched, and switching back to Free Play restores it exactly. Tapping New Game again restarts the demo from the four starters. The game always starts in Free Play.</p>
+  <p><strong>Free Play vs Creative:</strong> the menu's <strong>Free Play / Creative</strong> buttons (or <strong>Mode</strong> in the <strong>Show menu</strong> dropdown at the top right, on phone/computer) switch modes. <strong>Free Play</strong> is your normal game — only the elements you have discovered. <strong>Creative</strong> unlocks <strong>all 166 elements</strong> and every recipe for testing: pull anything from the elements wall, combine and break freely, without having to make it first. Creative never adds to, overwrites, or merges into your saved discoveries — switch back to Free Play and your progress is exactly as you left it. <strong>New Game (demo)</strong> — the <strong>New Game</strong> button on phone/computer, or menu → <strong>New Game (demo)</strong> in VR — is a fresh start with <strong>only the four starters</strong>. In <strong>every mode</strong> — Free Play, Creative and New Game — the four starters float at the same compass points over the bench: <strong>Fire north</strong> (far side), <strong>Wind east</strong> (right), <strong>Water south</strong> (near side), <strong>Earth west</strong> (left). Discoveries you make in the demo live only in that demo run and are never saved or merged — your real save is not wiped or touched, and switching back to Free Play restores it exactly. Tapping New Game again restarts the demo from the four starters. The game always starts in Free Play.</p>
   <p><strong>Mirror &amp; avatar preview:</strong> a framed mirror hangs <strong>behind you on the far wall, beside the garden door</strong> (right side of the door as you face it) — turn around and you will see yourself (your avatar, head and hands moving with you) reflected in it like a real mirror, along with the bench and anyone visiting. Changing your look in menu → <strong>My avatar look</strong> shows a live preview figure beside the menu as you tap each choice.</p>
   <p><strong>Pull out a copy:</strong> squeeze the <strong>grip</strong> button on an element in the left starter column — or in <strong>My Elements</strong> — and pull it out. The original stays in the column, just like the phone. <strong>Elements stay wherever you place them</strong>, anywhere in the room — on the bench, on a shelf, floating by the window.</p>
   <p><strong>My Elements:</strong> your discoveries sit in a wall of orbs grouped by family, with a <strong>★ Recent &amp; favourites</strong> row at the top — point at one and it grows with its name, and point + <strong>B / Y</strong> stars it as a favourite. Scroll with the <strong>right thumbstick</strong> up/down or grip-drag the body, sort by family or A–Z with the <strong>By family / A–Z buttons at the top of the chart itself</strong> (point + trigger), and point at the header chevron + trigger to collapse it to a slim bar (same again to reopen). <strong>Grip the header and drag</strong> to move the whole wall anywhere; it stays there and is remembered. The small <strong>recipe guide</strong> panel works the same way: it shows “Next: make …” with the ingredients, tap its header with the trigger to expand your chain, grip-drag its header to move it.</p>
   <p><strong>Hold &amp; turn:</strong> a <strong>hand grab right on it</strong> keeps it exactly where and how it is sitting — it does not snap to a grip point. A <strong>distant/pointing regrab</strong> realigns it upright facing you, so a turned-around object is readable again. Either way it then follows your hand's rotation, and when you let go it stays in that position and orientation until you grab it again. That hand's <strong>thumbstick up/down</strong> pushes it farther away or pulls it closer (lightsabers and other handle items too), and <strong>thumbstick left/right rotates it</strong> left or right, manifested or not. While holding one, everything that <strong>mixes with it glows</strong>, brighter as you bring them close. Put your hand <strong>inside an element's sphere</strong> and squeeze — a little tick tells you your hand is in it — and you grab that one.</p>
-  <p><strong>Break out into 3D (every element):</strong> grip any element at any distance and press <strong>A</strong> (right) / <strong>X</strong> (left): it <strong>breaks out of its orb into its real 3D object right where it is</strong> — a transparent droplet for Water, a deer for Animal, a lightsaber you can then grip by the handle exactly where your hand lands. <strong>Let go and it stays 3D</strong>, sitting where you leave it (set it down near the bench, a shelf or the floor and it settles solidly with a real shadow); only gripping it again and pressing A/X puts it back in the orb. Sabers hum softly while out and bend in pitch as you swing, like the films. While holding any element A/X does this instead of opening the menu; the menu opens as before when you are not holding anything. On phone/computer, select an element and tap <strong>Break out 3D</strong>. <strong>Test models (Fireball v2 / Algae model v3 / Gold v4 / Earth v1 / Wind v2 / Water v2 / Misha v2 / Prism v1):</strong> Fire breaks out as Ben's <strong>Fireball</strong> 3D model, steady (no pulsate). Algae breaks out as the <strong>Plant in Water Drop</strong> 3D model — green algae inside a glassy drop on a puddle base, turned a quarter turn left from before. Gold breaks out as Muse's code-sculpted <strong>Gold</strong> model — just three beveled gold bars stacked together, two on the bottom and one on top, no nuggets — and <strong>Metal</strong> breaks out as one clear brushed-steel bar, so you can judge them at real size in the greenhouse (in Creative, pull them from the wall; in Free Play, Light + Water makes Algae and Sun + Metal makes Gold). Earth breaks out as your <strong>Earth</strong> 3D model — a floating island of grass, soil, stone and roots — replacing the built-in island. <strong>Wind</strong> breaks out as your swirling zephyr with spring leaves — the swirls actually flow and turn, the leaf drifts on the breeze, and the zephyr is just a little transparent, and <strong>Water</strong> as your clear droplet with bubbles rising inside it — both replacing their built-ins. <strong>Time</strong> breaks out as a gold-rimmed clock showing the <strong>real local time</strong>, red second hand ticking. <strong>Ice</strong> is a cluster of translucent blue ice blocks like its picture; <strong>Tornado</strong> is a tall dark funnel twisting to a point, while <strong>Hurricane</strong> is the satellite view — a blue disc with white spiral arms and a calm eye. <strong>Hammer</strong> is a mallet with the same flat face both sides, and <strong>Man</strong> stands adult and bearded in his belted robe and sandals. Pulled-out elements carry a smaller name label; the starter board labels are unchanged. Bring an element <strong>near the bench top (or a shelf) and let go</strong> and it settles/sits on the surface; bring it right down to the surface while holding and it rests on it as you slide it.</p>
+  <p><strong>Break out into 3D (every element):</strong> grip any element at any distance and press <strong>A</strong> (right) / <strong>X</strong> (left): it <strong>breaks out of its orb into its real 3D object right where it is</strong> — a transparent droplet for Water, a deer for Animal, a lightsaber you can then grip by the handle exactly where your hand lands. <strong>Let go and it stays 3D</strong>, sitting where you leave it (set it down near the bench, a shelf or the floor and it settles solidly with a real shadow); only gripping it again and pressing A/X puts it back in the orb. Sabers hum softly while out and bend in pitch as you swing, like the films. While holding any element A/X does this instead of opening the menu; the menu opens as before when you are not holding anything. On phone/computer, select an element and tap <strong>Break out 3D</strong>. <strong>3D models:</strong> Fire breaks out as Ben's <strong>Fireball</strong> 3D model, steady (no pulsate). Algae breaks out as the <strong>Plant in Water Drop</strong> 3D model — green algae inside a glassy drop on a puddle base, turned a quarter turn left from before. Gold breaks out as Muse's code-sculpted <strong>Gold</strong> model — just three beveled gold bars stacked together, two on the bottom and one on top, no nuggets — and <strong>Metal</strong> breaks out as one clear brushed-steel bar, so you can judge them at real size in the greenhouse (in Creative, pull them from the wall; in Free Play, Light + Water makes Algae and Sun + Metal makes Gold). Earth breaks out as your <strong>Earth</strong> 3D model — a floating island of grass, soil, stone and roots — replacing the built-in island. <strong>Wind</strong> breaks out as your swirling zephyr with spring leaves — the swirls actually flow and turn, the leaf drifts on the breeze, and the zephyr is just a little transparent, and <strong>Water</strong> as your clear droplet with bubbles rising inside it — both replacing their built-ins. <strong>Time</strong> breaks out as a gold-rimmed clock showing the <strong>real local time</strong>, red second hand ticking. <strong>Ice</strong> is a cluster of translucent blue ice blocks like its picture; <strong>Tornado</strong> is a tall dark funnel twisting to a point, while <strong>Hurricane</strong> is the satellite view — a blue disc with white spiral arms and a calm eye. <strong>Hammer</strong> is a mallet with the same flat face both sides, and <strong>Man</strong> stands adult and bearded in his belted robe and sandals. Pulled-out elements carry a smaller name label; the starter board labels are unchanged. Bring an element <strong>near the bench top (or a shelf) and let go</strong> and it settles/sits on the surface; bring it right down to the surface while holding and it rests on it as you slide it.</p>
   <p><strong>Throwing:</strong> swing your hand and let go — the element flies, bounces, and <strong>lands and stays where it lands</strong> (bench, shelf or floor), with a soft shadow showing where it will come down and a thud you can feel. A gentle release still places it exactly where you leave it. Throw <strong>Echo</strong> and it flies half again as fast as other elements, straight with no gravity, ricocheting off the floor, walls and ceiling three or four times — pinging quieter each time — then fades out like an echo dying away.</p>
   <p><strong>Outside — the big yard:</strong> the garden door opens onto a much bigger yard now: a long stone path, raised beds by the door, a wide open lawn with dark soil planting circles, the stream running through it, and room to walk right down to the far fence. <strong>Seed, Tree and Swamp</strong> can go out — carry one through the door, break it out, and set it down manifested in the yard. A planted <strong>Seed grows watchably into a tree</strong>: the seed splits, a sprout unfolds, it thickens into a sapling, then a full tree with a spreading canopy over about a minute. A planted <strong>Tree</strong> starts as a sapling and grows to full size in about half a minute. Grip a planted tree's trunk to uproot and move it — replant it and it picks up growing where it left off. The Swamp spreads with its reeds and lily pads. Other elements stay in the greenhouse for now. <strong>Combine:</strong> bring a held element <strong>right up to touching</strong> a glowing partner — elements pass freely through each other while held, no buffer pushes them apart — then let go while they touch or overlap. They have to touch; there is no long-range magnetism. <strong>Manifested rule:</strong> combine <strong>two manifested</strong> elements and the result comes out <strong>manifested</strong> too; combine one manifested with one still in its orb and the result comes out in its orb. A successful combine buzzes the controllers — and making <strong>Storm</strong> crashes with a real thunderclap that rolls away. Made a mistake? <strong>Undo</strong> in the menu brings the last pair back (it also undoes a break).</p>
   <p><strong>In your hand vs free:</strong> a held element has a hint floating above it, with <strong>no circle/ring around the element itself</strong>. While you are holding something there is also <strong>no glowing circle on your hand and no ray/line pointing out of it</strong> — those only show on a free hand, for pointing. A free element just sits placed/floating where you left it.</p>
@@ -157,9 +175,9 @@
   <p><strong>Copy:</strong> hold an element with the grip and tap the <strong>trigger</strong>. <strong>Erase:</strong> hold an element and press <strong>B</strong> (right hand) or <strong>Y</strong> (left hand). Erasing only removes it from the bench, never from your collection.</p>
   <p><strong>All 166 elements</strong> from Eden Element are here, with all 169 combinations — including <strong>Bird + Sun = Misha</strong> (our cockatiel — break her out and she is Ben's own fixed 3D model of her; manifested <strong>Prism</strong> is his glass prism model too) and the same artwork as the phone game — including the eight colour lightsabers. Discover all eight and the Aurora Lightsaber unlocks in celebration (Aurora + Lightsaber makes it too), its colours rolling while you hold it. A Lit Torch lights a plain Torch without being used up — including when both are manifested in 3D: touch the lit flame to the plain torch and it catches fire in place, staying manifested exactly where it was (if only one torch is manifested, the newly lit one comes out in its orb, like any mixed combine). A manifested <strong>Mirror</strong> is a real working mirror, just like the framed one by the door. <strong>Free Play discoveries are saved</strong> on this headset/browser and restored next visit; resetting the bench never erases them. Gentle generative music and garden sounds (birds, water, breeze) play in the greenhouse — toggles and volume are in the menu.</p>
   <p><strong>Bible study table:</strong> a simple flat table with a big screen above it (twice the old size) stands against the left wall (turn left from the workbench, between the little plant shelf and the square seedling box) — <strong>grip the table</strong> (point at it or put your hand on it and squeeze) to drag it anywhere in the room; thumbstick pushes/pulls it, wrist roll turns it, and it stays where you leave it, screen and all, remembered next visit. <strong>Tree + Water = Paper, Paper + Paper = Book, Book + Spirit = Bible.</strong> Book's picture is a plain straight book with nothing on the cover; Bible's is closed — HOLY BIBLE with a gold cross under it. Break the Bible out and set it manifested on the table: it opens flat on top of the table, pages up, and the screen above lights up with <strong>the whole Bible</strong> — all 66 books, every chapter and verse, in the public-domain <strong>King James Version</strong> or <strong>World English Bible</strong> (tap <strong>KJV ⇄ WEB</strong> to switch; the text loads once, only when you first open it). Point + trigger (or tap, on phone/computer) <strong>Books</strong>, <strong>Chapters</strong> and <strong>Verses</strong> to navigate anywhere, <strong>Scroll ▲▼</strong> / Prev–Next chapter to read through, and tap any verse line to select it — then <strong>Strong’s</strong> opens that exact verse on <a href="https://www.blueletterbible.org/" target="_blank" rel="noopener">Blue Letter Bible</a> (interlinear, Strong’s numbers, lexicons, commentaries), and <strong>Blue Letter ↗</strong> opens the site itself. <em>Limit:</em> WebXR cannot embed the live website inside the greenhouse, so those open in the headset browser (leaving VR; re-enter after — your bench and discoveries stay put). Grip the Bible to lift it off the table.</p>
-  <p><strong>Invite a friend / join a room:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap <strong>Invite a friend · Join a room</strong> on their page, type the code in the big code box, tap <strong>Join this room</strong>, then Enter VR; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Invite a friend · Join a room</strong>, tap <strong>Host a room — get code + invite link</strong>, and send your friend the code or the invite link shown there. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-character code. Then you both tap Enter VR. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, and when two different Wi-Fi networks cannot reach each other directly (strict NAT/firewalls) the connection now falls back to free TURN relay servers on ports 80/443 — so different Wi-Fi should work too. <strong>Both of you need the latest page</strong> (counter reads <strong>Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1</strong>): reload before hosting/joining. Joining retries on its own a few times and then says plainly if it could not connect, instead of spinning forever. Single-player is unchanged when you are not in a room. <strong>Voice:</strong> in a room you can talk to each other — the browser asks for microphone permission when you connect (declining just turns voice off; the shared bench still works). <strong>Menu → Audio</strong> has separate <strong>Music volume</strong>, <strong>Sound volume</strong> (effects), <strong>Voice (guest) volume</strong> for how loud your partner is, and your own microphone on/mute.</p>
+  <p><strong>Invite a friend / join a room:</strong> no account or login for anyone. <strong>You can host from inside VR:</strong> open the menu (A / X), tap <strong>Host a room</strong>, and read the big room code on the panel to your friend — they tap <strong>Show menu</strong>, then <strong>Invite a friend · Join a room</strong> on their page, type the code in the big code box, tap <strong>Join this room</strong>, then <strong>Show menu → Enter VR</strong>; the panel shows you waiting, then announces them when they arrive. Or host before entering VR: tap <strong>Show menu</strong>, then <strong>Invite a friend · Join a room</strong>, tap <strong>Host a room — get code + invite link</strong>, and send your friend the code or the invite link shown there. Your friend just opens the link — they join automatically (even if they open it before you host; it waits and connects on its own), or they can type the 6-character code. Then you both tap <strong>Show menu → Enter VR</strong>. You share one bench: elements placed, moved, resized, combined or erased appear for both, discoveries are shared and saved on both headsets, and you see each other's avatar (head, torso, arms and natural hands, in the look each of you chose in menu → My avatar look) and name. It is peer-to-peer via the PeerJS public broker (introductions only, no game server); most home networks connect directly, and when two different Wi-Fi networks cannot reach each other directly (strict NAT/firewalls) the connection now falls back to free TURN relay servers on ports 80/443 — so different Wi-Fi should work too. <strong>Both of you need the latest page</strong>: reload before hosting/joining. Joining retries on its own a few times and then says plainly if it could not connect, instead of spinning forever. Single-player is unchanged when you are not in a room. <strong>Voice:</strong> in a room you can talk to each other — the browser asks for microphone permission when you connect (declining just turns voice off; the shared bench still works). <strong>Menu → Audio</strong> has separate <strong>Music volume</strong>, <strong>Sound volume</strong> (effects), <strong>Voice (guest) volume</strong> for how loud your partner is, and your own microphone on/mute.</p>
   <p><strong>Movable panels:</strong> grip-drag the <strong>header/frame of the menu</strong> (or My Elements / the recipe guide) to move it anywhere; while holding it, that hand's <strong>thumbstick up/down pushes it farther or pulls it closer</strong>. It stays where you leave it and turns to face you; My Elements and the guide are remembered there, and the menu always reopens in front of you. Walking while holding a panel no longer drags it along with you.</p>
-  <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it — its options sit just above the elements tray, and <strong>Hide elements</strong> collapses the tray out of the way (tap <strong>Show elements</strong> to bring it back). Drag empty space to look around; pinch or scroll to zoom.</p>
+  <p><strong>On phone or computer:</strong> tap a column element or a button below to add a copy to the bench, drag elements together to combine, and tap one to copy, resize, or erase it — its options sit just above the elements tray, and <strong>Hide elements</strong> collapses the tray out of the way (tap <strong>Show elements</strong> to bring it back). <strong>Show menu</strong> at the top right opens every option — Enter VR, Mode, New Game, Sound, Music, Garden, Undo, Reset, Invite a friend and How to play — and <strong>Hide menu</strong> tucks them away again. Drag empty space to look around; pinch or scroll to zoom.</p>
 </aside>
 
 <footer class="hud" id="bottom">
@@ -170,7 +188,7 @@
 <section id="together" aria-label="Invite a friend or join a room">
   <button id="togetherClose" type="button" aria-label="Close invite panel">×</button>
   <h2>Invite a friend — or join their room</h2>
-  <p><strong>No account, no login, nothing to install</strong> — for either of you. One person hosts, the other joins with the code or the invite link, then you both tap <strong>Enter VR</strong>.</p>
+  <p><strong>No account, no login, nothing to install</strong> — for either of you. One person hosts, the other joins with the code or the invite link, then you both tap <strong>Show menu → Enter VR</strong>.</p>
   <div class="row"><input id="nameInput" type="text" maxlength="16" placeholder="Your name (optional, remembered)" aria-label="Your name"></div>
   <div class="coopBox">
     <h3>Host a room (invite a friend)</h3>
@@ -203,7 +221,7 @@
   <h2 style="margin-top:12px">My avatar look</h2>
   <p>Bigscreen-style choices — tap to cycle and watch your avatar preview beside the bench change as you go. In VR the same preview stands beside the menu, and a framed mirror hangs beside the garden door so you can see yourself any time. Remembered here and shown to your partner.</p>
   <div class="row" id="avatarControls"></div>
-  <p style="font-size:13px;opacity:.9">Connection is peer-to-peer (PeerJS public broker for introductions only). Most home networks connect directly; when different Wi-Fi networks cannot reach each other, free TURN relays on ports 80/443 carry the connection instead. Both players should reload to the latest page first (counter: Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1).</p>
+  <p style="font-size:13px;opacity:.9">Connection is peer-to-peer (PeerJS public broker for introductions only). Most home networks connect directly; when different Wi-Fi networks cannot reach each other, free TURN relays on ports 80/443 carry the connection instead. Both players should reload to the latest page first.</p>
 </section>
 
 <div id="error" role="alert"></div>
@@ -597,10 +615,12 @@ var RECIPE_LIST=[
 var RECIPES={};
 RECIPE_LIST.forEach(function(r){RECIPES[[r[0],r[1]].sort().join('+')]=r[2];});
 var TOTAL=166;   // every element, starters included
-/* Algae's Plant in Water Drop test model version. Shown in the counter
-   pill (phone + in VR) so Ben can confirm at a glance that the headset
-   has the new build, and used to cache-bust the model files so a stale
-   cached copy can never shadow a newer one. Bump on every model change. */
+/* Model versions. Internal only — never shown on screen (Ben asked for
+   the version wording list off the website, Dec 31). They cache-bust
+   the model files so a stale cached copy can never shadow a newer one,
+   and stay readable through the debug hooks. Bump on every model
+   change. BUILD_MARKER below is likewise internal/hidden: it records
+   what shipped without putting the list back on the page. */
 var ALGAE_MODEL_VERSION='v3';
 var FIREBALL_MODEL_VERSION='v2';
 var GOLD_MODEL_VERSION='v4';
@@ -613,6 +633,7 @@ var BOOK_MODEL_VERSION='v1';
 var BIBLE_MODEL_VERSION='v1';
 var SEA_SALT_MODEL_VERSION='v1';
 var GEODE_MODEL_VERSION='v1';
+var BUILD_MARKER='Fireball v2 / Algae model v3 / Gold v4 / Earth v1 / Wind v2 / Water v2 / Misha v2 / Prism v1 / Book v1 / Bible v1 / Sea Salt model v1 / Geode model v1 / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Clean menu v1';
 var COLOR_SABERS=['Red Lightsaber','Blue Lightsaber','Green Lightsaber','Yellow Lightsaber',
   'Orange Lightsaber','Violet Lightsaber','Cyan Lightsaber','Indigo Lightsaber'];
 var BENCH={minX:-1.02,maxX:1.02,minY:1.04,maxY:1.88,minZ:-1.92,maxZ:-0.92};
@@ -3536,14 +3557,7 @@ function updateCounter(){
     ? 'New Game demo · '+(demoDiscovered.length+STARTERS.length)+'/'+TOTAL+
       ' · real save untouched'
     : 'Discovered '+known+' of '+TOTAL+' elements'+
-      (known===TOTAL?' — every element found. Well done!':''))+
-    ' · Fireball '+FIREBALL_MODEL_VERSION+' / Algae model '+ALGAE_MODEL_VERSION+
-    ' / Gold '+GOLD_MODEL_VERSION+' / Earth '+EARTH_MODEL_VERSION+
-    ' / Wind '+WIND_MODEL_VERSION+' / Water '+WATER_MODEL_VERSION+
-    ' / Misha '+MISHA_MODEL_VERSION+' / Prism '+PRISM_MODEL_VERSION+
-    ' / Book '+BOOK_MODEL_VERSION+' / Bible '+BIBLE_MODEL_VERSION+
-    ' / Sea Salt '+SEA_SALT_MODEL_VERSION+' / Geode '+GEODE_MODEL_VERSION+
-    ' / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Sea Salt model v1 / Geode model v1';
+      (known===TOTAL?' — every element found. Well done!':''));
   counterEl.textContent=currentCounter;drawPill();syncStatusCorner();
   if(typeof drawGuide==='function')drawGuide();
 }
@@ -5823,13 +5837,12 @@ function swapAllAlgaeOrbs(){
   return n;
 }
 function algaeStatusMessage(){
-  if(algaeTemplate)return 'Algae model '+ALGAE_MODEL_VERSION+' loaded.';
-  if(algaeLoadState===1)return 'Algae model '+ALGAE_MODEL_VERSION+' is loading…';
-  if(algaeLoadState===2)return 'Algae model '+ALGAE_MODEL_VERSION+
-    ' could not load'+(algaeLoadError?' ('+algaeLoadError+')':'')+
+  if(algaeTemplate)return 'Algae model  loaded.';
+  if(algaeLoadState===1)return 'Algae model  is loading…';
+  if(algaeLoadState===2)return 'Algae model could not load'+(algaeLoadError?' ('+algaeLoadError+')':'')+
     ' — Algae keeps its droplet form. Break Algae out again to retry, '+
     'or reload the page.';
-  return 'Algae model '+ALGAE_MODEL_VERSION+' not loaded yet.';
+  return 'Algae model  not loaded yet.';
 }
 function loadAlgaeModel(cb,forceRetry){
   if(algaeTemplate){
@@ -5867,7 +5880,7 @@ function loadAlgaeModel(cb,forceRetry){
     algaeLoadState=3;algaeLoadError='';
     var swapped=swapAllAlgaeOrbs();
     if(swapped&&typeof setMessage==='function')
-      setMessage('Algae model '+ALGAE_MODEL_VERSION+' loaded — Algae is now '+
+      setMessage('Algae model  loaded — Algae is now '+
         'the Plant in Water Drop. Grab it, turn it, judge it at real size.');
     var waiters=algaeWaiters;algaeWaiters=[];
     waiters.forEach(function(fn){fn(holder.clone(true));});
@@ -5892,8 +5905,7 @@ function loadAlgaeModel(cb,forceRetry){
       if(ALGAE_GLB_B64)parseB64(ALGAE_GLB_B64,next);
       else next('plant-water-drop.js loaded without the model');
     };
-    sc.onerror=function(){next('plant-water-drop.js?v='+
-      ALGAE_MODEL_VERSION+' failed to load');};
+    sc.onerror=function(){next('plant-water-drop.js failed to load');};
     document.head.appendChild(sc);
   });
   function errText(e){
@@ -5922,7 +5934,7 @@ function loadAlgaeModel(cb,forceRetry){
     /* Never fail silently: say so on the message pill (phone + VR). */
     if(typeof setMessage==='function')setMessage(algaeStatusMessage());
     if(typeof showToast==='function'&&renderer.xr&&renderer.xr.isPresenting)
-      showToast('Algae model '+ALGAE_MODEL_VERSION+' could not load',
+      showToast('Algae model  could not load',
         'Algae keeps its droplet form — break it out again to retry.');
     var waiters=algaeWaiters;algaeWaiters=[];
     waiters.forEach(function(fn){fn(null);});
@@ -5973,13 +5985,12 @@ function swapAllFireballOrbs(){
   return n;
 }
 function fireballStatusMessage(){
-  if(fireballTemplate)return 'Fireball '+FIREBALL_MODEL_VERSION+' loaded.';
-  if(fireballLoadState===1)return 'Fireball '+FIREBALL_MODEL_VERSION+' is loading…';
-  if(fireballLoadState===2)return 'Fireball '+FIREBALL_MODEL_VERSION+
-    ' could not load'+(fireballLoadError?' ('+fireballLoadError+')':'')+
+  if(fireballTemplate)return 'Fireball  loaded.';
+  if(fireballLoadState===1)return 'Fireball  is loading…';
+  if(fireballLoadState===2)return 'Fireball could not load'+(fireballLoadError?' ('+fireballLoadError+')':'')+
     ' — Fire keeps its built-in flame. Break Fire out again to retry, '+
     'or reload the page.';
-  return 'Fireball '+FIREBALL_MODEL_VERSION+' not loaded yet.';
+  return 'Fireball  not loaded yet.';
 }
 function loadFireballModel(cb,forceRetry){
   if(fireballTemplate){
@@ -6025,7 +6036,7 @@ function loadFireballModel(cb,forceRetry){
     fireballLoadState=3;fireballLoadError='';
     var swapped=swapAllFireballOrbs();
     if(swapped&&typeof setMessage==='function')
-      setMessage('Fireball '+FIREBALL_MODEL_VERSION+' loaded — Fire is now '+
+      setMessage('Fireball  loaded — Fire is now '+
         'your Fireball model. Grab it, turn it, judge it at real size.');
     var waiters=fireballWaiters;fireballWaiters=[];
     waiters.forEach(function(fn){fn(holder.clone(true));});
@@ -6048,8 +6059,7 @@ function loadFireballModel(cb,forceRetry){
       if(FIREBALL_GLB_B64)parseB64(FIREBALL_GLB_B64,next);
       else next('fireball.js loaded without the model');
     };
-    sc.onerror=function(){next('fireball.js?v='+
-      FIREBALL_MODEL_VERSION+' failed to load');};
+    sc.onerror=function(){next('fireball.js failed to load');};
     document.head.appendChild(sc);
   });
   function errText(e){
@@ -6078,7 +6088,7 @@ function loadFireballModel(cb,forceRetry){
     /* Never fail silently: say so on the message pill (phone + VR). */
     if(typeof setMessage==='function')setMessage(fireballStatusMessage());
     if(typeof showToast==='function'&&renderer.xr&&renderer.xr.isPresenting)
-      showToast('Fireball '+FIREBALL_MODEL_VERSION+' could not load',
+      showToast('Fireball  could not load',
         'Fire keeps its built-in flame — break it out again to retry.');
     var waiters=fireballWaiters;fireballWaiters=[];
     waiters.forEach(function(fn){fn(null);});
@@ -6127,13 +6137,12 @@ function swapAllGoldOrbs(){
   return n;
 }
 function goldStatusMessage(){
-  if(goldTemplate)return 'Gold '+GOLD_MODEL_VERSION+' loaded.';
-  if(goldLoadState===1)return 'Gold '+GOLD_MODEL_VERSION+' is loading…';
-  if(goldLoadState===2)return 'Gold '+GOLD_MODEL_VERSION+
-    ' could not load'+(goldLoadError?' ('+goldLoadError+')':'')+
+  if(goldTemplate)return 'Gold  loaded.';
+  if(goldLoadState===1)return 'Gold  is loading…';
+  if(goldLoadState===2)return 'Gold could not load'+(goldLoadError?' ('+goldLoadError+')':'')+
     ' — Gold keeps its built-in stacked bars. Break Gold out again to retry, '+
     'or reload the page.';
-  return 'Gold '+GOLD_MODEL_VERSION+' not loaded yet.';
+  return 'Gold  not loaded yet.';
 }
 function loadGoldModel(cb,forceRetry){
   if(goldTemplate){
@@ -6171,7 +6180,7 @@ function loadGoldModel(cb,forceRetry){
     goldLoadState=3;goldLoadError='';
     var swapped=swapAllGoldOrbs();
     if(swapped&&typeof setMessage==='function')
-      setMessage('Gold '+GOLD_MODEL_VERSION+' loaded — Gold is now '+
+      setMessage('Gold  loaded — Gold is now '+
         'three gold bars stacked together. Grab it, '+
         'turn it, judge it at real size.');
     var waiters=goldWaiters;goldWaiters=[];
@@ -6195,8 +6204,7 @@ function loadGoldModel(cb,forceRetry){
       if(GOLD_GLB_B64)parseB64(GOLD_GLB_B64,next);
       else next('gold.js loaded without the model');
     };
-    sc.onerror=function(){next('gold.js?v='+
-      GOLD_MODEL_VERSION+' failed to load');};
+    sc.onerror=function(){next('gold.js failed to load');};
     document.head.appendChild(sc);
   });
   function errText(e){
@@ -6225,7 +6233,7 @@ function loadGoldModel(cb,forceRetry){
     /* Never fail silently: say so on the message pill (phone + VR). */
     if(typeof setMessage==='function')setMessage(goldStatusMessage());
     if(typeof showToast==='function'&&renderer.xr&&renderer.xr.isPresenting)
-      showToast('Gold '+GOLD_MODEL_VERSION+' could not load',
+      showToast('Gold  could not load',
         'Gold keeps its built-in stacked bars — break it out again to retry.');
     var waiters=goldWaiters;goldWaiters=[];
     waiters.forEach(function(fn){fn(null);});
@@ -6273,13 +6281,12 @@ function swapAllEarthOrbs(){
   return n;
 }
 function earthStatusMessage(){
-  if(earthTemplate)return 'Earth '+EARTH_MODEL_VERSION+' loaded.';
-  if(earthLoadState===1)return 'Earth '+EARTH_MODEL_VERSION+' is loading…';
-  if(earthLoadState===2)return 'Earth '+EARTH_MODEL_VERSION+
-    ' could not load'+(earthLoadError?' ('+earthLoadError+')':'')+
+  if(earthTemplate)return 'Earth  loaded.';
+  if(earthLoadState===1)return 'Earth  is loading…';
+  if(earthLoadState===2)return 'Earth could not load'+(earthLoadError?' ('+earthLoadError+')':'')+
     ' — Earth keeps its built-in floating island. Break Earth out again to retry, '+
     'or reload the page.';
-  return 'Earth '+EARTH_MODEL_VERSION+' not loaded yet.';
+  return 'Earth  not loaded yet.';
 }
 function loadEarthModel(cb,forceRetry){
   if(earthTemplate){
@@ -6317,7 +6324,7 @@ function loadEarthModel(cb,forceRetry){
     earthLoadState=3;earthLoadError='';
     var swapped=swapAllEarthOrbs();
     if(swapped&&typeof setMessage==='function')
-      setMessage('Earth '+EARTH_MODEL_VERSION+' loaded — Earth is now '+
+      setMessage('Earth  loaded — Earth is now '+
         'your floating island of grass, soil and roots. Grab it, '+
         'turn it, judge it at real size.');
     var waiters=earthWaiters;earthWaiters=[];
@@ -6341,8 +6348,7 @@ function loadEarthModel(cb,forceRetry){
       if(EARTH_GLB_B64)parseB64(EARTH_GLB_B64,next);
       else next('earth.js loaded without the model');
     };
-    sc.onerror=function(){next('earth.js?v='+
-      EARTH_MODEL_VERSION+' failed to load');};
+    sc.onerror=function(){next('earth.js failed to load');};
     document.head.appendChild(sc);
   });
   function errText(e){
@@ -6371,7 +6377,7 @@ function loadEarthModel(cb,forceRetry){
     /* Never fail silently: say so on the message pill (phone + VR). */
     if(typeof setMessage==='function')setMessage(earthStatusMessage());
     if(typeof showToast==='function'&&renderer.xr&&renderer.xr.isPresenting)
-      showToast('Earth '+EARTH_MODEL_VERSION+' could not load',
+      showToast('Earth  could not load',
         'Earth keeps its built-in floating island — break it out again to retry.');
     var waiters=earthWaiters;earthWaiters=[];
     waiters.forEach(function(fn){fn(null);});
@@ -6434,13 +6440,12 @@ function swapAllWindOrbs(){
   return n;
 }
 function windStatusMessage(){
-  if(windTemplate)return 'Wind '+WIND_MODEL_VERSION+' loaded.';
-  if(windLoadState===1)return 'Wind '+WIND_MODEL_VERSION+' is loading…';
-  if(windLoadState===2)return 'Wind '+WIND_MODEL_VERSION+
-    ' could not load'+(windLoadError?' ('+windLoadError+')':'')+
+  if(windTemplate)return 'Wind  loaded.';
+  if(windLoadState===1)return 'Wind  is loading…';
+  if(windLoadState===2)return 'Wind could not load'+(windLoadError?' ('+windLoadError+')':'')+
     ' — Wind keeps its built-in swirl. Break Wind out again to retry, '+
     'or reload the page.';
-  return 'Wind '+WIND_MODEL_VERSION+' not loaded yet.';
+  return 'Wind  not loaded yet.';
 }
 function loadWindModel(cb,forceRetry){
   if(windTemplate){
@@ -6514,7 +6519,7 @@ function loadWindModel(cb,forceRetry){
     windLoadState=3;windLoadError='';
     var swapped=swapAllWindOrbs();
     if(swapped&&typeof setMessage==='function')
-      setMessage('Wind '+WIND_MODEL_VERSION+' loaded — Wind is now your swirling zephyr, swirls flowing and leaf drifting, just a little transparent. Grab it, turn it, judge it at real size.');
+      setMessage('Wind  loaded — Wind is now your swirling zephyr, swirls flowing and leaf drifting, just a little transparent. Grab it, turn it, judge it at real size.');
     var waiters=windWaiters;windWaiters=[];
     waiters.forEach(function(fn){fn(holder.clone(true));});
   }
@@ -6536,8 +6541,7 @@ function loadWindModel(cb,forceRetry){
       if(WIND_GLB_B64)parseB64(WIND_GLB_B64,next);
       else next('wind.js loaded without the model');
     };
-    sc.onerror=function(){next('wind.js?v='+
-      WIND_MODEL_VERSION+' failed to load');};
+    sc.onerror=function(){next('wind.js failed to load');};
     document.head.appendChild(sc);
   });
   function errText(e){
@@ -6566,7 +6570,7 @@ function loadWindModel(cb,forceRetry){
     /* Never fail silently: say so on the message pill (phone + VR). */
     if(typeof setMessage==='function')setMessage(windStatusMessage());
     if(typeof showToast==='function'&&renderer.xr&&renderer.xr.isPresenting)
-      showToast('Wind '+WIND_MODEL_VERSION+' could not load',
+      showToast('Wind  could not load',
         'Wind keeps its built-in swirl — break it out again to retry.');
     var waiters=windWaiters;windWaiters=[];
     waiters.forEach(function(fn){fn(null);});
@@ -6630,13 +6634,12 @@ function swapAllWaterOrbs(){
   return n;
 }
 function waterStatusMessage(){
-  if(waterTemplate)return 'Water '+WATER_MODEL_VERSION+' loaded.';
-  if(waterLoadState===1)return 'Water '+WATER_MODEL_VERSION+' is loading…';
-  if(waterLoadState===2)return 'Water '+WATER_MODEL_VERSION+
-    ' could not load'+(waterLoadError?' ('+waterLoadError+')':'')+
+  if(waterTemplate)return 'Water  loaded.';
+  if(waterLoadState===1)return 'Water  is loading…';
+  if(waterLoadState===2)return 'Water could not load'+(waterLoadError?' ('+waterLoadError+')':'')+
     ' — Water keeps its built-in droplet. Break Water out again to retry, '+
     'or reload the page.';
-  return 'Water '+WATER_MODEL_VERSION+' not loaded yet.';
+  return 'Water  not loaded yet.';
 }
 function loadWaterModel(cb,forceRetry){
   if(waterTemplate){
@@ -6682,7 +6685,7 @@ function loadWaterModel(cb,forceRetry){
     waterLoadState=3;waterLoadError='';
     var swapped=swapAllWaterOrbs();
     if(swapped&&typeof setMessage==='function')
-      setMessage('Water '+WATER_MODEL_VERSION+' loaded — Water is now your clear droplet with bubbles rising and looping inside it. Grab it, turn it, judge it at real size.');
+      setMessage('Water  loaded — Water is now your clear droplet with bubbles rising and looping inside it. Grab it, turn it, judge it at real size.');
     var waiters=waterWaiters;waterWaiters=[];
     waiters.forEach(function(fn){fn(holder.clone(true));});
   }
@@ -6704,8 +6707,7 @@ function loadWaterModel(cb,forceRetry){
       if(WATER_GLB_B64)parseB64(WATER_GLB_B64,next);
       else next('water.js loaded without the model');
     };
-    sc.onerror=function(){next('water.js?v='+
-      WATER_MODEL_VERSION+' failed to load');};
+    sc.onerror=function(){next('water.js failed to load');};
     document.head.appendChild(sc);
   });
   function errText(e){
@@ -6734,7 +6736,7 @@ function loadWaterModel(cb,forceRetry){
     /* Never fail silently: say so on the message pill (phone + VR). */
     if(typeof setMessage==='function')setMessage(waterStatusMessage());
     if(typeof showToast==='function'&&renderer.xr&&renderer.xr.isPresenting)
-      showToast('Water '+WATER_MODEL_VERSION+' could not load',
+      showToast('Water  could not load',
         'Water keeps its built-in droplet — break it out again to retry.');
     var waiters=waterWaiters;waterWaiters=[];
     waiters.forEach(function(fn){fn(null);});
@@ -6808,13 +6810,12 @@ function makeGlbModel(cfg){
     return n;
   }
   function statusMessage(){
-    if(template)return cfg.label+' '+cfg.version+' loaded.';
-    if(loadState===1)return cfg.label+' '+cfg.version+' is loading…';
-    if(loadState===2)return cfg.label+' '+cfg.version+
-      ' could not load'+(loadError?' ('+loadError+')':'')+
+    if(template)return cfg.label+' loaded.';
+    if(loadState===1)return cfg.label+' is loading…';
+    if(loadState===2)return cfg.label+' could not load'+(loadError?' ('+loadError+')':'')+
       ' — '+cfg.element+' keeps its '+cfg.fallback+'. Break '+
       cfg.element+' out again to retry, or reload the page.';
-    return cfg.label+' '+cfg.version+' not loaded yet.';
+    return cfg.label+' not loaded yet.';
   }
   function load(cb,forceRetry){
     if(template){
@@ -6857,7 +6858,7 @@ function makeGlbModel(cfg){
       loadState=3;loadError='';
       var swapped=swapAll();
       if(swapped&&typeof setMessage==='function')
-        setMessage(cfg.label+' '+cfg.version+' loaded — '+cfg.loaded);
+        setMessage(cfg.label+' loaded — '+cfg.loaded);
       var pending=waiters;waiters=[];
       pending.forEach(function(fn){fn(holder.clone(true));});
     }
@@ -6880,8 +6881,7 @@ function makeGlbModel(cfg){
         if(fresh)parseB64(fresh,next);
         else next(cfg.pagesJs+' loaded without the model');
       };
-      sc.onerror=function(){next(cfg.pagesJs+'?v='+
-        cfg.version+' failed to load');};
+      sc.onerror=function(){next(cfg.pagesJs+' failed to load');};
       document.head.appendChild(sc);
     });
     function errText(e){
@@ -6910,7 +6910,7 @@ function makeGlbModel(cfg){
       /* Never fail silently: say so on the message pill (phone + VR). */
       if(typeof setMessage==='function')setMessage(statusMessage());
       if(typeof showToast==='function'&&renderer.xr&&renderer.xr.isPresenting)
-        showToast(cfg.label+' '+cfg.version+' could not load',
+        showToast(cfg.label+' could not load',
           cfg.element+' keeps its '+cfg.fallback+
           ' — break it out again to retry.');
       var pending=waiters;waiters=[];
@@ -7181,63 +7181,51 @@ var geodeModel=makeGlbModel({
 function testModelBreakoutMessage(orb){
   if(orb.name==='Algae')
     return orb.algaeModelSwapped
-      ? 'Algae breaks out as the Plant in Water Drop (Algae model '+
-        ALGAE_MODEL_VERSION+') — '
+      ? 'Algae breaks out as the Plant in Water Drop — '
       : algaeStatusMessage()+' Algae shows its droplet until it arrives — ';
   if(orb.name==='Fire')
     return orb.fireballModelSwapped
-      ? 'Fire breaks out as your Fireball (Fireball '+
-        FIREBALL_MODEL_VERSION+') — '
+      ? 'Fire breaks out as your Fireball — '
       : fireballStatusMessage()+' Fire shows its built-in flame until it arrives — ';
   if(orb.name==='Gold')
     return orb.goldModelSwapped
-      ? 'Gold breaks out as three gold bars stacked together (Gold '+
-        GOLD_MODEL_VERSION+') — '
+      ? 'Gold breaks out as three gold bars stacked together — '
       : goldStatusMessage()+' Gold shows its built-in stacked bars until it arrives — ';
   if(orb.name==='Earth')
     return orb.earthModelSwapped
-      ? 'Earth breaks out as your floating island of grass, soil and roots (Earth '+
-        EARTH_MODEL_VERSION+') — '
+      ? 'Earth breaks out as your floating island of grass, soil and roots — '
       : earthStatusMessage()+' Earth shows its built-in floating island until it arrives — ';
   if(orb.name==='Wind')
     return orb.windModelSwapped
-      ? 'Wind breaks out as your swirling zephyr with spring leaves (Wind '+
-        WIND_MODEL_VERSION+') — '
+      ? 'Wind breaks out as your swirling zephyr with spring leaves — '
       : windStatusMessage()+' Wind shows its built-in swirl until it arrives — ';
   if(orb.name==='Water')
     return orb.waterModelSwapped
-      ? 'Water breaks out as your clear droplet with bubbles rising and looping inside it (Water '+
-        WATER_MODEL_VERSION+') — '
+      ? 'Water breaks out as your clear droplet with bubbles rising and looping inside it — '
       : waterStatusMessage()+' Water shows its built-in droplet until it arrives — ';
   if(orb.name==='Misha')
     return orb.mishaModelSwapped
-      ? 'Misha breaks out as your fixed cockatiel model (Misha model '+
-        MISHA_MODEL_VERSION+') — '
+      ? 'Misha breaks out as your fixed cockatiel model — '
       : mishaModel.statusMessage()+' Misha shows her built-in form until it arrives — ';
   if(orb.name==='Prism')
     return orb.prismModelSwapped
-      ? 'Prism breaks out as your glass prism (Prism model '+
-        PRISM_MODEL_VERSION+') — '
+      ? 'Prism breaks out as your glass prism — '
       : prismModel.statusMessage()+' Prism shows its built-in form until it arrives — ';
   if(orb.name==='Book')
     return orb.bookModelSwapped
-      ? 'Book breaks out as your tan book (Book model '+
-        BOOK_MODEL_VERSION+'), cover facing you — '
+      ? 'Book breaks out as your tan book, cover facing you — '
       : bookModel.statusMessage()+' Book shows its built-in form until it arrives — ';
   if(orb.name==='Bible')
     return orb.bibleModelSwapped
-      ? 'Bible breaks out as your Holy Bible (Bible model '+
-        BIBLE_MODEL_VERSION+'), cover facing you — '
+      ? 'Bible breaks out as your Holy Bible, cover facing you — '
       : bibleModel.statusMessage()+' Bible shows its built-in form until it arrives — ';
   if(orb.name==='Sea Salt')
     return orb.seaSaltModelSwapped
-      ? 'Sea Salt breaks out as your Astra dish of halite crystals (Sea Salt model '+
-        SEA_SALT_MODEL_VERSION+'), opening up — '
+      ? 'Sea Salt breaks out as your Astra dish of halite crystals, opening up — '
       : seaSaltModel.statusMessage()+' Sea Salt shows its built-in form until it arrives — ';
   if(orb.name==='Geode')
     return orb.geodeModelSwapped
-      ? 'Geode breaks out as your Astra amethyst geode (Geode model '+
-        GEODE_MODEL_VERSION+'), cavities facing you — '
+      ? 'Geode breaks out as your Astra amethyst geode, cavities facing you — '
       : geodeModel.statusMessage()+' Geode shows its built-in form until it arrives — ';
   return null;
 }
@@ -11331,7 +11319,7 @@ function netDescribeConnection(conn){
       netConnKind=local.candidateType==='relay'?'relay':'direct';
       netSetStatus('You are in together in room '+netRoomCode+netKindSuffix()+
         (netInVr()?' — look beside you at the bench!'
-                  :'! Now tap Enter VR — look beside you at the bench.'),false);
+                  :'! Now tap Show menu, then Enter VR — look beside you at the bench.'),false);
     }).catch(function(){});
   }catch(e){}
 }
@@ -11355,7 +11343,7 @@ function netInviteMessage(){
     netInviteLink()+'\n'+
     '   On your phone instead? Tap this to send it to your Quest:\n'+
     '   '+netQuestLink()+'\n'+
-    '2. Tap Enter VR. Room code: '+netRoomCode;
+    '2. Tap Show menu (top right), then Enter VR. Room code: '+netRoomCode;
 }
 function netSetStatus(text,announce){
   netStatusText=text;
@@ -11371,6 +11359,8 @@ function netSetStatus(text,announce){
   if(qb&&showInvite)qb.href=netQuestLink();
   var vr=document.getElementById('enterVr');
   if(vr)vr.classList.toggle('readyPulse',!!netConnected);
+  var mt=document.getElementById('menuToggle');
+  if(mt)mt.classList.toggle('readyPulse',!!netConnected);
   var lv=document.getElementById('leaveBtn');
   if(lv){lv.style.display=(netPeer||netConn)?'':'none';
     var ph=netPhase();
@@ -11463,7 +11453,7 @@ function netDrawTogether(g){
   y=netWrap(g,netStatusText,72,y,496,38);
   g.font='italic 26px Georgia, serif';g.fillStyle='#7a5a34';
   if(phase==='hosting'||phase==='opening'){
-    y=netWrap(g,'Tell your friend this code (or send the invite link from the Invite a friend panel on phone/computer): on their page they tap Invite a friend · Join a room, type the code in the big box, tap Join this room, then Enter VR. No login for anyone. You can close this menu and keep building — you will be told here the moment they arrive.',72,y+12,496,34);
+    y=netWrap(g,'Tell your friend this code (or send the invite link from the Invite a friend panel on phone/computer): on their page they tap Show menu, then Invite a friend · Join a room, type the code in the big box, tap Join this room, then Show menu and Enter VR. No login for anyone. You can close this menu and keep building — you will be told here the moment they arrive.',72,y+12,496,34);
   }else if(phase==='connected'){
     y=netWrap(g,'Look beside you at the bench. Bench, discoveries, heads and hands are shared; discoveries save on both headsets.',72,y+12,496,34);
   }else if(phase==='idle'){
@@ -11472,7 +11462,7 @@ function netDrawTogether(g){
   var btnTop=1084-netTogetherButtons().length*68;
   if(y+96<btnTop){
     g.font='italic 24px Georgia, serif';
-    netWrap(g,'Different Wi-Fi is fine: if a direct link is blocked, free relay servers carry the connection. Both players: reload to the latest page first (Co-op relay v1).',72,y+16,496,31);
+    netWrap(g,'Different Wi-Fi is fine: if a direct link is blocked, free relay servers carry the connection. Both players: reload to the latest page first.',72,y+16,496,31);
   }
 }
 var netLibCallbacks=null;
@@ -11801,10 +11791,10 @@ function netHandleData(data){
     netSetStatus(netInVr()
       ? netRemoteName+' joined your room — look beside you at the bench!'
       : netRemoteName+' is here in room '+netRoomCode+
-        ' — one shared greenhouse. Tap Enter VR and look beside you!',true);
+        ' — one shared greenhouse. Tap Show menu, then Enter VR, and look beside you!',true);
     showToast('✓ '+netRemoteName+' joined!',
       netInVr()?'Look beside you at the bench · Room '+netRoomCode
-        :'Room '+netRoomCode+' — tap Enter VR');
+        :'Room '+netRoomCode+' — tap Show menu, then Enter VR');
     sndDiscover();
     if(netRole==='host'){
       netSend({t:'snapshot',from:netMyName(),discovered:discovered.slice(),
@@ -11847,7 +11837,7 @@ function netSetupConn(conn,role){
     if(role==='guest')netVoiceStartGuest();
     netSetStatus(netInVr()
       ? 'You are in together in room '+netRoomCode+' — look beside you at the bench!'
-      : 'You are in together in room '+netRoomCode+'! Now tap Enter VR — look beside you at the bench.',true);
+      : 'You are in together in room '+netRoomCode+'! Now tap Show menu, then Enter VR — look beside you at the bench.',true);
   });
   conn.on('data',netHandleData);
   conn.on('close',function(){
@@ -11873,7 +11863,7 @@ function netSetupConn(conn,role){
         try{conn.close();}catch(e){}
         netSetStatus('Your friend\'s connection did not finish — still hosting room '+
           netRoomCode+'. Ask them to tap Join this room again (both of you on the '+
-          'latest page: counter reads Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1).',true);
+          'latest page first, then tap Join this room again).',true);
       }
     }
   }
@@ -11892,7 +11882,7 @@ function netSetupConn(conn,role){
       netConn=null;try{conn.close();}catch(e){}
       netSetStatus('Your friend\'s connection did not finish — still hosting room '+
         netRoomCode+', waiting for them to join again. (Both of you: reload to '+
-        'the latest page first — counter reads Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1.)',true);
+        'the latest page first, then join again.)',true);
     },25000);
   }
 }
@@ -11921,12 +11911,12 @@ function netJoinFailed(reason){
     netSetStatus('Could not connect to room '+code+' after 4 tries. '+
       'Check: (1) the code matches your friend\'s exactly, (2) they are '+
       'still hosting with the page open, (3) BOTH of you reloaded to the '+
-      'latest page (counter reads Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1) — the latest build only '+
+      'latest page — the latest build only '+
       'works when both sides have it. Then tap Join room '+code+' again '+
       'below, or host a room yourself and send them your code instead. '+
       'Single-player still works meanwhile.',true);
     showToast('Could not connect to room '+code,
-      'Both reload to Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1, then join again');
+      'Both reload to the latest page, then join again');
   }
 }
 function netPeerError(err){
@@ -11996,12 +11986,12 @@ function netHostRoom(codeOpt){
     netPeer.on('open',function(){
       netPeerOpen=true;netFailed=false;
       netSetStatus(netInVr()
-        ? 'You are hosting room '+code+' from inside VR. Tell your friend the code — they tap Invite a friend · Join a room, type it in the big code box, Join this room, then Enter VR. Waiting for them…'
-        : 'Hosting room '+code+' — your code and invite link are in the panel above: send either to your friend, then tap Enter VR. They just open the link (or type the code); no login. Waiting for them…',true);
+        ? 'You are hosting room '+code+' from inside VR. Tell your friend the code — they tap Show menu, then Invite a friend · Join a room, type it in the big code box, Join this room, then Show menu and Enter VR. Waiting for them…'
+        : 'Hosting room '+code+' — your code and invite link are in the panel above: send either to your friend, then tap Show menu and Enter VR. They just open the link (or type the code); no login. Waiting for them…',true);
       if(!(menuOpen&&menuView==='together'))
         showToast('Hosting room '+code,netInVr()
           ?'Tell your friend this code — waiting for them…'
-          :'Send the invite, then tap Enter VR');
+          :'Send the invite, then Show menu → Enter VR');
     });
     netPeer.on('call',function(call){netVoiceAnswer(call);});
     netPeer.on('connection',function(conn){
@@ -12145,7 +12135,7 @@ function netTick(dt){
   document.getElementById('leaveBtn').addEventListener('click',function(){netLeaveRoom();});
   document.getElementById('copyInviteBtn').addEventListener('click',function(){
     var msg=netInviteMessage();
-    function done(){netSetStatus('Invite message copied — paste it to your friend. They just open the link and tap Enter VR; no login.',true);}
+    function done(){netSetStatus('Invite message copied — paste it to your friend. They just open the link, tap Show menu, then Enter VR; no login.',true);}
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(msg).then(done,function(){
         netSetStatus('Invite link: '+netInviteLink(),true);
@@ -12161,7 +12151,7 @@ function netTick(dt){
     netRoomCode=roomParam;
     panel.style.display='block';
     netSetStatus(netParams.host?'Re-hosting room '+roomParam+'…'
-      :'Invite opened — joining room '+roomParam+' automatically. No login needed; then tap Enter VR.',false);
+      :'Invite opened — joining room '+roomParam+' automatically. No login needed; then tap Show menu, then Enter VR.',false);
     setTimeout(function(){
       if(netParams.host)netHostRoom(roomParam);
       else netJoinRoom(roomParam);
@@ -12286,7 +12276,7 @@ vrBtn.addEventListener('click',function(){
     vrBtn.disabled=false;vrBtn.textContent='Enter VR';
     var detail=(errors&&errors.length)?errors.join(' | '):vrErrorText(errors);
     setMessage('Could not start VR. '+detail+
-      ' If you are in the Meta Quest Browser, reload the page and tap Enter VR again. You can still play here meanwhile.');
+      ' If you are in the Meta Quest Browser, reload the page, tap Show menu, then Enter VR again. You can still play here meanwhile.');
   });
 });
 
@@ -12537,6 +12527,30 @@ function initGreenhouse(){
   syncSoundButton();syncMusicButton();syncGardenButton();syncModeButton();
   applyAvatarLook(false);
 }
+/* Single options dropdown (Ben, Dec 31): Enter VR, Mode, New Game,
+   Sound, Music, Garden, Undo, Reset, Invite, How to play and the Blue
+   Letter Bible link all live in one menu that hides/opens like the
+   elements tray (Show menu / Hide menu). Starts hidden so the
+   greenhouse is clear; toggles keep it open, while Enter VR / Invite /
+   How to play / the Bible link close it as their panel or VR opens. */
+var menuToggle=document.getElementById('menuToggle');
+var optionsMenu=document.getElementById('optionsMenu');
+function setOptionsMenu(open){
+  if(!optionsMenu||!menuToggle)return;
+  optionsMenu.classList.toggle('open',!!open);
+  menuToggle.textContent=open?'Hide menu':'☰ Show menu';
+  menuToggle.setAttribute('aria-expanded',String(!!open));
+  if(!open&&typeof closeModeMenu==='function')closeModeMenu();
+}
+function closeOptionsMenu(){setOptionsMenu(false);}
+if(menuToggle)menuToggle.addEventListener('click',function(e){
+  e.stopPropagation();
+  setOptionsMenu(!(optionsMenu&&optionsMenu.classList.contains('open')));
+});
+['enterVr','togetherBtn','helpBtn','blbBtn'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.addEventListener('click',closeOptionsMenu);
+});
 document.getElementById('resetBtn').addEventListener('click',function(){ensureAudio();resetBench();});
 /* Mode button opens a dropdown: Free Play / Creative. */
 var modeMenu=document.getElementById('modeMenu');
@@ -12553,10 +12567,7 @@ document.getElementById('modeBtn').addEventListener('click',function(e){
   if(!modeMenu)return;
   if(modeMenu.style.display==='flex'){closeModeMenu();return;}
   syncModeMenu();
-  var r=this.getBoundingClientRect();
   modeMenu.style.display='flex';
-  modeMenu.style.left=Math.max(8,Math.min(r.left,window.innerWidth-230))+'px';
-  modeMenu.style.top=(r.bottom+6)+'px';
 });
 document.getElementById('modeFreeBtn').addEventListener('click',function(){
   closeModeMenu();setPlayMode('free');
@@ -12567,9 +12578,12 @@ document.getElementById('modeCreativeBtn').addEventListener('click',function(){
 document.addEventListener('click',function(e){
   if(modeMenu&&modeMenu.style.display==='flex'&&!modeMenu.contains(e.target))
     closeModeMenu();
+  var actions=document.querySelector('.actions');
+  if(optionsMenu&&optionsMenu.classList.contains('open')&&
+     actions&&!actions.contains(e.target))closeOptionsMenu();
 });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape')closeModeMenu();
+  if(e.key==='Escape'){closeModeMenu();closeOptionsMenu();}
 });
 document.getElementById('demoBtn').addEventListener('click',function(){
   ensureAudio();sndPick();
@@ -12719,6 +12733,8 @@ function animate(){
   }
 }
 window.EdenElementVR={
+  buildMarker:BUILD_MARKER,
+  optionsMenu:function(){return !!(optionsMenu&&optionsMenu.classList.contains('open'));},
   total:TOTAL,recipeCount:RECIPE_LIST.length,
   elementNames:Object.keys(ELEMENTS),
   discovered:function(){return discovered.slice();},
