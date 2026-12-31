@@ -221,6 +221,7 @@
 <script src="tan-book.js?v=v1"></script>
 <script src="holy-bible.js?v=v1"></script>
 <script src="sea-salt.js?v=v1"></script>
+<script src="geode.js?v=v1"></script>
 <script>
 (function(){
 'use strict';
@@ -611,6 +612,7 @@ var PRISM_MODEL_VERSION='v1';
 var BOOK_MODEL_VERSION='v1';
 var BIBLE_MODEL_VERSION='v1';
 var SEA_SALT_MODEL_VERSION='v1';
+var GEODE_MODEL_VERSION='v1';
 var COLOR_SABERS=['Red Lightsaber','Blue Lightsaber','Green Lightsaber','Yellow Lightsaber',
   'Orange Lightsaber','Violet Lightsaber','Cyan Lightsaber','Indigo Lightsaber'];
 var BENCH={minX:-1.02,maxX:1.02,minY:1.04,maxY:1.88,minZ:-1.92,maxZ:-0.92};
@@ -3540,8 +3542,8 @@ function updateCounter(){
     ' / Wind '+WIND_MODEL_VERSION+' / Water '+WATER_MODEL_VERSION+
     ' / Misha '+MISHA_MODEL_VERSION+' / Prism '+PRISM_MODEL_VERSION+
     ' / Book '+BOOK_MODEL_VERSION+' / Bible '+BIBLE_MODEL_VERSION+
-    ' / Sea Salt '+SEA_SALT_MODEL_VERSION+
-    ' / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Sea Salt model v1';
+    ' / Sea Salt '+SEA_SALT_MODEL_VERSION+' / Geode '+GEODE_MODEL_VERSION+
+    ' / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Sea Salt model v1 / Geode model v1';
   counterEl.textContent=currentCounter;drawPill();syncStatusCorner();
   if(typeof drawGuide==='function')drawGuide();
 }
@@ -7147,6 +7149,33 @@ var seaSaltModel=makeGlbModel({
     'faceted and sparkly, bowl just as you made it. Grab it, '+
     'turn it, judge it at real size.'
 });
+/* ---------- Geode model (GLB) ----------
+   Ben's Astra Amethyst Geode from Drive, optimized by Muse
+   (1.2 MB, 72,628 triangles, meshopt-compressed): two split
+   halves with weathered ironstone shells, chalcedony agate
+   seams and violet amethyst points. Ben approved it in the
+   3D Model Viewer, where the camera looks at the unrotated
+   model from the +x/+z side and both amethyst cavities face
+   +z. Facing check: the manifested group turns half a turn
+   and the default model turn cancels it, so the cavities
+   face Ben on spawn/manifest, hand-on-top grab included —
+   the same view he approved. Same loading rule as every
+   model: preloaded, swapped into already-manifested orbs,
+   retried on every breakout, cache-busted by version, never
+   failing silently. Here it loads from assets/geode.glb;
+   the GitHub Pages build ships it base64 in geode.js beside
+   the page (window.GEODE_GLB_B64). */
+var geodeModel=makeGlbModel({
+  element:'Geode',label:'Geode model',
+  version:GEODE_MODEL_VERSION,
+  asset:'assets/geode.glb',pagesJs:'geode.js',
+  b64Global:'GEODE_GLB_B64',
+  flag:'geodeModelSwapped',size:0.40,
+  fallback:'built-in crystal form',
+  loaded:'Geode is now your Astra amethyst geode, both split '+
+    'halves with their violet points facing you. Grab it, '+
+    'turn it, judge it at real size.'
+});
 
 /* Breakout message for the GLB test models, or null for others. */
 function testModelBreakoutMessage(orb){
@@ -7205,6 +7234,11 @@ function testModelBreakoutMessage(orb){
       ? 'Sea Salt breaks out as your Astra dish of halite crystals (Sea Salt model '+
         SEA_SALT_MODEL_VERSION+'), opening up — '
       : seaSaltModel.statusMessage()+' Sea Salt shows its built-in form until it arrives — ';
+  if(orb.name==='Geode')
+    return orb.geodeModelSwapped
+      ? 'Geode breaks out as your Astra amethyst geode (Geode model '+
+        GEODE_MODEL_VERSION+'), cavities facing you — '
+      : geodeModel.statusMessage()+' Geode shows its built-in form until it arrives — ';
   return null;
 }
 
@@ -7319,6 +7353,13 @@ function buildWieldItem(orb){
       if(!seaSaltModel.swapIntoOrb(orb))
         seaSaltModel.load(function(model){
           if(model)seaSaltModel.swapIntoOrb(orb);
+        },true);
+    }
+    if(orb.name==='Geode'){
+      orb.geodeModelSwapped=false;
+      if(!geodeModel.swapIntoOrb(orb))
+        geodeModel.load(function(model){
+          if(model)geodeModel.swapIntoOrb(orb);
         },true);
     }
     return g;
@@ -7486,6 +7527,11 @@ function setWielded(orb,on){
      !seaSaltModel.swapIntoOrb(orb))
     seaSaltModel.load(function(model){
       if(model)seaSaltModel.swapIntoOrb(orb);
+    },true);
+  if(on&&orb.name==='Geode'&&!orb.geodeModelSwapped&&
+     !geodeModel.swapIntoOrb(orb))
+    geodeModel.load(function(model){
+      if(model)geodeModel.swapIntoOrb(orb);
     },true);
   if(!on&&orb.plantedGrowth)clearPlanting(orb);
   if(!on&&orb.onStudyStand)clearStudyStand(orb);
@@ -12810,6 +12856,7 @@ window.EdenElementVR={
   bookModel:function(){return bookModel.info();},
   bibleModel:function(){return bibleModel.info();},
   seaSaltModel:function(){return seaSaltModel.info();},
+  geodeModel:function(){return geodeModel.info();},
   manifestedMirrors:function(){return manifestedMirrors.map(function(e){
     return {name:e.orb.name,wielded:!!e.orb.wielded,broken:!!e.broken};});},
   torchState:function(){return playOrbs.filter(function(o){
@@ -12960,8 +13007,8 @@ window.EdenElementVR={
   }
 };
 /* Preload the Fireball, Algae, Gold, Earth, Wind, Water, Misha,
-   Prism, Book, Bible and Sea Salt models shortly after start, so
-   breaking them out is instant. */
+   Prism, Book, Bible, Sea Salt and Geode models shortly after
+   start, so breaking them out is instant. */
 setTimeout(function(){loadFireballModel();},700);
 setTimeout(function(){loadAlgaeModel();},1500);
 setTimeout(function(){loadGoldModel();},2300);
@@ -12973,6 +13020,7 @@ setTimeout(function(){prismModel.load();},6300);
 setTimeout(function(){bookModel.load();},7100);
 setTimeout(function(){bibleModel.load();},7900);
 setTimeout(function(){seaSaltModel.load();},8700);
+setTimeout(function(){geodeModel.load();},9500);
 renderer.setAnimationLoop(animate);
 })();
 </script>
