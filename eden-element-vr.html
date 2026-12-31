@@ -1197,7 +1197,11 @@ var streamWaterTex=null;
   });
   [0.5,1.7,EAVE].forEach(function(y){
     box(W*2+0.1,0.09,0.09,FRAME,0,y,BACK,scene,0.7);
-    box(W*2+0.1,0.09,0.09,FRAME,0,y,FRONT,scene,0.7);
+    if(y===EAVE)box(W*2+0.1,0.09,0.09,FRAME,0,y,FRONT,scene,0.7);
+    else{ /* front rails stop at the open garden doorway */
+      box(3.6,0.09,0.09,FRAME,-2.32,y,FRONT,scene,0.7);
+      box(3.6,0.09,0.09,FRAME,2.32,y,FRONT,scene,0.7);
+    }
     box(0.09,0.09,LEN+0.1,FRAME,-W,y,CZ,scene,0.7);
     box(0.09,0.09,LEN+0.1,FRAME,W,y,CZ,scene,0.7);
   });
