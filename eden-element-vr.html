@@ -220,6 +220,7 @@
 <script src="prism.js?v=v1"></script>
 <script src="tan-book.js?v=v1"></script>
 <script src="holy-bible.js?v=v1"></script>
+<script src="sea-salt.js?v=v1"></script>
 <script>
 (function(){
 'use strict';
@@ -609,6 +610,7 @@ var MISHA_MODEL_VERSION='v2';
 var PRISM_MODEL_VERSION='v1';
 var BOOK_MODEL_VERSION='v1';
 var BIBLE_MODEL_VERSION='v1';
+var SEA_SALT_MODEL_VERSION='v1';
 var COLOR_SABERS=['Red Lightsaber','Blue Lightsaber','Green Lightsaber','Yellow Lightsaber',
   'Orange Lightsaber','Violet Lightsaber','Cyan Lightsaber','Indigo Lightsaber'];
 var BENCH={minX:-1.02,maxX:1.02,minY:1.04,maxY:1.88,minZ:-1.92,maxZ:-0.92};
@@ -3538,7 +3540,8 @@ function updateCounter(){
     ' / Wind '+WIND_MODEL_VERSION+' / Water '+WATER_MODEL_VERSION+
     ' / Misha '+MISHA_MODEL_VERSION+' / Prism '+PRISM_MODEL_VERSION+
     ' / Book '+BOOK_MODEL_VERSION+' / Bible '+BIBLE_MODEL_VERSION+
-    ' / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1';
+    ' / Sea Salt '+SEA_SALT_MODEL_VERSION+
+    ' / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Sea Salt model v1';
   counterEl.textContent=currentCounter;drawPill();syncStatusCorner();
   if(typeof drawGuide==='function')drawGuide();
 }
@@ -6837,7 +6840,11 @@ function makeGlbModel(cfg){
       obj.traverse(function(n){
         if(n.isMesh){
           n.castShadow=true;n.receiveShadow=true;
-          if(n.material&&'envMapIntensity' in n.material)
+          /* cfg.tweakMesh may replace a mesh's material outright
+             (Sea Salt crystals) and return true to keep its own
+             env intensity; otherwise the standard treatment. */
+          var tweaked=cfg.tweakMesh?cfg.tweakMesh(n):false;
+          if(!tweaked&&n.material&&'envMapIntensity' in n.material)
             n.material.envMapIntensity=1.15;
           if(cfg.tweakMaterial&&n.material)cfg.tweakMaterial(n.material);
         }
@@ -7001,6 +7008,146 @@ var bibleModel=makeGlbModel({
     'with the page edge showing. Set it on the study table and '+
     'it still opens there, pages up.'
 });
+/* ---------- Sea Salt model (GLB) ----------
+   Ben's Astra Sea Salt from Drive, optimized by Muse (689 KB,
+   65,606 triangles, meshopt-compressed): a lagoon-glazed dish
+   heaped with coarse halite crystals and fine salt grains.
+   Ben approved it in the 3D Model Viewer after a crystal
+   touch-up — as authored the salt is near-white and
+   smooth-shaded, reading as flat snow. The same touch-up
+   runs here, exactly as approved in the viewer: salt meshes
+   shown as flat-shaded translucent crystal — cooler blue-grey
+   tint, clearcoat/sheen, fresnel edge glow, per-grain tint
+   variation and sparse glints — while the dish/bowl keeps
+   its authored lagoon glaze untouched. The dish stands
+   upright in the GLB (base at y=0, opening up) and is round,
+   so the default half turn keeps it opening-up toward Ben
+   on spawn/manifest, hand-on-top grab included. Same loading
+   rule as every model: preloaded, swapped into
+   already-manifested orbs, retried on every breakout,
+   cache-busted by version, never failing silently. Here it
+   loads from assets/sea-salt.glb; the GitHub Pages build
+   ships it base64 in sea-salt.js beside the page
+   (window.SEA_SALT_GLB_B64). */
+function applySaltCrystal(mesh){
+  var label=((mesh.name||'')+' '+
+    ((mesh.material&&mesh.material.name)||'')).toLowerCase();
+  if(/lagoon|ceramic|glaze|dish|bowl/.test(label)){
+    /* Bowl unchanged: authored material, viewer's env level. */
+    if(mesh.material&&'envMapIntensity' in mesh.material)
+      mesh.material.envMapIntensity=0.9;
+    return true;
+  }
+  if(!/salt|halite/.test(label))return false;
+  var kind=/coarse|scattered/.test(label)?'coarse'
+    :/grain/.test(label)?'grains'
+    :/packed/.test(label)?'packed':'coarse';
+  var look={
+    /* The packed mound sits deeper and matter so the crystals
+       on top pop; coarse chunks are the brightest, glossiest
+       and most translucent. */
+    packed:{tint:0x87a3a9,roughness:0.42,opacity:0.98,env:0.45,rim:0.07,glint:0.4,cells:110,order:1},
+    grains:{tint:0xaec6cb,roughness:0.26,opacity:0.96,env:0.8,rim:0.11,glint:0.9,cells:170,order:2},
+    coarse:{tint:0xc7dbe0,roughness:0.16,opacity:0.94,env:1.15,rim:0.16,glint:1.3,cells:55,order:2}
+  }[kind];
+  var src=mesh.material;
+  var mat=new THREE.MeshPhysicalMaterial({
+    map:src.map||null,
+    vertexColors:!!src.vertexColors,
+    color:look.tint,
+    roughness:look.roughness,
+    metalness:0,
+    flatShading:true,
+    transparent:true,
+    opacity:look.opacity,
+    depthWrite:true,
+    envMapIntensity:look.env,
+    clearcoat:0.55,
+    clearcoatRoughness:0.22,
+    sheen:0.35,
+    sheenRoughness:0.5,
+    sheenColor:new THREE.Color(0xcfeef2),
+    specularIntensity:1.2,
+    ior:1.54, /* halite's real refractive index */
+    iridescence:0.12,
+    iridescenceIOR:1.3
+  });
+  /* Grain-scale hash cells across the mesh, sized from its
+     own bounds. */
+  var freq=look.cells;
+  if(mesh.geometry){
+    if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+    var bb=mesh.geometry.boundingBox;
+    if(bb){
+      var span=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y,
+        bb.max.z-bb.min.z);
+      if(span>0)freq=look.cells/span;
+    }
+  }
+  mat.onBeforeCompile=function(shader){
+    shader.uniforms.uSaltFreq={value:freq};
+    shader.uniforms.uSaltOpacity={value:look.opacity};
+    shader.uniforms.uSaltRim={value:look.rim};
+    shader.uniforms.uSaltGlint={value:look.glint};
+    shader.vertexShader='varying vec3 vSaltPos;\n'+
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n\tvSaltPos = position;');
+    shader.fragmentShader=(
+      'varying vec3 vSaltPos;\n'+
+      'uniform float uSaltFreq;\nuniform float uSaltOpacity;\n'+
+      'uniform float uSaltRim;\nuniform float uSaltGlint;\n'+
+      'float saltHash(vec3 p){ return fract(sin(dot(p, '+
+      'vec3(127.1, 311.7, 74.7))) * 43758.5453); }\n'
+    )+shader.fragmentShader
+      .replace('#include <color_fragment>',[
+        '#include <color_fragment>',
+        /* Break up the uniform white: each grain cell leans a
+           little icy blue-grey or warm white, like real
+           crystal faces. */
+        'float saltCell = saltHash(floor(vSaltPos * uSaltFreq));',
+        'diffuseColor.rgb *= mix(vec3(0.70, 0.83, 0.99), '+
+          'vec3(1.10, 1.06, 1.00), saltCell);',
+        'diffuseColor.a = uSaltOpacity;'
+      ].join('\n'))
+      .replace('#include <emissivemap_fragment>',[
+        '#include <emissivemap_fragment>',
+        'vec3 saltView = normalize(vViewPosition);',
+        /* Translucent edge glow: light seems to pass through
+           thin edges. */
+        'float saltFresnel = pow(1.0 - clamp(dot(normal, '+
+          'saltView), 0.0, 1.0), 3.0);',
+        'totalEmissiveRadiance += vec3(0.45, 0.65, 0.72) * '+
+          'saltFresnel * uSaltRim;',
+        /* Sparse crystal glints that flare as facets turn
+           through the light. */
+        'float saltSpark = smoothstep(0.93, 0.995, '+
+          'saltHash(floor(vSaltPos * uSaltFreq) + 7.0));',
+        'float saltSpec = pow(clamp(dot(reflect(-saltView, '+
+          'normal), normalize(vec3(0.4, 0.7, 0.6))), 0.0, '+
+          '1.0), 18.0);',
+        'totalEmissiveRadiance += vec3(0.85, 0.95, 1.0) * '+
+          'saltSpark * (0.2 + 1.7 * saltSpec) * uSaltGlint;'
+      ].join('\n'));
+  };
+  mat.customProgramCacheKey=function(){return 'salt-crystal-v1';};
+  mesh.material=mat;
+  mesh.renderOrder=look.order; /* salt over bowl, crystals over mound */
+  return true;
+}
+var seaSaltModel=makeGlbModel({
+  element:'Sea Salt',label:'Sea Salt model',
+  version:SEA_SALT_MODEL_VERSION,
+  asset:'assets/sea-salt.glb',pagesJs:'sea-salt.js',
+  b64Global:'SEA_SALT_GLB_B64',
+  flag:'seaSaltModelSwapped',size:0.40,
+  tweakMesh:applySaltCrystal,
+  fallback:'built-in salt mound form',
+  loaded:'Sea Salt is now your Astra dish of halite crystals, '+
+    'faceted and sparkly, bowl just as you made it. Grab it, '+
+    'turn it, judge it at real size.'
+});
+
 /* Breakout message for the GLB test models, or null for others. */
 function testModelBreakoutMessage(orb){
   if(orb.name==='Algae')
@@ -7053,6 +7200,11 @@ function testModelBreakoutMessage(orb){
       ? 'Bible breaks out as your Holy Bible (Bible model '+
         BIBLE_MODEL_VERSION+'), cover facing you — '
       : bibleModel.statusMessage()+' Bible shows its built-in form until it arrives — ';
+  if(orb.name==='Sea Salt')
+    return orb.seaSaltModelSwapped
+      ? 'Sea Salt breaks out as your Astra dish of halite crystals (Sea Salt model '+
+        SEA_SALT_MODEL_VERSION+'), opening up — '
+      : seaSaltModel.statusMessage()+' Sea Salt shows its built-in form until it arrives — ';
   return null;
 }
 
@@ -7160,6 +7312,13 @@ function buildWieldItem(orb){
       if(!bibleModel.swapIntoOrb(orb))
         bibleModel.load(function(model){
           if(model)bibleModel.swapIntoOrb(orb);
+        },true);
+    }
+    if(orb.name==='Sea Salt'){
+      orb.seaSaltModelSwapped=false;
+      if(!seaSaltModel.swapIntoOrb(orb))
+        seaSaltModel.load(function(model){
+          if(model)seaSaltModel.swapIntoOrb(orb);
         },true);
     }
     return g;
@@ -7322,6 +7481,11 @@ function setWielded(orb,on){
      !bibleModel.swapIntoOrb(orb))
     bibleModel.load(function(model){
       if(model)bibleModel.swapIntoOrb(orb);
+    },true);
+  if(on&&orb.name==='Sea Salt'&&!orb.seaSaltModelSwapped&&
+     !seaSaltModel.swapIntoOrb(orb))
+    seaSaltModel.load(function(model){
+      if(model)seaSaltModel.swapIntoOrb(orb);
     },true);
   if(!on&&orb.plantedGrowth)clearPlanting(orb);
   if(!on&&orb.onStudyStand)clearStudyStand(orb);
@@ -12645,6 +12809,7 @@ window.EdenElementVR={
   prismModel:function(){return prismModel.info();},
   bookModel:function(){return bookModel.info();},
   bibleModel:function(){return bibleModel.info();},
+  seaSaltModel:function(){return seaSaltModel.info();},
   manifestedMirrors:function(){return manifestedMirrors.map(function(e){
     return {name:e.orb.name,wielded:!!e.orb.wielded,broken:!!e.broken};});},
   torchState:function(){return playOrbs.filter(function(o){
@@ -12795,8 +12960,8 @@ window.EdenElementVR={
   }
 };
 /* Preload the Fireball, Algae, Gold, Earth, Wind, Water, Misha,
-   Prism, Book and Bible models shortly after start, so breaking
-   them out is instant. */
+   Prism, Book, Bible and Sea Salt models shortly after start, so
+   breaking them out is instant. */
 setTimeout(function(){loadFireballModel();},700);
 setTimeout(function(){loadAlgaeModel();},1500);
 setTimeout(function(){loadGoldModel();},2300);
@@ -12807,6 +12972,7 @@ setTimeout(function(){mishaModel.load();},5500);
 setTimeout(function(){prismModel.load();},6300);
 setTimeout(function(){bookModel.load();},7100);
 setTimeout(function(){bibleModel.load();},7900);
+setTimeout(function(){seaSaltModel.load();},8700);
 renderer.setAnimationLoop(animate);
 })();
 </script>
