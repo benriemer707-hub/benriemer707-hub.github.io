@@ -38,13 +38,23 @@
   button:disabled:hover{background:rgba(38,74,44,.88)}
   #enterVr:disabled{opacity:.8;cursor:wait}
   #enterVr:disabled:hover{background:#e8a33d}
-  /* Message + counter sit small in the bottom-left corner, above the
-     tray — never across the top where they covered the Mode dropdown
-     (e.g. 'Leaving VR…' + 'Discovered X of 166' after exiting VR). */
-  #status{top:auto;left:12px;transform:none;text-align:left;pointer-events:none;
-    bottom:calc(var(--tray-h,118px) + 64px);width:min(320px,74vw)}
+  /* No standing message/counter sign on the phone/computer view
+     (Ben, Dec 31): the green 'Welcome back … discoveries restored'
+     sign and the 'Discovered X of 166 elements' counter under it are
+     removed from view — the counter never shows, and the welcome
+     message never shows. Other feedback (a discovery, a mode switch,
+     an error) still appears briefly in the bottom-left corner above
+     the tray, then fades away on its own (see setMessage), so the
+     screen stays clear. The counter element stays in the DOM only
+     for the screen-reader live region / internal count. */
+  #status{left:0;bottom:0;width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap;pointer-events:none;
+    opacity:0;transition:opacity .45s ease}
+  #status.show{left:12px;bottom:calc(var(--tray-h,118px) + 64px);
+    width:min(320px,74vw);height:auto;overflow:visible;
+    clip-path:none;white-space:normal;opacity:1}
   #status #message{font-size:13px;padding:7px 11px;border-radius:11px}
-  #status #counter{font-size:12px;margin:5px 0 0;padding:2px 10px}
+  #status #counter{display:none}
   #modeMenu{display:none;flex-direction:column;gap:6px;
     background:rgba(255,248,224,.08);border:1px solid rgba(220,245,205,.4);
     border-radius:14px;padding:8px}
@@ -93,7 +103,7 @@
   #together .steps li{margin:3px 0}
   #enterVr.readyPulse,#menuToggle.readyPulse{animation:vrPulse 1.6s ease-in-out infinite}
   @keyframes vrPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,163,61,.0)}50%{box-shadow:0 0 0 7px rgba(232,163,61,.45)}}
-  @media (prefers-reduced-motion:reduce){#enterVr.readyPulse,#menuToggle.readyPulse{animation:none}}
+  @media (prefers-reduced-motion:reduce){#enterVr.readyPulse,#menuToggle.readyPulse{animation:none}#status{transition:none}}
   #error{position:fixed;z-index:20;inset:auto 12px 130px 12px;background:#7a1f1f;color:#fff;border-radius:12px;padding:12px;display:none;font-family:monospace;font-size:13px;white-space:pre-wrap}
   @media (max-width:640px){
     #together{top:150px;left:10px;right:10px;width:auto;max-height:calc(100dvh - 166px)}
@@ -104,7 +114,6 @@
     #optionsMenu{max-height:calc(100dvh - 150px)}
     .actions button{padding:8px 12px;font-size:14px}
     #enterVr{font-size:15px;padding:10px 16px}
-    #status{left:10px;width:min(280px,72vw)}
     #help{bottom:auto;top:150px;left:10px;right:10px;max-width:none;font-size:13px}
     .el-btn{font-size:14px;padding:7px 11px 7px 8px}
     #tray{max-height:18dvh}
@@ -165,7 +174,7 @@
   <p><strong>Pull out a copy:</strong> squeeze the <strong>grip</strong> button on an element in the left starter column — or in <strong>My Elements</strong> — and pull it out. The original stays in the column, just like the phone. <strong>Elements stay wherever you place them</strong>, anywhere in the room — on the bench, on a shelf, floating by the window.</p>
   <p><strong>My Elements:</strong> your discoveries sit in a wall of orbs grouped by family, with a <strong>★ Recent &amp; favourites</strong> row at the top — point at one and it grows with its name, and point + <strong>B / Y</strong> stars it as a favourite. Scroll with the <strong>right thumbstick</strong> up/down or grip-drag the body, sort by family or A–Z with the <strong>By family / A–Z buttons at the top of the chart itself</strong> (point + trigger), and point at the header chevron + trigger to collapse it to a slim bar (same again to reopen). <strong>Grip the header and drag</strong> to move the whole wall anywhere; it stays there and is remembered. The small <strong>recipe guide</strong> panel works the same way: it shows “Next: make …” with the ingredients, tap its header with the trigger to expand your chain, grip-drag its header to move it.</p>
   <p><strong>Hold &amp; turn:</strong> a <strong>hand grab right on it</strong> keeps it exactly where and how it is sitting — it does not snap to a grip point. A <strong>distant/pointing regrab</strong> realigns it upright facing you, so a turned-around object is readable again. Either way it then follows your hand's rotation, and when you let go it stays in that position and orientation until you grab it again. That hand's <strong>thumbstick up/down</strong> pushes it farther away or pulls it closer (lightsabers and other handle items too), and <strong>thumbstick left/right rotates it</strong> left or right, manifested or not. While holding one, everything that <strong>mixes with it glows</strong>, brighter as you bring them close. Put your hand <strong>inside an element's sphere</strong> and squeeze — a little tick tells you your hand is in it — and you grab that one.</p>
-  <p><strong>Break out into 3D (every element):</strong> grip any element at any distance and press <strong>A</strong> (right) / <strong>X</strong> (left): it <strong>breaks out of its orb into its real 3D object right where it is</strong> — a transparent droplet for Water, a deer for Animal, a lightsaber you can then grip by the handle exactly where your hand lands. <strong>Let go and it stays 3D</strong>, sitting where you leave it (set it down near the bench, a shelf or the floor and it settles solidly with a real shadow); only gripping it again and pressing A/X puts it back in the orb. Sabers hum softly while out and bend in pitch as you swing, like the films. While holding any element A/X does this instead of opening the menu; the menu opens as before when you are not holding anything. On phone/computer, select an element and tap <strong>Break out 3D</strong>. <strong>3D models:</strong> Fire breaks out as Ben's <strong>Fireball</strong> 3D model, steady (no pulsate). Algae breaks out as the <strong>Plant in Water Drop</strong> 3D model — green algae inside a glassy drop on a puddle base, turned a quarter turn left from before. Gold breaks out as Ben's <strong>Astra Gold</strong> model — three polished gold bars stacked pyramid-style, two on the bottom and one on top, long side facing you — and <strong>Metal</strong> breaks out as one clear brushed-steel bar, so you can judge them at real size in the greenhouse (in Creative, pull them from the wall; in Free Play, Light + Water makes Algae and Sun + Metal makes Gold). Earth breaks out as your <strong>Earth</strong> 3D model — a floating island of grass, soil, stone and roots — replacing the built-in island. <strong>Wind</strong> breaks out as your <strong>Wind 2</strong> breeze — translucent swirls and wisps wisping around the form with leaves and pollen fluttering in the air, animated just as in the 3D Model Viewer — and <strong>Water</strong> as your clear droplet, its surface rippling with bubbles rising inside it — both replacing their built-ins. <strong>Time</strong> breaks out as a gold-rimmed clock showing the <strong>real local time</strong>, red second hand ticking. <strong>Ice</strong> is a cluster of translucent blue ice blocks like its picture; <strong>Tornado</strong> breaks out as your <strong>Astra Tornado</strong> model — a silver-storm funnel under its thunderhead, spinning fast around its funnel axis with a slight writhe, like a real tornado — while <strong>Hurricane</strong> breaks out as your <strong>Astra Hurricane</strong> model, spiral rainbands in cloud relief around a calm eye over a deep-ocean base, eye facing up and rotating slowly (never fast). <strong>Hammer</strong> is a mallet with the same flat face both sides, and <strong>Man</strong> stands adult and bearded in his belted robe and sandals. Name tags are smaller frosted-glass pills with gold lettering, and a pulled-out element's name shows only while it is on the workbench or your laser pointer is on it — take the laser away while it is off the bench and the name disappears. Bring an element <strong>near the bench top (or a shelf) and let go</strong> and it settles/sits on the surface; bring it right down to the surface while holding and it rests on it as you slide it.</p>
+  <p><strong>Break out into 3D (every element):</strong> grip any element at any distance and press <strong>A</strong> (right) / <strong>X</strong> (left): it <strong>breaks out of its orb into its real 3D object right where it is</strong> — a transparent droplet for Water, a deer for Animal, a lightsaber you can then grip by the handle exactly where your hand lands. <strong>Let go and it stays 3D</strong>, sitting where you leave it (set it down near the bench, a shelf or the floor and it settles solidly with a real shadow); only gripping it again and pressing A/X puts it back in the orb. Sabers hum softly while out and bend in pitch as you swing, like the films. While holding any element A/X does this instead of opening the menu; the menu opens as before when you are not holding anything. On phone/computer, select an element and tap <strong>Break out 3D</strong>. <strong>3D models:</strong> Fire breaks out as Ben's <strong>Fireball</strong> 3D model, steady (no pulsate). Algae breaks out as the <strong>Plant in Water Drop</strong> 3D model — green algae inside a glassy drop on a puddle base, turned a quarter turn left from before. Gold breaks out as Ben's <strong>Astra Gold</strong> model — three polished gold bars stacked pyramid-style, two on the bottom and one on top, long side facing you — and <strong>Metal</strong> breaks out as one clear brushed-steel bar, so you can judge them at real size in the greenhouse (in Creative, pull them from the wall; in Free Play, Light + Water makes Algae and Sun + Metal makes Gold). Earth breaks out as your <strong>Earth</strong> 3D model — a floating island of grass, soil, stone and roots — replacing the built-in island. <strong>Wind</strong> breaks out as your <strong>Wind 2</strong> breeze — translucent swirls and wisps wisping around the form with leaves and pollen fluttering in the air, animated just as in the 3D Model Viewer — and <strong>Water</strong> as your clear droplet, its surface rippling with bubbles rising inside it — both replacing their built-ins. <strong>Time</strong> breaks out as a gold-rimmed clock showing the <strong>real local time</strong>, red second hand ticking. <strong>Ice</strong> is a cluster of translucent blue ice blocks like its picture; <strong>Tornado</strong> breaks out as your <strong>Astra Tornado</strong> model — a silver-storm funnel under its thunderhead, spinning around its funnel axis at half its first speed with a slight writhe, dust and debris swirling up the funnel with colour moving through them, like a real tornado — while <strong>Hurricane</strong> breaks out as your <strong>Astra Hurricane</strong> model, spiral rainbands in cloud relief around a calm eye over a deep-ocean base, eye facing up and rotating slowly (never fast). <strong>Hammer</strong> is a mallet with the same flat face both sides, and <strong>Man</strong> stands adult and bearded in his belted robe and sandals. Name tags are smaller frosted-glass pills with gold lettering, and a pulled-out element's name shows only while it is on the workbench or your laser pointer is on it — take the laser away while it is off the bench and the name disappears. Bring an element <strong>near the bench top (or a shelf) and let go</strong> and it settles/sits on the surface; bring it right down to the surface while holding and it rests on it as you slide it.</p>
   <p><strong>Throwing:</strong> swing your hand and let go — the element flies, bounces, and <strong>lands and stays where it lands</strong> (bench, shelf or floor), with a soft shadow showing where it will come down and a thud you can feel. A gentle release still places it exactly where you leave it. Throw <strong>Echo</strong> and it flies half again as fast as other elements, straight with no gravity, ricocheting off the floor, walls and ceiling three or four times — pinging quieter each time — then fades out like an echo dying away.</p>
   <p><strong>Outside — the big yard:</strong> the garden door opens onto a much bigger yard now: a long stone path, raised beds by the door, a wide open lawn with dark soil planting circles, the stream running through it, and room to walk right down to the far fence. <strong>Seed, Tree and Swamp</strong> can go out — carry one through the door, break it out, and set it down manifested in the yard. A planted <strong>Seed grows watchably into a tree</strong>: the seed splits, a sprout unfolds, it thickens into a sapling, then a full tree with a spreading canopy over about a minute. A planted <strong>Tree</strong> starts as a sapling and grows to full size in about half a minute. Grip a planted tree's trunk to uproot and move it — replant it and it picks up growing where it left off. The Swamp spreads with its reeds and lily pads. Other elements stay in the greenhouse for now. <strong>Combine:</strong> bring a held element <strong>right up to touching</strong> a glowing partner — elements pass freely through each other while held, no buffer pushes them apart — then let go while they touch or overlap. They have to touch; there is no long-range magnetism. <strong>Manifested rule:</strong> combine <strong>two manifested</strong> elements and the result comes out <strong>manifested</strong> too; combine one manifested with one still in its orb and the result comes out in its orb. Breaking follows the same rule: break a <strong>manifested</strong> element apart and both pieces come out <strong>manifested</strong>; break one still in its orb and both pieces stay in their orbs. A successful combine buzzes the controllers — and making <strong>Storm</strong> crashes with a real thunderclap that rolls away. Made a mistake? <strong>Undo</strong> in the menu brings the last pair back (it also undoes a break).</p>
   <p><strong>In your hand vs free:</strong> a held element has a hint floating above it, with <strong>no circle/ring around the element itself</strong>. While you are holding something there is also <strong>no glowing circle on your hand and no ray/line pointing out of it</strong> — those only show on a free hand, for pointing. A free element just sits placed/floating where you left it.</p>
@@ -644,7 +653,7 @@ var SEA_SALT_MODEL_VERSION='v1';
 var GEODE_MODEL_VERSION='v1';
 var HURRICANE_MODEL_VERSION='v1';
 var TORNADO_MODEL_VERSION='v1';
-var BUILD_MARKER='Fireball v2 / Algae model v3 / Gold v5 / Earth v1 / Wind v2 / Water v2 / Misha v2 / Prism v1 / Book v1 / Bible v1 / Sea Salt model v1 / Geode model v1 / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Clean menu v1 / Astra Gold bars v1 / Still objects v1 / Wind 2 model v3 / Water ripple v1 / Name tags v1 / Manifest break v1 / Water steady colour v1 / Hurricane model v1 / Tornado model v1';
+var BUILD_MARKER='Fireball v2 / Algae model v3 / Gold v5 / Earth v1 / Wind v2 / Water v2 / Misha v2 / Prism v1 / Book v1 / Bible v1 / Sea Salt model v1 / Geode model v1 / Echo 1.5x / Metal bar / Co-op relay v1 / Garden door v1 / Manifest combine v1 / Big yard + growing tree v1 / Wind + Water v1 / Misha + Bible study 166 / Faster walk + scroll v1 / Full Bible study / Fire steady / Bible cover v1 / Bible table v2 / Book+Bible icons v1 / Eden cover sign v2 / Misha + Prism models v1 / Misha facing v2 / Wind alive v2 / Book + Bible models v1 / Clean menu v1 / Astra Gold bars v1 / Still objects v1 / Wind 2 model v3 / Water ripple v1 / Name tags v1 / Manifest break v1 / Water steady colour v1 / Hurricane model v1 / Tornado model v1 / No welcome sign v1 / Starter board big symbols v1 / Tornado half spin + dust v1';
 var COLOR_SABERS=['Red Lightsaber','Blue Lightsaber','Green Lightsaber','Yellow Lightsaber',
   'Orange Lightsaber','Violet Lightsaber','Cyan Lightsaber','Indigo Lightsaber'];
 var BENCH={minX:-1.02,maxX:1.02,minY:1.04,maxY:1.88,minZ:-1.92,maxZ:-0.92};
@@ -1704,7 +1713,7 @@ var pillCanvas=document.createElement('canvas');pillCanvas.width=1024;pillCanvas
 var pillTex=new THREE.CanvasTexture(pillCanvas);pillTex.colorSpace=THREE.SRGBColorSpace;
 var pill=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.3125),
   new THREE.MeshBasicMaterial({map:pillTex,transparent:true}));
-pill.position.set(0,1.95,-2.15);scene.add(pill);
+pill.position.set(0,1.95,-2.15);pill.visible=false;scene.add(pill);
 var currentMessage='',currentCounter='';
 function drawPill(){
   var g=pillCanvas.getContext('2d');
@@ -1727,8 +1736,8 @@ function drawPill(){
     }else g.fillText(msg,512,112);
   }else g.fillText(msg,512,112);
   /* No counter banner on the VR pill either — the pill keeps the
-     ordinary message only; the count lives in the corner on the
-     website and in the menu / mode toasts in VR. */
+     ordinary message only, and shows in VR only; on phone/computer
+     neither the sign nor the counter is in view (Ben, Dec 31). */
   pillTex.needsUpdate=true;
 }
 
@@ -2674,12 +2683,18 @@ var panelMeshes=[];
       leg.position.set(x,-1.16,-0.03);leg.castShadow=true;pair[0].add(leg);
     });
   });
+  /* Starter-board symbols bigger (Ben, Dec 31): scale 0.62 -> 0.88
+     (about 40% larger) on this board only — bench/compass starters and
+     the My Elements grid keep their sizes. Column shifted down a touch
+     so the top symbol clears the title rule and the bottom one clears
+     the hint text; label offset shrinks in local units so the name
+     tags stay in the same place on the board, beside the bigger orb. */
   STARTERS.forEach(function(name,i){
     var orb=makeOrb(name,'source');
-    orb.baseScale=0.62;
-    orb.group.scale.setScalar(0.62);
-    orb.group.position.set(-0.14,0.42-i*0.27,0.06);
-    orb.label.position.set(0.38,0,0.02);fitSourceLabel(orb,0.62);
+    orb.baseScale=0.88;
+    orb.group.scale.setScalar(0.88);
+    orb.group.position.set(-0.145,0.40-i*0.27,0.06);
+    orb.label.position.set(0.27,0,0.02);fitSourceLabel(orb,0.88);
     starterPanel.add(orb.group);
   });
 })();
@@ -3590,7 +3605,23 @@ if(trayToggle)trayToggle.addEventListener('click',function(){
   syncTrayHeight();
 });
 syncTrayHeight();
-function setMessage(t){currentMessage=t;msgEl.textContent=t;drawPill();}
+/* Phone/computer feedback is transient only (Ben, Dec 31): no
+   standing green sign and no counter. The welcome-back message
+   never shows on the website at all (it still goes to the VR pill);
+   every other message shows briefly in the corner, then fades. */
+var statusEl=document.getElementById('status');
+var statusHideTimer=null;
+function setMessage(t){
+  currentMessage=t;msgEl.textContent=t;drawPill();
+  if(!statusEl)return;
+  if(statusHideTimer){clearTimeout(statusHideTimer);statusHideTimer=null;}
+  if(!t||/^Welcome back/.test(t)){statusEl.classList.remove('show');return;}
+  statusEl.classList.add('show');
+  var ms=Math.max(5000,Math.min(14000,4500+t.length*35));
+  statusHideTimer=setTimeout(function(){
+    statusEl.classList.remove('show');statusHideTimer=null;
+  },ms);
+}
 function syncStatusCorner(){
   var st=document.getElementById('status');if(!st)return;
   var phase=(typeof netPhase==='function')?netPhase():'idle';
@@ -3988,6 +4019,62 @@ function breakOrb(orb,posA,posB,sizeOpt){
    droplet for Water, a robed figure for Man, a deer for Animal, and so
    on for all 166. Intrinsic motion (flame flicker, tornado spin, echo
    rings, aurora sway) is tagged per part and driven in the main loop. */
+/* Tornado dust (Ben, Dec 31): three translucent swirl bands wrap the
+   funnel and turn with it, soft dust puffs spiral UP the funnel
+   (narrow at the foot, spreading as they rise into the thunderhead),
+   and small debris bits tumble up with them. Colour moves through
+   the whole thing — a tan-to-silver wave travelling upward, like
+   the colour motion he had taken off Water and asked for here — so
+   it reads as a real tornado pulling dust up, not a solid cone.
+   Driven from updateModelAnims ('tornadoDust'); intrinsic motion
+   only, the placed Tornado itself still stays where it is set. */
+var TORNADO_DUST_TAN=new THREE.Color(0xc9a877);
+var TORNADO_DUST_SILVER=new THREE.Color(0xd9e2e6);
+var TORNADO_DUST_SLATE=new THREE.Color(0x7e939e);
+function addTornadoDust(orb,g){
+  var dust=new THREE.Group();g.add(dust);
+  var bands=[],puffs=[],debris=[];
+  for(var bi=0;bi<3;bi++){
+    var pts=[];
+    for(var i=0;i<=56;i++){
+      var p=i/56,a=bi*(Math.PI*2/3)+p*Math.PI*5.0;
+      var r=0.022+Math.pow(p,1.25)*0.132;
+      pts.push(new THREE.Vector3(Math.cos(a)*r,-0.20+p*0.355,-Math.sin(a)*r));
+    }
+    var band=new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),72,
+        bi===1?0.0065:0.009,8),
+      new THREE.MeshBasicMaterial({color:0x9db0b8,transparent:true,
+        opacity:0.34,depthWrite:false}));
+    band.castShadow=false;band.renderOrder=3;dust.add(band);
+    bands.push({m:band,phase:bi*(Math.PI*2/3)});
+  }
+  for(var pi=0;pi<54;pi++){
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({
+      map:iconTexture('glow'),color:0xc9a877,transparent:true,
+      opacity:0,depthWrite:false}));
+    sp.renderOrder=4;dust.add(sp);
+    puffs.push({s:sp,seed:Math.random(),ang:Math.random()*Math.PI*2,
+      radOff:(Math.random()-0.3)*0.03,size:0.05+Math.random()*0.045,
+      speed:0.17+Math.random()*0.09});
+  }
+  var debrisMats=[0x8a7355,0x5d564c,0xa08b68].map(function(c){
+    return new THREE.MeshStandardMaterial({color:c,roughness:0.95});
+  });
+  for(var di=0;di<16;di++){
+    var bit=new THREE.Mesh(new THREE.BoxGeometry(0.022,0.009,0.009),
+      debrisMats[di%debrisMats.length]);
+    bit.castShadow=false;dust.add(bit);
+    debris.push({m:bit,seed:Math.random(),ang:Math.random()*Math.PI*2,
+      radOff:0.012+Math.random()*0.035,scale:0.7+Math.random()*0.8,
+      speed:0.22+Math.random()*0.12,tumble:2+Math.random()*3});
+  }
+  dust.userData.anim='tornadoDust';dust.userData.animAmt=1.6;
+  dust.userData.bands=bands;dust.userData.puffs=puffs;
+  dust.userData.debris=debris;dust.userData.tmp=new THREE.Color();
+  orb.animParts.push(dust);
+  return dust;
+}
 function buildElementModel(orb,g){
   var name=orb.name,def=ELEMENTS[name],kind=def.icon;
   var C=def.color;
@@ -5418,15 +5505,18 @@ function buildElementModel(orb,g){
       var funnelT=lathe([[0.004,-0.2],[0.016,-0.15],[0.032,-0.08],[0.055,-0.01],
         [0.085,0.06],[0.12,0.12],[0.15,0.16]],
         PHYS(0x6a727c,0.94,0.65,{emissive:0x2e343c,emissiveIntensity:0.35}),0,0,0,30);
-      funnelT.castShadow=false;tag(funnelT,'spinY',1.5);
+      /* spinY amt 0.62 x 2.6 = ~1.6 rad/s, matching the GLB
+         Tornado's halved spin (Ben, Dec 31) */
+      funnelT.castShadow=false;tag(funnelT,'spinY',0.62);
       [0,Math.PI].forEach(function(phase,bi){
         var ptsT=[];for(var i=0;i<=44;i++){var tt=i/44,a=phase+tt*Math.PI*5.2,
           r=0.008+tt*0.125;
           ptsT.push([Math.cos(a)*r,-0.195+tt*0.35,Math.sin(a)*r]);}
         var band=tube(ptsT,bi?0.008:0.011,
           M(bi?0x4a525c:0x9aa4ae,0.85,0,{transparent:true,opacity:0.95}));
-        band.castShadow=false;tag(band,'spinY',1.5);
+        band.castShadow=false;tag(band,'spinY',0.62);
       });
+      addTornadoDust(orb,g);
       cloudPuff(0,0.185,0,1.2,M(0x565e68,0.97));
       cloudPuff(-0.09,0.16,0.03,0.8,M(0x646c76,0.97));
       cloudPuff(0.09,0.165,-0.02,0.85,M(0x4e565f,0.97));
@@ -7011,6 +7101,10 @@ function makeGlbModel(cfg){
       model.userData.sway=cfg.spinSway||0;
       orb.animParts.push(model);
     }
+    /* Tornado only: dust/debris swirl bands around the funnel,
+       spiralling upward with colour moving through them. */
+    if(cfg.dustBands&&typeof addTornadoDust==='function')
+      addTornadoDust(orb,g);
     if(templateBox)orb.modelBox=templateBox.clone();
     orb[cfg.flag]=true;
     /* A Bible open on the study table stays open exactly as
@@ -7411,8 +7505,11 @@ var geodeModel=makeGlbModel({
    the bench. The Tornado stands upright as authored,
    thunderhead on top, funnel foot down. Ben asked for the
    Tornado spinning like a real tornado and the Hurricane
-   rotating slowly, not fast: Tornado turns at 3.2 rad/s
-   (about a turn every 2 seconds) with a slight writhe,
+   rotating slowly, not fast: Tornado turns at 1.6 rad/s
+   (half the first upload's 3.2 — about a turn every
+   4 seconds, Ben Dec 31) with a slight writhe, dust/debris
+   swirl bands spiralling up its funnel with colour moving
+   through them (the Water-style colour wave he wanted here),
    Hurricane at 0.4 rad/s (about a turn every 16 seconds),
    both counterclockwise seen from above, like real
    Northern-Hemisphere storms. Same loading rule as every
@@ -7441,11 +7538,11 @@ var tornadoModel=makeGlbModel({
   asset:'assets/tornado.glb',pagesJs:'tornado.js',
   b64Global:'TORNADO_GLB_B64',
   flag:'tornadoModelSwapped',size:0.46,
-  spinSpeed:3.2,spinSway:0.035,
+  spinSpeed:1.6,spinSway:0.035,dustBands:true,
   fallback:'built-in funnel form',
   loaded:'Tornado is now your Astra tornado, funnel '+
-    'spinning under its thunderhead. Grab it, turn it, '+
-    'judge it at real size.'
+    'spinning under its thunderhead with dust swirling up it. '+
+    'Grab it, turn it, judge it at real size.'
 });
 
 /* Breakout message for the GLB test models, or null for others. */
@@ -9235,6 +9332,41 @@ function updateModelAnims(t,dt){
           m.rotation.x=br.x+Math.sin(t*1.3+orb.phase*1.7)*
             m.userData.sway*0.7;
         }
+      }else if(type==='tornadoDust'){
+        /* Dust/debris swirl (Ben, Dec 31): bands turn with the
+           funnel at its 1.6 rad/s, puffs and debris spiral up it,
+           and a tan-to-silver colour wave travels upward through
+           all of it. amt is the funnel spin, rad/s. */
+        var tmp=m.userData.tmp;
+        m.userData.bands.forEach(function(b,bi){
+          b.m.rotation.y=t*amt;
+          var bw=0.5+0.5*Math.sin(t*1.8-bi*2.1);
+          tmp.copy(TORNADO_DUST_SLATE).lerp(TORNADO_DUST_TAN,bw);
+          b.m.material.color.copy(tmp);
+          b.m.material.opacity=0.26+0.18*bw;
+        });
+        m.userData.puffs.forEach(function(pf){
+          var p=(pf.seed+t*pf.speed)%1;
+          var r=0.02+Math.pow(p,1.25)*0.135+pf.radOff;
+          var a=pf.ang+t*amt+p*5.0;
+          pf.s.position.set(Math.cos(a)*r,-0.205+p*0.37,-Math.sin(a)*r);
+          var sc=pf.size*(0.5+p*1.35);
+          pf.s.scale.set(sc,sc*0.72,1);
+          pf.s.material.opacity=0.52*Math.pow(Math.sin(Math.PI*p),0.7);
+          var w=0.5+0.5*Math.sin(p*Math.PI*4-t*2.2+pf.seed*6.28);
+          tmp.copy(TORNADO_DUST_TAN).lerp(TORNADO_DUST_SILVER,w);
+          pf.s.material.color.copy(tmp);
+        });
+        m.userData.debris.forEach(function(db){
+          var p=(db.seed+t*db.speed)%1;
+          var r=0.024+Math.pow(p,1.25)*0.14+db.radOff;
+          var a=db.ang+t*amt+p*5.0;
+          db.m.position.set(Math.cos(a)*r,-0.20+p*0.36,-Math.sin(a)*r);
+          db.m.rotation.set(t*db.tumble+db.seed*6.28,
+            t*db.tumble*0.7,db.seed*3.14);
+          var ds=db.scale*Math.min(1,p*6)*Math.min(1,(1-p)*6+0.25);
+          db.m.scale.setScalar(Math.max(0.01,ds));
+        });
       }else if(type==='spinY'){
         m.rotation.y=br.y+t*2.6*amt;
       }else if(type==='spinZ'){
@@ -13036,6 +13168,10 @@ function animate(){
     if(vignetteLevel<0.01&&vTarget===0)vignetteLevel=0;
     vignette.material.opacity=vignetteLevel*0.9;
     vignette.visible=vignetteLevel>0.01;
+    /* Message pill is VR-only: on phone/computer the green sign (and
+       the counter under it) is gone from view entirely (Ben, Dec 31);
+       in the headset it remains the message readout above the bench. */
+    pill.visible=renderer.xr.isPresenting;
     for(var ci2=celebrations.length-1;ci2>=0;ci2--){
       var cel=celebrations[ci2];cel.t-=dt;
       if(cel.t<=0){
